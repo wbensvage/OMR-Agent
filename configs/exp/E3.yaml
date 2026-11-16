@@ -1,0 +1,14 @@
+runner: e3
+judge_profile: symbolic
+seed: 20261113
+splits: [dev, val]
+candidate_counts: [1, 2, 4]
+candidates: 4
+max_new_tokens: 1200
+temperature: 0.7
+top_p: 0.95
+max_pixels: 524288
+visual_detector: 28m
+combined_weights: {symbolic: 1.0, visual: 1.0}
+judge: {range_steps: 10, use_m2ps: true}
+community_metric: true

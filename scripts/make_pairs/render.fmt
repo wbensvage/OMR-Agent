@@ -1,0 +1,11 @@
+% omr_agent make_pairs page format (abcm2ps 8.14.12)
+% A4 portrait, like MuSViT's synthetic pages (Verovio pageWidth 2100 = 210 mm).
+pageheight 29.7cm
+pagewidth 21cm
+topmargin 1.5cm
+botmargin 1.5cm
+leftmargin 1.8cm
+rightmargin 1.8cm
+scale 0.75
+topspace 0
+musicspace 0

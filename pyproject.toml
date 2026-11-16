@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omr_agent"
+version = "0.1.0"
+description = "Verifiable environment, agent and self-judge for long-horizon piano OMR (PDF -> ABC)"
+requires-python = ">=3.11"
+dependencies = [
+  "music21>=9", "musicdiff>=4", "verovio>=4", "pyyaml", "numpy", "scipy",
+  "pymupdf", "pillow", "lxml", "pyparsing>=3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

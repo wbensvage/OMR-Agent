@@ -1,0 +1,10 @@
+runner: e1_real
+judge_profile: symbolic
+seed: 20261113
+splits: [dev, val]
+models: [copista_28m, copista_2m]
+workers: 12
+community_metric: true
+judge:
+  range_steps: 10
+  use_m2ps: true

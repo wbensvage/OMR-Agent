@@ -1,0 +1,66 @@
+[
+  {
+    "repo": "rokotmidi/rokot-omr-2b",
+    "revision": "7add305aade6fb3a64ad4dde77d410fa68381089",
+    "file": "model.safetensors",
+    "bytes": 4255140312,
+    "expected_sha256": "a090b9bf0e3d48647b7156f19507ec8aac089c145f4e8a17c5ea76ea6ffeb7db",
+    "sha256": "a090b9bf0e3d48647b7156f19507ec8aac089c145f4e8a17c5ea76ea6ffeb7db"
+  },
+  {
+    "repo": "rokotmidi/rokot-omr-2b",
+    "revision": "7add305aade6fb3a64ad4dde77d410fa68381089",
+    "file": "config.json",
+    "bytes": 1684,
+    "expected_sha256": null,
+    "sha256": "b2984330cbbf714fbee38b838000dd0ad30a262707746beefc597dfd3de7e13a"
+  },
+  {
+    "repo": "rokotmidi/rokot-omr-2b",
+    "revision": "7add305aade6fb3a64ad4dde77d410fa68381089",
+    "file": "generation_config.json",
+    "bytes": 228,
+    "expected_sha256": null,
+    "sha256": "ef51fd81c5c5c8762d00ecc090ff61b5b61173717fc7a5d2406f2688516701ef"
+  },
+  {
+    "repo": "rokotmidi/rokot-omr-2b",
+    "revision": "7add305aade6fb3a64ad4dde77d410fa68381089",
+    "file": "processor_config.json",
+    "bytes": 1189,
+    "expected_sha256": null,
+    "sha256": "5ff6f8eb7d7e85ce16234febccaf6c66160aada63536635e3202273b3c6905e6"
+  },
+  {
+    "repo": "rokotmidi/rokot-omr-2b",
+    "revision": "7add305aade6fb3a64ad4dde77d410fa68381089",
+    "file": "tokenizer.json",
+    "bytes": 11422650,
+    "expected_sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+    "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+  },
+  {
+    "repo": "rokotmidi/rokot-omr-2b",
+    "revision": "7add305aade6fb3a64ad4dde77d410fa68381089",
+    "file": "tokenizer_config.json",
+    "bytes": 735,
+    "expected_sha256": null,
+    "sha256": "79a246d4ee3e09970c14b4b66a422db5f6df15837dcd78870c43bac5df3261de"
+  },
+  {
+    "repo": "rokotmidi/rokot-omr-2b",
+    "revision": "7add305aade6fb3a64ad4dde77d410fa68381089",
+    "file": "chat_template.jinja",
+    "bytes": 5292,
+    "expected_sha256": null,
+    "sha256": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4"
+  },
+  {
+    "repo": "rokotmidi/rokot-omr-2b",
+    "revision": "7add305aade6fb3a64ad4dde77d410fa68381089",
+    "file": "README.md",
+    "bytes": 7225,
+    "expected_sha256": null,
+    "sha256": "42bdf8a06ebe6a2e5507f0e4745d178555654c4c55053b364d28c25034902a65"
+  }
+]

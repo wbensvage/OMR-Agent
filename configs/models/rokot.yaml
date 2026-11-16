@@ -1,0 +1,7 @@
+revision: 7add305aade6fb3a64ad4dde77d410fa68381089
+transformers: 5.13.0
+dtype: float16
+device: cuda
+max_pixels: 524288
+scope: first system per selected page
+worker: scripts/model_workers/rokot_worker.py

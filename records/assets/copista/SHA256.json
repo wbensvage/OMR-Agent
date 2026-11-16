@@ -1,0 +1,42 @@
+[
+  {
+    "repo": "kobimusic/copista-28m",
+    "revision": "44464d11234a22ba23634ec8eb1e31e3b012021a",
+    "file": "evidence-2m.pt",
+    "bytes": 8145299,
+    "expected_sha256": "7a3eb0362b44016e941680c5df1e133239576592ab134057c3dbac8e9f3b8838",
+    "sha256": "7a3eb0362b44016e941680c5df1e133239576592ab134057c3dbac8e9f3b8838"
+  },
+  {
+    "repo": "kobimusic/copista-28m",
+    "revision": "44464d11234a22ba23634ec8eb1e31e3b012021a",
+    "file": "small/v7_obj-recall-30m_best.pt",
+    "bytes": 115352175,
+    "expected_sha256": "9f1db282271fb1064461387da4a2e15de14b099c49b619c21429cdc45be85cfe",
+    "sha256": "9f1db282271fb1064461387da4a2e15de14b099c49b619c21429cdc45be85cfe"
+  },
+  {
+    "repo": "kobimusic/copista-28m",
+    "revision": "44464d11234a22ba23634ec8eb1e31e3b012021a",
+    "file": "LICENSE",
+    "bytes": 11358,
+    "expected_sha256": null,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "repo": "kobimusic/copista-28m",
+    "revision": "44464d11234a22ba23634ec8eb1e31e3b012021a",
+    "file": "NOTICE",
+    "bytes": 360,
+    "expected_sha256": null,
+    "sha256": "738faff0f4c7d22bb4e768f48ae8c165c9e56a9c23c195079cd58ccda8326b6f"
+  },
+  {
+    "repo": "kobimusic/copista-2m",
+    "revision": "c37d89e1e52edc95c1a73bda0aea5f2f71a9c763",
+    "file": "small/v7_obj-recall_best.pt",
+    "bytes": 7821781,
+    "expected_sha256": "b6dd1d9e0431e267f088ab5a2201c102920cd3da806f77950c9df6217aeb76e4",
+    "sha256": "b6dd1d9e0431e267f088ab5a2201c102920cd3da806f77950c9df6217aeb76e4"
+  }
+]

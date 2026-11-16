@@ -1,0 +1,4 @@
+runner: e5
+seed: 20261113
+splits: [dev, val]
+exclude_works: [Mozart/k488, Samuel Kubik/dk29]

@@ -1,0 +1,11 @@
+range_steps: 10
+use_m2ps: true
+weights:
+  parse_fail: 1.0
+  x238_msgs: 1.0
+  x245_msgs: 1.0
+  m2ps_msgs: 1.0
+  bar_dur: 1.0
+  bar_count: 1.0
+  reader_disagree: 1.0
+  range: 1.0

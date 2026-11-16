@@ -1,0 +1,15 @@
+% omr_agent make_pairs PAGINATION format = render.fmt with 0.6 cm more bottom and right margin.
+% Systems / pages are decided here and written into the page ABC as `$`; the slack guarantees that a
+% page rendered alone still fits: a tune start costs a few px more height than a page break inside a
+% tune, and a continuation page repeats key + time signature, which costs width (otherwise
+% 'Line too much shrunk'). (abcm2ps 8.14.12)
+% A4 portrait, like MuSViT's synthetic pages (Verovio pageWidth 2100 = 210 mm).
+pageheight 29.7cm
+pagewidth 21cm
+topmargin 1.5cm
+botmargin 2.1cm
+leftmargin 1.8cm
+rightmargin 2.4cm
+scale 0.75
+topspace 0
+musicspace 0

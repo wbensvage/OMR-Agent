@@ -1,0 +1,5 @@
+code_commit: f6d0111bbe2c8a7b4868578607d0444bf71b4146
+device: cpu
+ort_threads: 4
+title_detection: false
+worker: scripts/model_workers/homr_worker.py

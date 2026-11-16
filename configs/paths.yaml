@@ -1,0 +1,21 @@
+# Shared defaults. Override machine paths in ignored configs/paths.local.yaml.
+# Relative paths resolve against the repo root; bare abcm2ps uses PATH.
+data_root: data
+pairs_romantic: data/Romantic/processed_pairs
+full_abc_romantic: data/Romantic/full_abc
+weights_root: weights
+runs_root: runs
+splits_root: splits
+external_root: third_party/ext
+model_envs:
+  copista: .envs/copista/python.exe
+  homr: .envs/homr/python.exe
+  rokot: .envs/rokot/python.exe
+real_subset: data/C_validation/verovio/manifest.jsonl
+real_predictions: data/C_validation/predictions
+xml2abc: third_party/xml2abc/xml2abc.py
+rokot_subset: data/C_validation/rokot_systems/manifest.jsonl
+abc2xml:
+  v238: third_party/abc2xml/v238/abc2xml.py
+  v245: third_party/abc2xml/v245/abc2xml.py
+abcm2ps: abcm2ps

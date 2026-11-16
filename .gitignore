@@ -1,0 +1,40 @@
+# Large local assets (anchor these: src/omr_agent/data/ is source code).
+/data/
+/weights/
+/third_party/ext/
+/runs/
+
+# Machine-specific settings and credentials.
+/configs/paths.local.yaml
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Reproducible environments, build products and caches.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+/build/
+/dist/
+/.venv/
+/venv/
+/.envs/
+/pytest-cache-files-*/
+
+# Editor and interrupted-download leftovers.
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.partial
+*.crdownload

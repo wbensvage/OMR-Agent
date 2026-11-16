@@ -1,0 +1,52 @@
+[
+  {
+    "asset_id": 347844592,
+    "url": "https://github.com/liebharc/homr/releases/download/onnx_checkpoints/segnet_308-3296ccd40960f90ca6ab9c035cca945675d30a0f.zip",
+    "bytes": 53214519,
+    "sha256": "1d4277354a8397a6830ef1279232e6d989c2d254b7451525e53ff3d3754b1f70",
+    "official_digest": "sha256:1d4277354a8397a6830ef1279232e6d989c2d254b7451525e53ff3d3754b1f70",
+    "files": {
+      "segnet_308-3296ccd40960f90ca6ab9c035cca945675d30a0f.onnx": "6ed36640db4ef5d223098b6d5efe4eda97c66b24a2c72faab8a018c749003a8d"
+    }
+  },
+  {
+    "asset_id": 678053279,
+    "url": "https://github.com/liebharc/homr/releases/download/onnx_checkpoints/encoder_pytorch_model_509-2293bba14bfea47d9d28411339362af15fce4c31.zip",
+    "bytes": 48281161,
+    "sha256": "d1c89a93a83a85a7a6980da624b60eb58c18ad453e7d72714b87d1265ea17d5b",
+    "official_digest": "sha256:d1c89a93a83a85a7a6980da624b60eb58c18ad453e7d72714b87d1265ea17d5b",
+    "files": {
+      "encoder_pytorch_model_509-2293bba14bfea47d9d28411339362af15fce4c31.onnx": "ee5767286c60dc3d567fe72b6560e7285261ede1535b4215153c199ab3057559"
+    }
+  },
+  {
+    "asset_id": 678051823,
+    "url": "https://github.com/liebharc/homr/releases/download/onnx_checkpoints/decoder_pytorch_model_509-2293bba14bfea47d9d28411339362af15fce4c31.zip",
+    "bytes": 37824782,
+    "sha256": "3875da31b68c8f4a8a0c875760a6476bf96a7b5bc25d3c020a05610c709dcf64",
+    "official_digest": "sha256:3875da31b68c8f4a8a0c875760a6476bf96a7b5bc25d3c020a05610c709dcf64",
+    "files": {
+      "decoder_pytorch_model_509-2293bba14bfea47d9d28411339362af15fce4c31.onnx": "99a6ac39770616bc1a20d6c409bb85fbbe21ba47f972984f9ef834fb5741b96f"
+    }
+  },
+  {
+    "asset_id": 713668378,
+    "url": "https://github.com/liebharc/homr/releases/download/onnx_checkpoints/staff_relations_pdmx2-cc40992a36690003f7ed2bebe197016f19242fa6.zip",
+    "bytes": 1454422,
+    "sha256": "d661c4c5b01d59e5a7a62d5d2f6e85ca59f511f752803fccbb71ec1fdc637034",
+    "official_digest": "sha256:d661c4c5b01d59e5a7a62d5d2f6e85ca59f511f752803fccbb71ec1fdc637034",
+    "files": {
+      "staff_relations_pdmx2-cc40992a36690003f7ed2bebe197016f19242fa6.onnx": "893336b40287303b335b3c9ff9c678316e6f00d95e87973fe12cd0e4d0b2a582"
+    }
+  },
+  {
+    "asset_id": 713668376,
+    "url": "https://github.com/liebharc/homr/releases/download/onnx_checkpoints/staff_pieces_h1-165e413e0edb2d8d2486e2bface8f345e6641ec9.zip",
+    "bytes": 1272760,
+    "sha256": "fab3364f98cb161ca7bbbd4ad71f0770b038b92a319a9fdd4604c3c745e34eb3",
+    "official_digest": "sha256:fab3364f98cb161ca7bbbd4ad71f0770b038b92a319a9fdd4604c3c745e34eb3",
+    "files": {
+      "staff_pieces_h1-165e413e0edb2d8d2486e2bface8f345e6641ec9.onnx": "24c77f647cb0f8f01480089c2f43648c7aead76e75d0ab26667445f3e2fd3f65"
+    }
+  }
+]

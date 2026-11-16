@@ -1,0 +1,6 @@
+runner: e4_structure
+seed: 20261113
+splits: [dev, val]
+max_pages_per_work: 6
+workers: 6
+exclude_works: [Mozart/k488, Samuel Kubik/dk29]

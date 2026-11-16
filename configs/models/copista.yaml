@@ -1,0 +1,6 @@
+sizes: [28m, 2m]
+repo_subdir: copisteria
+weights_subdir: copista
+worker: scripts/model_workers/copista_worker.py
+code_commit: c685f280914d91a694494588d9f6a376d7917eba
+fp16_compatibility: pre-Ampere autocast shim in worker; upstream source unchanged

@@ -1,0 +1,4 @@
+runner: e5_full
+splits: [dev, val]
+exclude_works: [Mozart/k488, Samuel Kubik/dk29]
+workers: 6

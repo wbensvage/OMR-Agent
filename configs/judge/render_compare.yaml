@@ -1,0 +1,6 @@
+pixel: ink_bbox_normalised_symmetric_chamfer
+pixel_shape: [512, 724]
+ink_threshold: 180
+symbols: copista_visual_symbol_multiset
+detector_confidence: 0.3
+empty_symbol_evidence: 1.0

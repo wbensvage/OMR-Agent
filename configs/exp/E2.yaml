@@ -1,0 +1,8 @@
+runner: e2
+seed: 20261113
+splits: [dev, val]
+pages_per_work: 1
+edits: 4
+ops: [pitch_step, accidental, duration, drop_note, barline_drop]
+detector: 28m
+prepare_only: false

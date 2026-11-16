@@ -1,0 +1,11 @@
+# Copy to paths.local.yaml (ignored by Git); only override what your machine needs.
+# The shared defaults currently use Windows model-environment executables.
+abcm2ps: "C:/Program Files (x86)/EasyABC/bin/abcm2ps.exe"
+# On Linux/macOS, put abcm2ps on PATH and use e.g.:
+# abcm2ps: abcm2ps
+# model_envs:
+#   copista: .envs/copista/bin/python
+#   homr: .envs/homr/bin/python
+#   rokot: .envs/rokot/bin/python
+# pairs_romantic: /shared/omr/Romantic/processed_pairs
+# full_abc_romantic: /shared/omr/Romantic/full_abc

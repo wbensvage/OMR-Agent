@@ -1,0 +1,17 @@
+# E1-syn: validity of the reference-free symbolic judge on synthetic recognition errors (hypothesis H1).
+# Pre-registered pass criteria (records/experiments.md): on split `val`,
+#   spearman >= 0.5, auroc_abs >= 0.8, pair_rank_acc >= 0.75; per-family detection reported, no threshold.
+runner: e1_syn
+seed: 20261113
+splits: [dev, val]          # test split is reserved; never used in Phase 1
+max_pages_per_work: 6
+single_per_op: 2            # single-edit variants per op per page (per-op detection)
+severities: [1, 2, 4, 8]    # number of edits in mixed variants
+mixed_per_severity: 2
+workers: 12
+# Conservative quarantine of the six confirmed octave-clef defects (whole works).
+# Remaining references are not certified against source; E1 measures injected deltas.
+exclude_works: [Mozart/k488, Samuel Kubik/dk29]
+judge:
+  range_steps: 10           # 5 ledger lines
+  use_m2ps: true
