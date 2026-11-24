@@ -4,6 +4,95 @@ from fractions import Fraction
 import json
 from omr_agent.data.pdmx import xml_root
 STATE_FIELDS=("key_signature","key_mode_metadata","key_display","meter_signature","meter_display","clef_signature","clef_display","transpose")
+
+
+class InvalidProvenanceMap(ValueError):
+    """Structurally invalid mapping; not an XML or musical-difference exception."""
+
+    def __init__(self, reason, field=None, row_index=None):
+        self.reason = reason
+        self.field = field
+        self.row_index = row_index
+        super().__init__(":".join(str(x) for x in (reason, field, row_index) if x is not None))
+
+
+def validated_reader_maps(provenance, *, source=False):
+    """Validate declared reader keys only; caller SHA/authority bindings stay external."""
+    if type(source) is not bool:
+        raise InvalidProvenanceMap("INVALID_SOURCE_ROLE")
+    if source:
+        if provenance is not None:
+            raise InvalidProvenanceMap("SOURCE_ROLE_WITH_READER_PROVENANCE")
+        return {}, {}
+    if not isinstance(provenance, dict):
+        raise InvalidProvenanceMap("PROVENANCE_NOT_DICT")
+
+    def label(value, field, index):
+        if isinstance(value, bool) or not (
+                isinstance(value, int) or isinstance(value, str) and value.strip()):
+            raise InvalidProvenanceMap("INVALID_MAPPING_LABEL", field, index)
+        return str(value)
+
+    maps = []
+    for field, reader_key, source_key in (
+        ("reader_to_source_staff", "staff", "source_staff"),
+        ("reader_to_source_voice", "voice", "source_voice"),
+    ):
+        if field not in provenance:
+            raise InvalidProvenanceMap("MISSING_MAPPING_FIELD", field)
+        rows = provenance[field]
+        if not isinstance(rows, list):
+            raise InvalidProvenanceMap("MAPPING_NOT_LIST", field)
+        mapping = {}
+        for index, row in enumerate(rows):
+            if not isinstance(row, dict):
+                raise InvalidProvenanceMap("MAPPING_ROW_NOT_DICT", field, index)
+            if any(key not in row for key in ("part", reader_key, source_key)):
+                raise InvalidProvenanceMap("MISSING_MAPPING_ROW_KEY", field, index)
+            part = row["part"]
+            if not isinstance(part, str) or not part.strip():
+                raise InvalidProvenanceMap("INVALID_MAPPING_PART", field, index)
+            key = (part, label(row[reader_key], field, index))
+            target = label(row[source_key], field, index)
+            if key in mapping:
+                raise InvalidProvenanceMap("DUPLICATE_READER_MAPPING_KEY", field, index)
+            mapping[key] = target
+        maps.append(mapping)
+    return tuple(maps)
+
+
+def _invalid_mapping_report(error):
+    flag = dict(reason=error.reason, mapping_field=error.field, row_index=error.row_index)
+
+    def unmeasured():
+        return dict(equal=None, removed=None, added=None, removed_examples=[], added_examples=[])
+
+    names = (*STATE_FIELDS, "other_attribute_coverage", "logical_staff_topology",
+             "direction_semantic_events", "direction_spanner_connectivity", "rest_intervals")
+    fields = {
+        name: dict(**unmeasured(), status="NA", complete=False, equal_over_complete=None,
+                   flags=[dict(flag)], coverage_flags=[dict(flag)])
+        for name in names
+    }
+    for name in STATE_FIELDS:
+        fields[name].update(missing_initial_or_carry_state=[], missing_state_count=None,
+                            source_contexts=None, candidate_contexts=None,
+                            redundant_same_state_declarations_collapsed=False)
+    fields["other_attribute_coverage"].update(source_uncovered=[], candidate_uncovered=[])
+    fields["direction_spanner_connectivity"]["reason"] = error.reason
+    fields["rest_intervals"]["raw_rest_token_differences"] = unmeasured()
+    return dict(
+        schema="source-bound-semantic-active-state-v1", status="NA", complete=False,
+        fields=fields, raw_source_declarations=[], raw_candidate_declarations=[],
+        raw_source_directions=[], raw_candidate_directions=[],
+        source_topology=[], candidate_topology=[],
+        all_declared_components_complete_equal=False,
+        mapping_validation=dict(status="INVALID", **flag, comparison_not_performed=True),
+        limits=["Mapping structure was rejected; no XML fields or differences were measured",
+                "Mapping validation does not establish caller SHA bindings or source-PDF authority"],
+        training_eligible=False, evaluation_eligible=False,
+    )
+
 def enc(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(",",":"))
 def raw(e):return [e.tag,dict(e.attrib),(e.text or "").strip(),[raw(c) for c in e]]
 def semantic_direction_node(e):
@@ -24,10 +113,9 @@ def union(xs):
   else:out.append([a,b])
  return [[str(a),str(b)] for a,b in out]
 def features(xml,*,provenance=None,source=False):
+ sm,vm=validated_reader_maps(provenance,source=source)
  root=xml_root(xml);parts=root.findall("part");states={k:defaultdict(list) for k in STATE_FIELDS}
  flags=defaultdict(list);declarations=[];directions=[];rests=[];notes=[];grids=defaultdict(set);topology=[];uncovered_attributes=[];raw_directions=[];measure_counts=[]
- sm={} if source else {(a["part"],str(a["staff"])):str(a["source_staff"]) for a in (provenance or {}).get("reader_to_source_staff",[])}
- vm={} if source else {(a["part"],str(a["voice"])):str(a["source_voice"]) for a in (provenance or {}).get("reader_to_source_voice",[])}
  if source and len(parts)!=1:flags["all"].append(dict(reason="SOURCE_MULTIPART_UNSUPPORTED",parts=len(parts)))
  def fail(field,reason,**kw):flags[field].append(dict(reason=reason,**kw))
  def mapped_staff(pid,st):
@@ -228,7 +316,11 @@ def _rest_report(a,b):
  r.update(status="EQUAL" if complete and r["equal"] else "DIFF" if complete else "NA",complete=complete,equal_over_complete=r["equal"] if complete else None,flags=flags,raw_rest_token_differences=diff(at,bt),scope="exact visible/hidden interval union per measure/logicalvoice/staff, raw token changes separate; no padding autoacceptance")
  return r
 def compare_semantic_state(source_xml,candidate_xml,provenance):
- a=features(source_xml,source=True);b=features(candidate_xml,provenance=provenance)
+ try:
+  validated_reader_maps(provenance)
+  a=features(source_xml,source=True);b=features(candidate_xml,provenance=provenance)
+ except InvalidProvenanceMap as error:
+  return _invalid_mapping_report(error)
  fields={k:_state_report(a,b,k) for k in STATE_FIELDS}
  def event_report(counter_a,counter_b,flags):
   r=diff(counter_a,counter_b);complete=not flags
@@ -243,4 +335,4 @@ def compare_semantic_state(source_xml,candidate_xml,provenance):
  has_span=any(x[4] in spanners for x in a["direction_events"]+b["direction_events"])
  fields["direction_spanner_connectivity"]=dict(status="NA" if has_span else "EQUAL",complete=not has_span,equal_over_complete=True if not has_span else None,reason="Event parameters are compared, but no start/stop endpoint certification in this contract" if has_span else "No spanner events")
  fields["rest_intervals"]= _rest_report(a,b)
- return dict(schema="source-bound-semantic-active-state-v1",fields=fields,raw_source_declarations=a["raw_attribute_declarations"],raw_candidate_declarations=b["raw_attribute_declarations"],raw_source_directions=a["raw_directions"],raw_candidate_directions=b["raw_directions"],source_topology=a["topology"],candidate_topology=b["topology"],all_declared_components_complete_equal=all(x.get("complete") and x.get("equal_over_complete") is True for x in fields.values()),limits=["Same measure ordinal and exact Fraction positions, no alignment search or tolerance","Actual converter provenance only, not publisher identity or originalPDF visual proof","Key signature separate from mode metadata and print attributes; no invented major mode","Unknown attribute/type/scope and missing state retain NA; transpose absence retained explicitly","Directions preserve supported type events/offset/staff/voice/rawwords, event equality does not certify hairpin/pedal endpoints","Rest interval union is not equal raw symbols or automatic hidden-padding permission","Part metadata, complete notation/visual fidelity, rights, silver and training permission are outside this report"],training_eligible=False,evaluation_eligible=False)
+ return dict(schema="source-bound-semantic-active-state-v1",fields=fields,raw_source_declarations=a["raw_attribute_declarations"],raw_candidate_declarations=b["raw_attribute_declarations"],raw_source_directions=a["raw_directions"],raw_candidate_directions=b["raw_directions"],source_topology=a["topology"],candidate_topology=b["topology"],all_declared_components_complete_equal=all(x.get("complete") and x.get("equal_over_complete") is True for x in fields.values()),limits=["Mapping structure only; caller SHA/source bindings and source-PDF authority remain external","Same measure ordinal and exact Fraction positions, no alignment search or tolerance","Actual converter provenance only, not publisher identity or originalPDF visual proof","Key signature separate from mode metadata and print attributes; no invented major mode","Unknown attribute/type/scope and missing state retain NA; transpose absence retained explicitly","Directions preserve supported type events/offset/staff/voice/rawwords, event equality does not certify hairpin/pedal endpoints","Rest interval union is not equal raw symbols or automatic hidden-padding permission","Part metadata, complete notation/visual fidelity, rights, silver and training permission are outside this report"],training_eligible=False,evaluation_eligible=False)
