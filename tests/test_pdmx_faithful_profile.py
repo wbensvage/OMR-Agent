@@ -24,7 +24,7 @@ GROUP = "instrument_unconfirmed"
 
 def fake_readers(_text):
     return {version: {"ok": True, "signature": "synthetic-reader-stub",
-                      "field_signatures": {"stub_field": {"count": 1, "sha256": "stub"}}}
+                      "field_signatures": {field: {"count": 1, "sha256": "0" * 64} for field in processor.FIELDS}}
             for version in ("v238", "v245")}
 
 
