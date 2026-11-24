@@ -38,3 +38,46 @@ Thumbs.db
 *~
 *.partial
 *.crdownload
+
+# Local research evidence and recoverable maintenance backups.
+/.local/
+/.tmp/
+/tmp/
+/output/
+/tmp_paper_D.md
+
+# Dated execution/review/recovery scripts are preserved at their original local
+# paths for frozen callers; they are not maintained public command-line tools.
+/scripts/*_[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]*.py
+# This historical implementation is a tested dependency, not a disposable runner.
+!/scripts/pdmx_legato_token_audit_20261121.py
+/scripts/paper_d_progress*.py
+/scripts/prepare_pdmx_review.py
+
+# Local evolving research records (source code and tests remain versioned).
+/records/paper_d_current_dataset_manifest.json
+/records/paper_d_current_gold_reference_manifest.json
+/records/paper_d_current_source_silver_manifest.json
+/records/paper_d_delivery_audit_20261120.md
+/records/paper_d_external_data_plan.md
+/records/paper_d_formal_experiment_contract_v0_1.json
+/records/paper_d_formal_experiment_contract_v0_1.md
+/records/paper_d_formal_pilot_protocol_v1.md
+/records/paper_d_formal_pilot_protocol_v2_r02.md
+/records/paper_d_future_selection_enforcement.json
+/records/paper_d_methods_results_prototype_20261120.md
+/records/paper_d_methods_results_prototype_20261121.md
+/records/paper_d_methods_results_prototype_20261121_closure.md
+/records/paper_d_model_runbook_20261120.md
+/records/paper_d_model_runbook_batch12_20261120.md
+/records/paper_d_progress.json
+/records/paper_d_progress.md
+/records/paper_d_progress_history.jsonl
+/records/paper_d_prototype_datasheet_20261120.md
+/records/paper_d_research_baseline_v2.json
+/records/paper_d_research_baseline_v3.json
+/records/paper_d_rule_scope_v1_20261120.md
+/records/paper_d_source_license_evidence_20261120.md
+/records/pdmx_data_handoff.md
+/records/pdmx_intake.md
+/records/rule_evolution_policy.md

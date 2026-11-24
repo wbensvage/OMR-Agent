@@ -1,0 +1,21 @@
+name: Source checkout tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install renderer
+        run: sudo apt-get update && sudo apt-get install -y abcm2ps
+      - name: Install source checkout
+        run: python -m pip install -e '.[dev]'
+      - name: Test without local research assets
+        env:
+          PYTHONPATH: src:.
+        run: python -m pytest -q --disable-warnings -p no:cacheprovider

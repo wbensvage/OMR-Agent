@@ -75,8 +75,24 @@ def test_inline_voice_profile_is_lossless_and_editable():
         assert note_error(musicxml.parse(a.output),musicxml.parse(b.output))==0
 
 
-def test_partition_and_stats():
-    assert all(work_split(p.work_key) in {'dev', 'val', 'test'} for p in load_pages())
+def test_partition_and_stats(tmp_path, monkeypatch):
+    import json
+    from omr_agent.data import pairs
+    manifest = [{
+        "status": "ok", "composer": "Synthetic composer", "work": "Fixture work",
+        "pair_id": "fixture", "source_sha256": "0" * 64,
+        "pages": [{"ok": True, "page": 1, "abc": "one.abc", "pdf": "one.pdf"},
+                  {"ok": False, "page": 2, "abc": "two.abc", "pdf": "two.pdf"}],
+    }]
+    (tmp_path / "manifest.jsonl").write_text(json.dumps(manifest[0]) + "\n", encoding="utf8")
+    (tmp_path / "romantic.json").write_text(
+        json.dumps({"works": {"Synthetic composer/Fixture work": "dev"}}), encoding="utf8"
+    )
+    monkeypatch.setattr(pairs, "paths", lambda: {"pairs_romantic": str(tmp_path), "splits_root": str(tmp_path)})
+    pages = load_pages()
+    assert len(pages) == 1
+    assert pages[0].pair_id == "fixture"
+    assert work_split(pages[0].work_key) == "dev"
     assert auroc([0, 1, 2], [0, 1, 1]) == 1
     assert auroc([1, 1], [0, 1]) == .5
     assert spearman([1, 2, 3], [3, 2, 1]) == pytest.approx(-1)

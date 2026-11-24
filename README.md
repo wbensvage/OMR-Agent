@@ -6,7 +6,8 @@ Existing code implements local feasibility probes; the complete planned system i
 still under development. Historical probe numbers are distinct from A-E*/D-E*.
 
 For a fresh clone, environment setup, asset handoff and collaboration conventions,
-start with [CONTRIBUTING.md](CONTRIBUTING.md). Data, weights, model checkouts and raw
+start with [CONTRIBUTING.md](CONTRIBUTING.md). Engineering boundaries, local history
+and validation are described in [docs/engineering.md](docs/engineering.md). Data, weights, model checkouts and raw
 run artifacts are distributed separately; cloning Git alone does not reproduce the
 historical experiments.
 

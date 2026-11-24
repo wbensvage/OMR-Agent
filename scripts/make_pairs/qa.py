@@ -64,7 +64,7 @@ def _connects(region: np.ndarray) -> bool:
 
 
 def check_page(svg: Path, planned_systems: list[int], got: list[int], n_svgs: int, page_msgs: list[dict],
-               full_msgs: list[dict]) -> dict:
+               full_msgs: list[dict], *, rasterizer=None) -> dict:
     """``got``: bars per system of this render (layout.page_systems, phantom bars removed)."""
     layout = parse_page_svg(svg)
     hard: dict[str, bool] = {}
@@ -84,7 +84,8 @@ def check_page(svg: Path, planned_systems: list[int], got: list[int], n_svgs: in
     if any(m["message"].startswith("Line overfull") for m in page_msgs):
         soft.append("overfull")
 
-    img, pad, scale = expanded_raster(svg, dpi=DPI)
+    rasterize = expanded_raster if rasterizer is None else rasterizer
+    img, pad, scale = rasterize(svg, dpi=DPI)
     ink = img < INK
     h, w = ink.shape
     inner = ink[int(round(pad)): h - int(round(pad)), int(round(pad)): w - int(round(pad))]

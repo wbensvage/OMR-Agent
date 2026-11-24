@@ -1,0 +1,13 @@
+# Paths are relative to this repository; no predecessor files are modified.
+raw_root: ../Audio2PianoScore/fapvar/data/PDMX/raw
+legacy_layout: ../Ma/pdf2abc/artifacts/audits/pdmx-layout-scan/pdmx_layout_scan.csv
+legacy_abc: ../Ma/pdf2abc/data/external/pdmx-abc
+legacy_pages: ../Ma/pdf2abc/data/external/pdmx-pages
+stock_converter: third_party/xml2abc/stock174/xml2abc.py
+output_root: data/PDMX/intake_v1
+converter_flags: ["-d", "8", "-c", "6", "-x"]
+seed: pdmx-intake-20261117-v1
+timeout_seconds: 120
+# A conservative initial rule subset, not the completed D2 standardizer.
+compatibility_rules: [R21, S21, S22, S24]
+structural_rules: [R51]

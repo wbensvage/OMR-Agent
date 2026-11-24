@@ -10,8 +10,10 @@ Neither tool is thread-safe in-process; parallelise with processes, not threads.
 from __future__ import annotations
 
 import contextlib
+import copy
 import importlib.util
 import io
+import math
 import os
 import re
 import subprocess
@@ -40,19 +42,34 @@ def _abc2xml_module(version: str):
     spec = importlib.util.spec_from_file_location(f"abc2xml_{version}", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    # Both vendored readers alias mutable class defaults when resetting.
+    # U: definitions and page directives otherwise leak into later files.
+    mod._omr_mutable_defaults={
+        key:copy.deepcopy(value) for key,value in vars(mod.MusicXml).items()
+        if isinstance(value,(dict,list,set))}
     return mod
 
 
-def abc2xml(text: str, version: str = "v238") -> ToolResult:
+def _reset_reader_defaults(mod):
+    for key,value in mod._omr_mutable_defaults.items():
+        setattr(mod.MusicXml,key,copy.deepcopy(value))
+    mod.prevloc=0
+
+def abc2xml(text: str, version: str = "v238", *, preserve_merged_rests: bool = False) -> ToolResult:
+    if type(preserve_merged_rests) is not bool:
+        raise ValueError("preserve_merged_rests must be an explicit boolean")
     mod = _abc2xml_module(version)
     buf = io.StringIO()
     exc = None
     xml = None
     with contextlib.redirect_stderr(buf), contextlib.redirect_stdout(buf):
         try:
-            xml = mod.fixDoctype(mod.mxm.parse(text, False, False, False))
+            _reset_reader_defaults(mod)
+            xml = mod.fixDoctype(mod.mxm.parse(text, preserve_merged_rests, False, False))
         except Exception as e:  # noqa: BLE001 - any failure of the tool is a verdict, not a crash
             exc = repr(e)
+        finally:
+            _reset_reader_defaults(mod)
     msgs = buf.getvalue().splitlines()
     if hasattr(mod, "getInfo"):
         msgs += mod.getInfo().splitlines()
@@ -80,9 +97,14 @@ def xml2abc(xml: str) -> ToolResult:
     return ToolResult(ok=bool(abc), output=abc, messages=lines)
 
 
-def abcm2ps(text: str, scale: str | None = None, svg_out: str | None = None) -> ToolResult:
+def abcm2ps(text: str, scale: str | None = None, svg_out: str | None = None,
+            *, timeout_seconds: float = 120) -> ToolResult:
     """Render with abcm2ps. Returns error/warning lines (layout-only hints removed).
     If svg_out is given, writes SVG pages with that stem (abcm2ps -g)."""
+    if (isinstance(timeout_seconds, bool)
+            or not isinstance(timeout_seconds, (int, float))
+            or not math.isfinite(timeout_seconds) or timeout_seconds <= 0):
+        raise ValueError("timeout_seconds must be a finite positive number")
     exe = paths()["abcm2ps"]
     with tempfile.TemporaryDirectory() as td:
         src = os.path.join(td, "in.abc")
@@ -90,7 +112,12 @@ def abcm2ps(text: str, scale: str | None = None, svg_out: str | None = None) -> 
             f.write(text)
         out = svg_out or os.path.join(td, "out.svg")
         cmd = [exe, "-k", "32768", "-g"] + (["-s", scale] if scale else []) + ["-O", out, src]
-        p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=td)
+        try:
+            p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
+                               errors="replace", cwd=td, timeout=timeout_seconds)
+        except subprocess.TimeoutExpired:
+            return ToolResult(ok=False, output=None,
+                              messages=[f"abcm2ps timeout after {timeout_seconds} seconds"])
     lines = []
     for ln in (p.stdout + p.stderr).splitlines():
         if ("rror" in ln or "arning" in ln) and not _M2PS_LAYOUT.search(ln):

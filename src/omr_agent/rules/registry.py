@@ -31,7 +31,10 @@ class Rule:
         return repair(abc,rule_ids=[self.id])
 
     def apply_body(self, body: str) -> tuple[str, int]:
+        # Whole ABC fields (especially lyrics) are not music; preserve them verbatim.
+        field_spans = [m.span() for m in re.finditer(r"(?m)^[A-Za-z]:[^\n]*", body)]
         protected = [m.span() for m in re.finditer(r'"[^"\n]*"|%[^\n]*|\[[A-Za-z]:[^\]\n]*\]', body)]
+        protected += field_spans
         hits = [m for m in re.finditer(self.pattern, body)
                 if not any(m.start() < b and m.end() > a for a, b in protected)]
         for m in reversed(hits):

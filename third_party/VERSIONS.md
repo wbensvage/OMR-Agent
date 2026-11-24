@@ -8,6 +8,15 @@
 
 abcm2ps: EasyABC bundle 8.14.12, path set in `configs/paths.yaml`.
 
+## PDMX intake, 2026-11-17
+
+- `xml2abc/stock174/xml2abc.py`: original v174 copied byte-for-byte from
+  `../Audio2PianoScore/fapvar/tools/xml2abc/xml2abc.py`, with its LGPL/copyright
+  header retained. This is distinct from the patched instrumentation converter
+  `xml2abc/xml2abc.py`. The intake pilot records the executed file's SHA256.
+- Original v174 is a versioned baseline, not a claim that it is the latest upstream.
+  PDMX development pilot details and limitations: `records/pdmx_intake.md`.
+
 ## C validation, 2026-11-13
 
 - xml2abc/xml2abc.py: v174 + pdf2abc patches, copied unchanged from

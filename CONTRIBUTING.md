@@ -61,7 +61,7 @@ copista/rokot的CUDA torch包需要对应的PyTorch包索引；不要把三个�
 - `runs/`的历史原始结果与快照；备份时保留完整目录结构。
 
 本轮文件盘点为722段ABC，配对717成功/5失败；冻结划分36 dev/12 val/13 test作品。
-本仓库的`data/PDMX/`和`data/private/`目前为空，前序资产数量不代表已交付。
+`data/PDMX/`和`data/private/`属于本地独立资产，不随 Git 分发；克隆仓库不会取得已有研究材料。
 文件级成功率不能代替字段正确性；已知gold缺陷见方案和`records/data_memory.md`。
 推理不读取参考或生成undo；已观察dev/val与最终test的用途遵循两篇方案。
 

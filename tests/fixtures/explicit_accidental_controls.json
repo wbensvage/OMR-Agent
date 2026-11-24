@@ -1,0 +1,57 @@
+{
+  "controls": [
+    {
+      "name": "explicit_natural_tie_stop",
+      "key": "F",
+      "body": "=B4- | =B B B B | B4 |]",
+      "expected": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "name": "implicit_tie_no_state_pollution",
+      "key": "F",
+      "body": "=B4- | B B B B |]",
+      "expected": [
+        0,
+        0,
+        -1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "name": "explicit_sharp_and_bar_reset",
+      "key": "C",
+      "body": "^F4- | ^F F F F | F4 |]",
+      "expected": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "separate_voice_state_no_leak",
+      "key": "F",
+      "body": "V:1\n=B B B B |\nV:2\nB B B B |",
+      "expected": [
+        0,
+        0,
+        0,
+        0,
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    }
+  ]
+}
