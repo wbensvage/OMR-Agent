@@ -18,6 +18,12 @@ python -S scripts/paper_d_team.py --help
 
 完整库安装与协作见 [CONTRIBUTING.md](CONTRIBUTING.md) 和 [工程说明](docs/engineering.md)。原Paper A/D方案作为背景保留，当前团队任务以新的任务入口和Stage 2验收记录为准。
 
+## Paper A：三人、两阶段执行
+
+从 [Paper A执行入口](docs/paper_a/README.md) 开始。三位成员分别负责环境/执行/独立评价、诊断反馈、音乐状态/决策/策略训练；每位成员有独立开工指南，两个stage贯穿同一模块。目录包含8份Markdown及25项/100分任务基线，并对应高级机器学习final project的环境、harness、训练和self-judge闭环及课程交付。
+
+人话说明见 [tmp_paper_A.md](tmp_paper_A.md)。成员成果在用户指定的 **paper A stages** 统一合并、集成与验收；历史Paper A方案保留为背景。
+
 ## 历史试验入口：复现旧实验时再看
 
 以下保留前序开发实验的命令和局限；它们不构成新成员开工步骤，也不描述Stage 2当前进度。
