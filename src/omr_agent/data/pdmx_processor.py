@@ -7,6 +7,26 @@ from omr_agent.agent.operators import apply_operator
 
 COMPATIBILITY=("R21","S21","S22","S24")
 PROFILE="pdmx-conservative-development-v5-rest-preserving"
+FAITHFUL_PROFILE="pdmx-faithful-development-v1"
+FAITHFUL_COMPATIBILITY=("S21","S22","S24")
+
+
+def select_rules(profile=PROFILE, *, source_group, enable_structural=False):
+    """Select declared development policy before any reader or spelling gate."""
+    if profile == PROFILE:
+        rules = COMPATIBILITY
+    elif profile == FAITHFUL_PROFILE:
+        rules = FAITHFUL_COMPATIBILITY
+    else:
+        raise ValueError(f"Unknown processor profile: {profile!r}")
+    if enable_structural:
+        if profile == FAITHFUL_PROFILE:
+            raise ValueError("Faithful profile does not authorize structural R51 execution")
+        if source_group != "source_piano_solo_2staff":
+            raise ValueError("Structural subset requires explicit single-part two-staff piano source group")
+        rules += ("R51",)
+    return rules
+
 def digest(text):return hashlib.sha256(text.encode("utf-8")).hexdigest()
 def inspect(text):
     readers={}
@@ -72,9 +92,8 @@ def letter_spelling_proposal(text,render_validation_root=None):
     except Exception as e:
         report.update(status="held_renderer_failure",renderer_error=repr(e));return text,report,raw
 
-def process(text,source_group,enable_structural=False,*,enable_spelling=False,enable_decoration_aliases=False,enable_letter_decorations=False,render_validation_root=None):
-    if enable_structural and source_group!="source_piano_solo_2staff":
-        raise ValueError("Structural subset requires explicit single-part two-staff piano source group")
+def process(text,source_group,enable_structural=False,*,enable_spelling=False,enable_decoration_aliases=False,enable_letter_decorations=False,render_validation_root=None,profile=PROFILE):
+    rules = select_rules(profile, source_group=source_group, enable_structural=enable_structural)
     c1=text.replace("\r\n","\n").replace("\r","\n")
     spelling=dict(enabled=bool(enable_spelling),status="disabled",rule="F01_explicit_integer_half_length")
     spelling_candidate=None
@@ -92,7 +111,6 @@ def process(text,source_group,enable_structural=False,*,enable_spelling=False,en
         c1,letter_spelling,letter_candidate=letter_spelling_proposal(c1,render_validation_root)
         letter_spelling["enabled"]=True
     current=c1;checks=inspect(current);baseline=checks
-    rules=COMPATIBILITY+(("R51",) if enable_structural else ())
     proposals=[];logs=[]
     if spelling_candidate is not None:proposals.append(dict(rule="F01",text=spelling_candidate))
     if decoration_candidate is not None:proposals.append(dict(rule="F02",text=decoration_candidate))
@@ -117,7 +135,7 @@ def process(text,source_group,enable_structural=False,*,enable_spelling=False,en
         for rule in rules:raw,_=apply_operator(raw,rule)
         fixed=(raw==current)
     except Exception:fixed=False
-    return dict(reader_profile=dict(versions=["v238","v245"],preserve_merged_rests=True),profile=PROFILE+("-F01-optin" if enable_spelling else "")+("-F02-optin" if enable_decoration_aliases else "")+("-F03-optin" if enable_letter_decorations else ""),source_group=source_group,C0=text,C1=c1,C2=current,
+    return dict(reader_profile=dict(versions=["v238","v245"],preserve_merged_rests=True),base_profile=profile,profile=profile+("-F01-optin" if enable_spelling else "")+("-F02-optin" if enable_decoration_aliases else "")+("-F03-optin" if enable_letter_decorations else ""),source_group=source_group,C0=text,C1=c1,C2=current,
                 spelling=spelling,decoration_spelling=decoration_spelling,letter_spelling=letter_spelling,c1_changed=c1!=text.replace("\r\n","\n").replace("\r","\n"),
                 proposals=proposals,rules=logs,baseline_readers=baseline,final_readers=checks,
                 reader_preserved=equivalent(baseline,checks),raw_rules_fixed_point=fixed,
@@ -132,6 +150,8 @@ def implementation_manifest():
     root=Path(__file__).resolve().parents[3]
     relative=[
         "src/omr_agent/data/pdmx_processor.py",
+        "src/omr_agent/data/pdmx_processing_scope.py",
+        "src/omr_agent/rules/repairs/filler.py",
         "src/omr_agent/data/pdmx.py",
         "src/omr_agent/data/pdmx_field_compare.py",
         "src/omr_agent/abc/spelling.py",
@@ -154,14 +174,16 @@ def main():
     p=argparse.ArgumentParser(__doc__)
     p.add_argument("input",type=Path);p.add_argument("output",type=Path)
     p.add_argument("--source-group",required=True);p.add_argument("--enable-structural",action="store_true")
+    p.add_argument("--profile",default=PROFILE,help="Explicit development policy; not a visual correctness certificate")
     p.add_argument("--enable-spelling",action="store_true",help="Opt-in F01 integer half-length spelling; dual-reader field checks; development only")
     p.add_argument("--enable-decoration-aliases",action="store_true",help="Opt-in project decoration spelling aliases; preserve breath/fingering; development only")
     p.add_argument("--enable-letter-decorations",action="store_true",help="Opt-in F03 protected letter decorations, requires strict renderer gate")
     a=p.parse_args()
+    select_rules(a.profile, source_group=a.source_group, enable_structural=a.enable_structural)
     if a.output.exists():raise ValueError("Output already exists; use a new version directory")
     text=a.input.read_bytes().decode("utf-8-sig")
     a.output.mkdir(parents=True)
-    result=process(text,a.source_group,a.enable_structural,enable_spelling=a.enable_spelling,enable_decoration_aliases=a.enable_decoration_aliases,enable_letter_decorations=a.enable_letter_decorations,render_validation_root=a.output/"validation" if a.enable_letter_decorations else None)
+    result=process(text,a.source_group,a.enable_structural,profile=a.profile,enable_spelling=a.enable_spelling,enable_decoration_aliases=a.enable_decoration_aliases,enable_letter_decorations=a.enable_letter_decorations,render_validation_root=a.output/"validation" if a.enable_letter_decorations else None)
     for c in ("C0","C1","C2"):(a.output/(c+".abc")).write_bytes(result.pop(c).encode("utf-8"))
     proposals=result.pop("proposals")
     for i,proposal in enumerate(proposals):(a.output/(str(i)+"_"+proposal["rule"]+"_proposal.abc")).write_bytes(proposal["text"].encode("utf-8"))
