@@ -5,6 +5,7 @@ from omr_agent.abc.tools import abc2xml
 from omr_agent.data.pdmx import preservation_signature
 from omr_agent.data.pdmx_field_compare import FIELDS
 from omr_agent.agent.operators import apply_operator
+from omr_agent.data.pdmx_rollback import stage_artifacts
 
 COMPATIBILITY=("R21","S21","S22","S24")
 PROFILE="pdmx-conservative-development-v5-rest-preserving"
@@ -281,6 +282,7 @@ def process(text,source_group,enable_structural=False,*,enable_spelling=False,en
                 external_checks=task_context["external_checks"],reader_profile=dict(versions=["v238","v245"],preserve_merged_rests=True),base_profile=profile,profile=profile+("-F01-optin" if enable_spelling else "")+("-F02-optin" if enable_decoration_aliases else "")+("-F03-optin" if enable_letter_decorations else ""),source_group=source_group,C0=text,C1=c1,C2=current,
                 spelling=spelling,decoration_spelling=decoration_spelling,letter_spelling=letter_spelling,c1_changed=c1!=text.replace("\r\n","\n").replace("\r","\n"),
                 proposals=proposals,rules=logs,baseline_readers=baseline,final_readers=checks,
+                stage_artifacts=stage_artifacts(dict(C0=text,C1=c1,C2=current)),
                 reader_preserved=preserved,raw_rules_fixed_point=fixed,
                 c2_changed=current!=c1,training_eligible=False,evaluation_eligible=False,
                 limits=["C1 optional F01/F02/F03 experimental spellings, not full normalization",
@@ -293,6 +295,7 @@ def implementation_manifest():
     root=Path(__file__).resolve().parents[3]
     relative=[
         "src/omr_agent/data/pdmx_processor.py",
+        "src/omr_agent/data/pdmx_rollback.py",
         "src/omr_agent/data/pdmx_processing_scope.py",
         "src/omr_agent/rules/repairs/filler.py",
         "src/omr_agent/data/pdmx.py",
