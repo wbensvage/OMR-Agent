@@ -12,6 +12,7 @@
 例如，跨谱表音符在ABC中用什么指令、该作用于哪个voice，由Part 1按客观语义实现；Part 2负责把这个确定版本放进批处理并统计真实结果。
 
 ## 主要代码所有权
+- 用户本地专注Part 1与整体统筹。代码从最新main建立codex/paper-d-stage2-part1-<topic>分支，PR由用户合并；Part 2并行推进数据流程。
 - src/omr_agent/abc/、rules/中的语义操作。
 - pdmx_processor、processing_scope、field_compare、source/semantic及身份桥的核心含义。
 - 共同接口的唯一合并入口；Part 2可提交接口变更和消费者测试。

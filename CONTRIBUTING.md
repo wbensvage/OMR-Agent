@@ -79,6 +79,6 @@ python -m pytest -q --disable-warnings -p no:cacheprovider
 `python -m pytest tests/test_config.py -q -p no:cacheprovider`，无需数据或外部识别器。
 实验入口和历史命令见README；不要在未核对配置和测试权限时直接重跑全部实验。
 
-本次团队交付先从 `codex/paper-d-team-handoff-20261124` 创建各自工作分支；该交付合入主分支后，再统一切换到最新主分支。提交前检查`git diff --cached --stat`及实际文件列表，
-确认没有数据、权重、凭据或个人配置。通过PR合并，实验结果说明数据/规则/模型版本及失败政策。
+团队交付已纳入 `main`。每次从最新 `main` 创建各自工作分支：Part 1用 `codex/paper-d-stage2-part1-<topic>`，Part 2用 `codex/paper-d-stage2-part2-<topic>`。提交前检查`git diff --cached --stat`及实际文件列表，
+确认没有数据、权重、凭据或个人配置。代码提交PR，由用户负责merge；成员和执行agent不自行推送main。实验结果说明数据/规则/模型版本及失败政策。
 更新冻结划分或正式实验协议要形成新版本，不能静默覆盖。

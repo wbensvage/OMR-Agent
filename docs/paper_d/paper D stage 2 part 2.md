@@ -66,7 +66,7 @@ python -S -m unittest discover -s tests -p test_team_delivery.py -v
 附前后资产、规则动作、身份桥覆盖、错误与耗时。worker退出0不能自动授予qualified。
 
 ## 每次怎样交回
-- 首次从交付分支 `codex/paper-d-team-handoff-20261124` 新建自己的工作分支；交付合入主分支前不要从旧main重新起步。
+- 从最新 `main` 新建 `codex/paper-d-stage2-part2-<topic>` 工作分支，提交PR，由用户负责merge。
 - 代码：独立分支PR，固定commit，新增持久代码附必要测试和入口说明。
 - 结果：结果包、run配置、输入/代码/工具版本、逐条终态、日志、汇总与新产物。
 - 不把同一套raw数据来回上传，结果引用已知输入SHA。

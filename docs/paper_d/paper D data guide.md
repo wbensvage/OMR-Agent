@@ -13,13 +13,23 @@
 首批四个ZIP合计约22 MB，可以一起下载；后续大数据包再按任务选择。Part 2成员也可以使用Paper A开发包里的Gold材料做数据加载和工具开发，不需要再复制一份。
 
 ```powershell
-git clone --branch codex/paper-d-team-handoff-20261124 https://github.com/wbensvage/OMR-Agent.git
+git clone --branch main https://github.com/wbensvage/OMR-Agent.git
 cd OMR-Agent
 python --version
 python -S scripts/paper_d_team.py --help
 ```
 
 已有仓库先保存自己的修改，再更新到交付版本。不要先运行历史 `freeze_splits` 或 `run_models` 来初始化。
+
+开始开发前从最新main建立自己的分支。例如Part 2：
+
+```powershell
+git switch main
+git pull --ff-only
+git switch -c codex/paper-d-stage2-part2-data-loader
+```
+
+Part 1采用 `codex/paper-d-stage2-part1-<topic>`。推送自己的分支并提交PR，由用户统一合并main。
 
 ## 二、解压到哪里
 
