@@ -1,0 +1,164 @@
+{
+  "snapshot_date": "2026-11-24",
+  "meaning": "Team handoff snapshot; Stage2 owns later acceptance updates. Not live progress.",
+  "baseline_id": "paper_d_stage2_research_delivery_v2_20261123",
+  "baseline_sha256": "85495baacf283dab0aea2c53e33b9121784ef5cce52c8f121f875a6200d14230",
+  "completed_percentage": 16,
+  "remaining_percentage": 84,
+  "units": [
+    {
+      "id": "S2V2.A1",
+      "weight": 3,
+      "name": "全254077元数据与资源单位登记",
+      "acceptance": "旧验收原范围：全分母资产/单位/unknown登记；不含音乐质量或结构覆盖。",
+      "status": "accepted"
+    },
+    {
+      "id": "S2V2.A2",
+      "weight": 4,
+      "name": "真实版本、rights/use与研究曝光合同",
+      "acceptance": "实际入口消费版本与用途/曝光；声明有限关联域并处理12外域记录及保留域前置条件，负控拒绝有效，不以无命中清白。",
+      "status": "pending"
+    },
+    {
+      "id": "S2V2.A3",
+      "weight": 3,
+      "name": "独立研究问题、任务profile和适用范围冻结",
+      "acceptance": "D自身问题与目标字段/图像层/编制/有源无源/角色合同在实际profile中可查询；规划文本或空壳不够。",
+      "status": "pending"
+    },
+    {
+      "id": "S2V2.B1",
+      "weight": 1,
+      "name": "A36+2成本与失败账本",
+      "acceptance": "原40.75s唯一38终态；两编排失败保留；只继承原成本证据。",
+      "status": "accepted"
+    },
+    {
+      "id": "S2V2.B2",
+      "weight": 1,
+      "name": "B1四例材料与成本账本",
+      "acceptance": "原26.015s四例24calls、24PDF页21材料化3cap、两SVG失败、32源-reader NA全部保留。",
+      "status": "accepted"
+    },
+    {
+      "id": "S2V2.B3",
+      "weight": 4,
+      "name": "Gold R/O/S/T与code/skill单一作用域注册",
+      "acceptance": "现存条目逐一取舍；选定核心族落到实际代码/源依赖/编制/拒绝与旧案例证据；编辑约定与确定性规范分开；空矩阵不完成。",
+      "status": "pending"
+    },
+    {
+      "id": "S2V2.B4",
+      "weight": 8,
+      "name": "选定规则族真实确定性工具与回滚",
+      "acceptance": "实际caller执行采用子集，具真实触发/变化/正确输入/边界拒绝和损伤保护；checker与editor分开，不以全NOOP/HOLD完成。",
+      "status": "pending"
+    },
+    {
+      "id": "S2V2.B5",
+      "weight": 6,
+      "name": "原PDF区域、源声明与字段的可识别链",
+      "acceptance": "同一预锁小节及必要邻域，独立印刷锚/参考权威，缺mapping/跨界证据保NA，机器证书不当PDF真值。",
+      "status": "accepted"
+    },
+    {
+      "id": "S2V2.C1",
+      "weight": 8,
+      "name": "生产frame完整内容终态与费用",
+      "acceptance": "G3前锁ID/SHA和预算；逐ID尝试/可证明域外拒绝/失败/未尝试/NA，全分母费用与谱系闭合；纯metadata不完成。",
+      "status": "pending"
+    },
+    {
+      "id": "S2V2.C2",
+      "weight": 12,
+      "name": "非平凡task-qualified实际资源产出",
+      "acceptance": "真实yield/cost后G3前锁非零数目或非平凡覆盖及增量用途，实际达成、独立质量验收；不0目标/后降门/旧103重新打包。",
+      "status": "pending"
+    },
+    {
+      "id": "S2V2.C3",
+      "weight": 5,
+      "name": "可加载raw-derived-corrected-held身份闭包",
+      "acceptance": "全frame版本/原始/派生/字段修订/失败/held可实际加载查询，原PDF与synthetic、用途与权限分别强制执行。",
+      "status": "pending"
+    },
+    {
+      "id": "S2V2.D1",
+      "weight": 1,
+      "name": "四页用户局部印刷事实接收",
+      "acceptance": "只继承起始staff/clef/附号原话-题目-页SHA的忠实接收，不是全谱gold/两真人或保留验证。",
+      "status": "accepted"
+    },
+    {
+      "id": "S2V2.D2",
+      "weight": 4,
+      "name": "方法冻结、实际比较与独立PDF判据",
+      "acceptance": "具可执行策略/共同目标/失败NA账本；方法结果先冻结后独立PDF事实；既有策略相同则合并，实际contrast可识别；准备/空选择不完成。",
+      "status": "accepted"
+    },
+    {
+      "id": "S2V2.D3",
+      "weight": 7,
+      "name": "分层自然样本真实覆盖与产率",
+      "acceptance": "事前框架与概率/层权重，正确/问题/失败/NA共同分母；逐族触发/可判/覆盖/成本及不确定性，不用专项代自然发生率。",
+      "status": "pending"
+    },
+    {
+      "id": "S2V2.D4",
+      "weight": 6,
+      "name": "复杂与罕见结构专项能力",
+      "acceptance": "按预定结构定义覆盖必要核心族、真实正/负/边界例；开发/人工难例与合成分别标记，实际修改/拒绝可判，不称自然比例。",
+      "status": "pending"
+    },
+    {
+      "id": "S2V2.D5",
+      "weight": 7,
+      "name": "开发后独立保留验证",
+      "acceptance": "group/exposure/版本/规则/分析先冻后打开未参与本轮开发的source组；不拿已曝光Gold/200/372/A36/B1改名，调参后保原轮并转开发。",
+      "status": "pending"
+    },
+    {
+      "id": "S2V2.D6",
+      "weight": 5,
+      "name": "真实编辑误改、正确拒绝与不可判范围",
+      "acceptance": "独立核验真实编辑、正确输入损伤及有依据拒绝；以实际编辑/独立单位作分母，报告CI、未知与漏检；NOOP不代零风险。",
+      "status": "pending"
+    },
+    {
+      "id": "S2V2.E1",
+      "weight": 4,
+      "name": "D独立参考质量与实际评价影响",
+      "acceptance": "实际同任务同输入固定contrast检验raw/qualified/隔离对参考或评价结论的影响；沿用原预测权限，负结果可接受但不能无可识别contrast或新造惩罚公式。",
+      "status": "pending"
+    },
+    {
+      "id": "S2V2.E2",
+      "weight": 4,
+      "name": "D独立可用覆盖、代价与对照用途",
+      "acceptance": "真实raw/现有工具/合格路线同分母覆盖与代价，失败全集及共同有效交集并列；不能以A内部成功替代独立资源价值。",
+      "status": "pending"
+    },
+    {
+      "id": "S2V2.E3",
+      "weight": 2,
+      "name": "PaperA可用版本与不泄露参考的交接",
+      "acceptance": "真实版本/工具/profile接口和用途门的消费证据，runtime/reference隔离、提交后评价；允许异步交付，不要求A策略/学习结果或等D投稿。",
+      "status": "pending"
+    },
+    {
+      "id": "S2V2.F1",
+      "weight": 3,
+      "name": "合法实际访问与独立可移植复现",
+      "acceptance": "实际stage2工具/资源与文件级许可、notice、接收者访问和独立复现实证；旧93归档仅继承sameSHA依赖，localzip不等在线。",
+      "status": "pending"
+    },
+    {
+      "id": "S2V2.F2",
+      "weight": 2,
+      "name": "完整D论文、证据闭环与具体venue核",
+      "acceptance": "完整稿与主张/证据/限制对应，沿用NeurIPS下一届2027 E&D工作主选；最终届次call未在此核验，末阶段核官方窗口和材料；Stage1现在不投稿，公开/投稿权限另签。",
+      "status": "pending"
+    }
+  ]
+}

@@ -1,4 +1,26 @@
-# omr_agent
+# OMR-Agent / Paper D
+
+我们整理和验证乐谱数据，并为长篇乐谱转写研究提供工具。新成员按这个顺序开始：
+
+1. **[Paper D任务总入口](<docs/paper_d/paper D tasks.md>)**：目标、Stage 1背景、数据来源与两人分工。
+2. **[Part 2实施指南](<docs/paper_d/paper D stage 2 part 2.md>)**：新成员的工作顺序和验收。
+3. **[数据使用说明](<docs/paper_d/paper D data guide.md>)**：下载、解压、核验和首个可运行任务。
+4. **[数据包索引](docs/paper_d/PACKAGE_INDEX.md)**：实际ZIP、大小、SHA、数量、用途和依赖。
+5. **[Part 1职责](<docs/paper_d/paper D stage 2 part 1.md>)**：规范、核心处理与整体统筹。
+
+Git提供代码、文档和合成测试；真实数据ZIP由协调者通过网盘另发，模型权重另取。团队轻量入口无需GPU或第三方Python依赖：
+
+```powershell
+python -S scripts/paper_d_team.py --help
+```
+
+具体可复制命令见数据使用说明。**新成员不要先运行下面的历史 `freeze_splits` 或 `run_models` 命令来初始化。**
+
+完整库安装与协作见 [CONTRIBUTING.md](CONTRIBUTING.md) 和 [工程说明](docs/engineering.md)。原Paper A/D方案作为背景保留，当前团队任务以新的任务入口和Stage 2验收记录为准。
+
+## 历史试验入口：复现旧实验时再看
+
+以下保留前序开发实验的命令和局限；它们不构成新成员开工步骤，也不描述Stage 2当前进度。
 
 Verifiable long-horizon piano OMR, sharing a rule/verification foundation with Paper D.
 The current research plans are [Paper A](<paper A.md>) and [Paper D](<paper D.md>).

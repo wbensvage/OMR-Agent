@@ -1,0 +1,232 @@
+{
+  "title": "Paper D internal team bundle v1",
+  "description": "Offline schema. The stdlib CLI additionally validates references, exact SHA asset namespaces, relative paths, dependency binding and policy. It does not certify musical correctness or upstream rights.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "package_id",
+    "version",
+    "data_root",
+    "allowed_uses",
+    "forbidden_uses",
+    "records",
+    "files"
+  ],
+  "properties": {
+    "package_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_version": {
+      "const": "paper-d-team-bundle-v1"
+    },
+    "data_root": {
+      "const": "."
+    },
+    "allowed_uses": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "development_smoke",
+          "inventory",
+          "reference_audit"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "forbidden_uses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "asset_id",
+          "path",
+          "sha256",
+          "bytes",
+          "role",
+          "rights_status",
+          "allowed_uses",
+          "exposure",
+          "held",
+          "reference_scope"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "role": {
+            "enum": [
+              "context",
+              "development_label",
+              "input",
+              "license",
+              "metadata",
+              "reference",
+              "report"
+            ]
+          },
+          "rights_status": {
+            "enum": [
+              "cleared_for_team",
+              "metadata_only",
+              "restricted",
+              "unresolved"
+            ],
+            "description": "cleared_for_team means authorization for this internal workflow, not clearance of all upstream copyright."
+          },
+          "allowed_uses": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "development_smoke",
+                "inventory",
+                "reference_audit"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "exposure": {
+            "enum": [
+              "development_exposed",
+              "synthetic_development",
+              "unknown",
+              "unseen_reserved"
+            ]
+          },
+          "held": {
+            "type": "boolean"
+          },
+          "reference_scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "dataset",
+          "version",
+          "record_id",
+          "unit",
+          "section",
+          "split",
+          "exposure",
+          "held",
+          "allowed_uses",
+          "reference_scope",
+          "page_context",
+          "asset_ids"
+        ],
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "record_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "split": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exposure": {
+            "enum": [
+              "development_exposed",
+              "synthetic_development",
+              "unknown",
+              "unseen_reserved"
+            ]
+          },
+          "held": {
+            "type": "boolean"
+          },
+          "allowed_uses": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "development_smoke",
+                "inventory",
+                "reference_audit"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "reference_scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "page_context": {
+            "type": "object"
+          },
+          "asset_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "smoke": {
+            "type": "object",
+            "required": [
+              "input_asset_id"
+            ],
+            "properties": {
+              "input_asset_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "development_label_asset_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

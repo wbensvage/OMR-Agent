@@ -1,0 +1,162 @@
+# 数据下载后，怎样开始工作
+
+先读[任务总入口](<paper D tasks.md>)。本文所有命令在 Git 仓库根目录运行。
+
+## 一、准备代码和数据
+
+1. 获取本次交付的 Git 版本。
+2. 按[数据包索引](PACKAGE_INDEX.md)下载任务需要的 ZIP，包括其依赖包。
+3. Python 使用 3.11 或 3.12。第一遍校验、浏览和加载试验只用标准库，不需要 GPU、模型权重或音乐工具。
+
+网盘链接在协调者上传后填写。Git 中不存真实数据 ZIP。
+
+首批四个ZIP合计约22 MB，可以一起下载；后续大数据包再按任务选择。Part 2成员也可以使用Paper A开发包里的Gold材料做数据加载和工具开发，不需要再复制一份。
+
+```powershell
+git clone --branch codex/paper-d-team-handoff-20261124 https://github.com/wbensvage/OMR-Agent.git
+cd OMR-Agent
+python --version
+python -S scripts/paper_d_team.py --help
+```
+
+已有仓库先保存自己的修改，再更新到交付版本。不要先运行历史 `freeze_splits` 或 `run_models` 来初始化。
+
+## 二、解压到哪里
+
+将各 ZIP 解压到同一个父目录，保留包内目录层级：
+
+```text
+D:/research_data/
+└─paper_d_data/
+  ├─<package_id>/
+  │ ├─manifest.json
+  │ └─assets/...
+  └─<other_package_id>/...
+```
+
+例如 manifest 在 `D:/research_data/paper_d_data/example_v1/manifest.json`，下文的“包目录”就是 `D:/research_data/paper_d_data/example_v1`。
+
+共同素材包与消费包并排放在 `paper_d_data` 下。索引列出依赖；不要只取 manifest、漏取素材。不同版本放不同目录，不覆盖在用数据。
+
+## 三、第一次实际运行
+
+把 `<package_id>` 换成索引中的真实包名；索引还提供每包可复制的命令。
+
+```powershell
+python -S scripts/paper_d_team.py verify "D:/research_data/paper_d_data/<package_id>"
+python -S scripts/paper_d_team.py list "D:/research_data/paper_d_data/<package_id>"
+python -S scripts/paper_d_team.py smoke "D:/research_data/paper_d_data/<package_id>" --output "D:/paper_d_runs/first_run"
+```
+
+- **verify**：核对缺失、额外文件、大小、SHA、路径和依赖，回答“文件是否完整、版本是否正确”。
+- **list**：显示来源、记录/段/页、资产角色与用途，分清声明计数和实际携带数量。
+- **smoke**：实际读取允许的开发输入和标签，生成任务输入队列与逐记录终态；它不运行 OMR、音乐转换或训练。
+
+如果素材不与包目录并排，显式指定共同数据根：
+
+```powershell
+python -S scripts/paper_d_team.py verify "<包目录>" --data-root "<paper_d_data目录>"
+```
+
+输出使用新目录。失败结果保留；修正配置或补齐文件后换一个 run 名称。纯元数据包可能没有 smoke 样本；用索引中标明“实际开发数据”的包完成首任务。
+
+### 跑完后应该看到什么
+
+输出目录应有 `run.json`、`queue.jsonl`、`terminals.jsonl`、`verification.json`、`config.json` 和 `run.log`。
+
+- `run.json` 是本次总结果，成功时 `status` 为 `complete_development_smoke`。
+- `queue.jsonl` 是允许交给后续程序的输入队列，含资产定位和SHA，不夹带标签正文。
+- `terminals.jsonl` 给每条清单记录一个状态，未选入加载的也在。
+- Part 2包预期16条开发加载成功，另12条metadata-only不选入。
+- Paper A包预期29条加载：16个PNG案例，加13个完整Gold段的首个页面；44页Gold全量文件另在包中，不把29误当全部图文数。
+
+这一步只验证数据交接和真实读取。音乐质量判断使用后续独立实验，不由 `verify` 或 `smoke` 代替。
+
+Linux/macOS 使用 `python3` 和自己的路径。轻量入口不依赖第三方 Python 包；音乐工具的完整环境另按具体平台核验。
+
+## 四、两种成员分别怎样用
+
+### Paper D Part 2
+
+先完成上述三步，然后做资源入口、逐条终态、恢复、分片和结果导出。拿到固定 operator/profile 后再调用实际处理。每个输入有终态，处理成功与字段验证通过分开记录。缺身份桥仍记未知。
+
+开发包用于调试与开发；正式保留输入和参考在实验设计冻结后另发。
+
+### Paper A
+
+先用图像与开发 label 建设数据队列、识别器输入适配和任务环境。连续段按 manifest 的 `section`、`page_context` 与页序组织。
+
+无参考模型/agent 输入只拿允许的 ID 与图像；开发 label 由监督或私有评价接口读取，不放进无参考推理 prompt。`reference_scope` 和已知问题说明哪些内容得到核验，不能把标签一律视作整谱正确答案。
+
+模型、GPU 与训练配置是后续独立任务。首批开发包不自动授权正式训练或最终测试。
+
+### 程序里怎样取一个开发样本
+
+安装下节的source checkout环境后，可以这样接现有loader（路径换成自己的）：
+
+```python
+from pathlib import Path
+from omr_agent.delivery.bundle import Bundle
+from omr_agent.delivery.dataset import PortableDataset
+
+bundle = Bundle(Path("D:/research_data/paper_d_data/papera_development_v1"))
+verification = bundle.verify()
+if not verification["ok"]:
+    raise RuntimeError("数据包不完整，请先按verify结果补齐")
+dataset = PortableDataset(bundle)
+item = dataset[0]
+image_or_pdf_bytes = item["input_bytes"]
+development_label = item.get("development_label_text")
+print(item["record"]["record_id"], item["input_summary"])
+```
+
+PNG/JPEG字节可交模型自己的图像适配器；Gold PDF需要单独的PDF栅格化步骤，本入口没有替你渲染。开发label交监督/私有评价，别与输入图像一起传入无参考agent。`dataset`只枚举清单明确允许的smoke开发记录，其它实际页面仍可由你按manifest另建任务。
+
+## 五、需要完整研究库时再装环境
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+```
+
+POSIX 激活用 `source .venv/bin/activate`。PowerShell 激活被策略阻止时，可直接调用 `.venv/Scripts/python.exe`，无需改系统策略。
+
+Arrow/HF 任务才需要 `research-data` 扩展。`configs/requirements-*-lock.txt` 是既有环境快照，模型环境保持分开。abcm2ps、PDF 工具按具体任务安装，在本机配置路径。工程细节见[engineering](../engineering.md)。
+
+## 六、怎么读数据状态
+
+|字段/角色|意思|
+|---|---|
+|input|允许作为任务输入的资产|
+|development_label|明确用于开发或监督的标签|
+|reference|受控评价参考，smoke 不读取|
+|metadata/context/report|索引、上下文和报告，不自动是正确答案|
+|held|当前有使用限制|
+|heldout|研究保留划分，与 held 不同|
+|cleared_for_team|本次指定内部团队用途明确允许；并非全部底层权利已清理|
+
+`rights_basis`、`upstream_rights_status` 保留具体依据和未知项；公开分发、训练、最终测试分别看用途约定。原出版 PDF 与自产合成图像的资格分开。`external` 中的项目没有随包提供。
+
+## 七、结果怎样交回来
+
+保存代码 commit、运行配置、输入包/manifest 版本、工具版本、逐条终态、日志、统计和新产物。
+
+```powershell
+python -S scripts/paper_d_team.py pack-results "D:/paper_d_runs/first_run" --output "D:/paper_d_runs/first_run_results.zip"
+```
+
+本版 `pack-results` 只打包本CLI生成的固定开工smoke回执：run.json，以及固定的verification、queue、terminals、config和run.log。不要往run目录添加其他文件或标签正文后打包；校验会拒绝。
+
+提交代码 PR、smoke回执 ZIP 和一句简明说明：做了什么、输入多少、失败多少、产物在哪。结果引用输入 SHA，不来回复制原始大数据。后续真正研究实验的图表、派生数据和其他日志使用另行明确的结果合同；它们目前不由这个v1命令接收。
+
+Stage 2统一审核新代码与实际证据，已审相同版本直接继承。
+
+## 八、更新和排错
+
+首批用于开工，后续按版本提供增量。旧包不覆盖；索引说明新增、修订、隔离和依赖。raw 只读，derived 按 producer/profile 保存，outputs 按 run_id 保存。
+
+- **缺文件/SHA不符**：核对包 ID、依赖和解压位置，补齐指定版本，不手改 SHA。
+- **有素材却不进 smoke**：用 list 查用途、split、held 和 demo 关联。受限或未选入 demo 会有明确状态。
+- **原谱没有随包**：看 external 和来源获取说明，不照搬作者电脑的 D 盘路径。
+- **音乐事实核验**：优先 ABC，写清 M/L/K、clef/staff 和位置；原话保存为主参考，音名/Fraction 另作派生说明。

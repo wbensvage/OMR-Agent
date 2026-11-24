@@ -1,9 +1,11 @@
 # 团队同步与开发
 
+Paper D新成员先读 [任务总入口](<docs/paper_d/paper D tasks.md>) 和 [数据使用说明](<docs/paper_d/paper D data guide.md>)。首个轻量数据任务无需模型环境。下文是完整研究库的工程协作约定。
+
 ## 先读方案
 
-[Paper A](<paper A.md>)、[Paper D](<paper D.md>)是当前实验依据。`records/`保留历史记录；
-旧结论或旧流程与方案冲突时，以两篇方案的范围和实验约定为准。
+[Paper A](<paper A.md>)、[Paper D](<paper D.md>)保留原研究设计，团队当前执行以任务总入口及Stage 2已冻结版本为准。`records/`保留历史记录；
+旧结论和旧流程保持原来的版本及适用范围。
 历史E1～E5与正式A-E*/D-E*不是同一套编号。
 
 ## Git同步范围
@@ -77,6 +79,6 @@ python -m pytest -q --disable-warnings -p no:cacheprovider
 `python -m pytest tests/test_config.py -q -p no:cacheprovider`，无需数据或外部识别器。
 实验入口和历史命令见README；不要在未核对配置和测试权限时直接重跑全部实验。
 
-日常开发从最新主分支创建自己的分支，提交前检查`git diff --cached --stat`及实际文件列表，
+本次团队交付先从 `codex/paper-d-team-handoff-20261124` 创建各自工作分支；该交付合入主分支后，再统一切换到最新主分支。提交前检查`git diff --cached --stat`及实际文件列表，
 确认没有数据、权重、凭据或个人配置。通过PR合并，实验结果说明数据/规则/模型版本及失败政策。
 更新冻结划分或正式实验协议要形成新版本，不能静默覆盖。
