@@ -1,8 +1,8 @@
 {
-  "baseline_id": "paper_a_execution_v1_20261125",
+  "baseline_id": "paper_a_execution_v2_20261125",
   "schema_version": 1,
   "date": "2026-11-25",
-  "status": "reviewed_execution_plan_v1",
+  "status": "execution_plan_v2_knowledge_integration",
   "total_weight": 100,
   "stage_weights": {
     "stage1": 45,
@@ -11,7 +11,7 @@
   },
   "completed_weight": 0,
   "accepted_ids": [],
-  "planning_delivery": "8 Markdown files plus this task baseline; research evidence acceptance remains pending",
+  "planning_delivery": "9 Markdown guides, portable 185-item knowledge decision seed, current task baseline and exact v1 snapshot; research acceptance remains pending",
   "acceptance_confidence": {
     "target_strictly_greater_than_percent": 80,
     "current_percent": null,
@@ -34,10 +34,12 @@
       "status": "pending",
       "start_after": [],
       "acceptance_requires": [],
-      "acceptance": "真实开发包验证/加载、相对路径与用途检查；另一成员可重复，缺料与未选项有记录。",
+      "acceptance": "真实开发包验证/加载、相对路径与用途检查；另一成员可重复，缺料与未选项有记录。 交可移植知识种子接收与一条版本/用途绑定；原件和权限缺口明确。",
       "guide": "member_1_environment.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "交可移植知识种子接收与一条版本/用途绑定；原件和权限缺口明确。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S1.E2",
@@ -52,10 +54,12 @@
       "acceptance_requires": [
         "S1.E1"
       ],
-      "acceptance": "真实连续段、区域/边界证据、TaskVisible/ReferencePrivate分离、作品/曝光与字段范围可查询；12族覆盖清单保缺口。",
+      "acceptance": "真实连续段、区域/边界证据、TaskVisible/ReferencePrivate分离、作品/曝光与字段范围可查询；12族覆盖清单保缺口。 KA01–KA06映射原12族，知识/新处置/可见证据和正确保护可核。",
       "guide": "member_1_environment.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "KA01–KA06映射原12族，知识/新处置/可见证据和正确保护可核。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S1.E3",
@@ -70,10 +74,12 @@
       "acceptance_requires": [
         "S1.E1"
       ],
-      "acceptance": "真实调用、失败/超时/过期版本、候选与状态快照、回滚和预算终态可重放；失败不覆盖accepted版本。",
+      "acceptance": "真实调用、失败/超时/过期版本、候选与状态快照、回滚和预算终态可重放；失败不覆盖accepted版本。 知识与operator/checker版本显式绑定，faithful范围和共享缺陷关闭可查。",
       "guide": "member_1_environment.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "知识与operator/checker版本显式绑定，faithful范围和共享缺陷关闭可查。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S1.E4",
@@ -89,10 +95,12 @@
         "S1.E2",
         "S1.E3"
       ],
-      "acceptance": "提交后私有评价、原生/适配分开、轨迹与训练监督join、完整性/边界分项、全输入终态和NA可核对。",
+      "acceptance": "提交后私有评价、原生/适配分开、轨迹与训练监督join、完整性/边界分项、全输入终态和NA可核对。 知识使用及历史示范状态/权限可追溯，K0/K1/K2匹配评价入口可调用。",
       "guide": "member_1_environment.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "知识使用及历史示范状态/权限可追溯，K0/K1/K2匹配评价入口可调用。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S1.J1",
@@ -103,10 +111,12 @@
       "status": "pending",
       "start_after": [],
       "acceptance_requires": [],
-      "acceptance": "版本化诊断接口真实调用，定位/类型/证据/方向/不确定性/成本齐备；正确、合法错音和缺证据分别记录；runtime无参考。",
+      "acceptance": "版本化诊断接口真实调用，定位/类型/证据/方向/不确定性/成本齐备；正确、合法错音和缺证据分别记录；runtime无参考。 六类KnowledgeSpec有条件/图像证据/反例/unknown/建议动作；继承修订决定。",
       "guide": "member_2_judge.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "六类KnowledgeSpec有条件/图像证据/反例/unknown/建议动作；继承修订决定。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S1.J2",
@@ -122,10 +132,12 @@
         "S1.J1",
         "S1.E2"
       ],
-      "acceptance": "获准真实图像/错误候选有定位与关系匹配，跨排版正控制与真实音乐错误负控制，报告误报/漏检/未知与费用。",
+      "acceptance": "获准真实图像/错误候选有定位与关系匹配，跨排版正控制与真实音乐错误负控制，报告误报/漏检/未知与费用。 六类知识在真实图像关系中被消费，正确保护/歧义及旧偏好误用有结果。",
       "guide": "member_2_judge.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "六类知识在真实图像关系中被消费，正确保护/歧义及旧偏好误用有结果。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S1.J3",
@@ -141,10 +153,12 @@
         "S1.J2",
         "S1.E4"
       ],
-      "acceptance": "固定真实候选池、开发校准与未拟合对照、候选内排序和选择误差/定位/拒判/费用，oracle仅评价。",
+      "acceptance": "固定真实候选池、开发校准与未拟合对照、候选内排序和选择误差/定位/拒判/费用，oracle仅评价。 固定池中的知识辅助排序/拒判可比较，不向runtime提供真状态。",
       "guide": "member_2_judge.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "固定池中的知识辅助排序/拒判可比较，不向runtime提供真状态。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S1.J4",
@@ -160,10 +174,12 @@
         "S1.J2",
         "S1.E4"
       ],
-      "acceptance": "RewardSpec版本/方向/失败语义、删除/移调/空检测等反例与正确保护，独立质量和反馈分别报告，P3实际可消费。",
+      "acceptance": "RewardSpec版本/方向/失败语义、删除/移调/空检测等反例与正确保护，独立质量和反馈分别报告，P3实际可消费。 知识误用反例、条件触发和旧破坏性默认保护由P3实际消费。",
       "guide": "member_2_judge.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "知识误用反例、条件触发和旧破坏性默认保护由P3实际消费。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S1.P1",
@@ -174,10 +190,12 @@
       "status": "pending",
       "start_after": [],
       "acceptance_requires": [],
-      "acceptance": "预测音乐状态/证据/未知/冲突/依赖及动作条件明确，正确继承/真变化/错误历史/跨界/过期版本有可运行用例。",
+      "acceptance": "预测音乐状态/证据/未知/冲突/依赖及动作条件明确，正确继承/真变化/错误历史/跨界/过期版本有可运行用例。 知识版本/适用条件/可见证据驱动预测状态与动作，偏好和事实分离。",
       "guide": "member_3_agent_training.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "知识版本/适用条件/可见证据驱动预测状态与动作，偏好和事实分离。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S1.P2",
@@ -197,10 +215,12 @@
         "S1.E3",
         "S1.E4"
       ],
-      "acceptance": "真实连续段完整循环、实际行动/无效失败/回退/预算停止与独立质量成本；非header边界行为可核。",
+      "acceptance": "真实连续段完整循环、实际行动/无效失败/回退/预算停止与独立质量成本；非header边界行为可核。 知识取证到行动/复查链可重放，开发K0/K1/K2有匹配比较。",
       "guide": "member_3_agent_training.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "知识取证到行动/复查链可重放，开发K0/K1/K2有匹配比较。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S1.P3",
@@ -217,10 +237,12 @@
         "S1.P2",
         "S1.J4"
       ],
-      "acceptance": "有监督来源的真实轨迹、实际optimizer更新与checkpoint重载、历史状态预算输入、不同开发作品上的多步固定策略同预算对照。",
+      "acceptance": "有监督来源的真实轨迹、实际optimizer更新与checkpoint重载、历史状态预算输入、不同开发作品上的多步固定策略同预算对照。 历史示范筛选接受/用户改后接受/待定/拒绝/返工、修订版本和参考权限。",
       "guide": "member_3_agent_training.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "历史示范筛选接受/用户改后接受/待定/拒绝/返工、修订版本和参考权限。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S1.I1",
@@ -243,10 +265,12 @@
         "S1.P2",
         "S1.P3"
       ],
-      "acceptance": "coverage文档G1五项全部满足，三格/真实与合成身份、两类非header边界、初版学习与开发对照、A/B独立审核。",
+      "acceptance": "coverage文档G1五项全部满足，三格/真实与合成身份、两类非header边界、初版学习与开发对照、A/B独立审核。 另满足v2 G1第6/7项：185项处置可追踪、skill/案例用途、六类真实知识机制、匹配开发比较；核心缺口不以延期销账。",
       "guide": "coverage_and_experiments.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "另满足v2 G1第6/7项：185项处置可追踪、skill/案例用途、六类真实知识机制、匹配开发比较；核心缺口不以延期销账。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S2.E1",
@@ -261,10 +285,12 @@
       "acceptance_requires": [
         "S1.I1"
       ],
-      "acceptance": "实测成本/方差/可判率后冻结规模、组/曝光/参考/预算，训练与保留真实可加载，三类验证分开。",
+      "acceptance": "实测成本/方差/可判率后冻结规模、组/曝光/参考/预算，训练与保留真实可加载，三类验证分开。 知识版本/采用范围/训练暴露及K条件冻结。",
       "guide": "member_1_environment.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "知识版本/采用范围/训练暴露及K条件冻结。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S2.E2",
@@ -282,10 +308,12 @@
         "S2.P1",
         "S2.P2"
       ],
-      "acceptance": "冻结G2，至少两类异构base、同输入/预算强基线与完整agent；全终态、完整性、独立质量、共同可测集与成本。",
+      "acceptance": "冻结G2，至少两类异构base、同输入/预算强基线与完整agent；全终态、完整性、独立质量、共同可测集与成本。 知识贡献与同知识条件学习贡献可辨识，外部报告与本地复现分列。",
       "guide": "member_1_environment.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "知识贡献与同知识条件学习贡献可辨识，外部报告与本地复现分列。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S2.E3",
@@ -302,10 +330,12 @@
         "S2.J1",
         "S2.P2"
       ],
-      "acceptance": "独立排版/原PDF、长度复杂度和预算/停止曲线，保所有失败/成本；扫描主张有对应独立证据。",
+      "acceptance": "独立排版/原PDF、长度复杂度和预算/停止曲线，保所有失败/成本；扫描主张有对应独立证据。 按知识机制报告跨作品/排版/base的适用、误用和全部成本。",
       "guide": "member_1_environment.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "按知识机制报告跨作品/排版/base的适用、误用和全部成本。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S2.E4",
@@ -321,10 +351,12 @@
         "S2.E2",
         "S2.E3"
       ],
-      "acceptance": "另一成员在不同cwd/环境实际运行代表性完整任务与关键表，资产/版本/获取/许可和限制可核。",
+      "acceptance": "另一成员在不同cwd/环境实际运行代表性完整任务与关键表，资产/版本/获取/许可和限制可核。 另一环境实际加载知识绑定，无作者兄弟仓库路径依赖。",
       "guide": "member_1_environment.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "另一环境实际加载知识绑定，无作者兄弟仓库路径依赖。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S2.J1",
@@ -339,10 +371,12 @@
       "acceptance_requires": [
         "S2.E1"
       ],
-      "acceptance": "judge训练/校准/阈值冻结，独立作品与异构base/排版上的定位/排序/选择/拒判/成本齐备，shared bias有检查。",
+      "acceptance": "judge训练/校准/阈值冻结，独立作品与异构base/排版上的定位/排序/选择/拒判/成本齐备，shared bias有检查。 冻结知识适用与证据条件，不用旧偏好替代事实。",
       "guide": "member_2_judge.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "冻结知识适用与证据条件，不用旧偏好替代事实。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S2.J2",
@@ -358,10 +392,12 @@
         "S2.J1",
         "S2.P2"
       ],
-      "acceptance": "固定反馈已被策略消费，训练后实际输出的reward/独立质量/完整性/误改/费用与漏洞反例有审计，旧失败保留。",
+      "acceptance": "固定反馈已被策略消费，训练后实际输出的reward/独立质量/完整性/误改/费用与漏洞反例有审计，旧失败保留。 审计训练策略绕过知识条件、误用偏好及表面合法率漏洞。",
       "guide": "member_2_judge.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "审计训练策略绕过知识条件、误用偏好及表面合法率漏洞。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S2.J3",
@@ -377,10 +413,12 @@
         "S2.J1",
         "S2.P2"
       ],
-      "acceptance": "同动作/预算更换反馈分量，独立评分；按音乐族/长度/base/置信分层，典型失败与质量费用解释可追溯。",
+      "acceptance": "同动作/预算更换反馈分量，独立评分；按音乐族/长度/base/置信分层，典型失败与质量费用解释可追溯。 K0/K1/K2同checkpoint/动作工具/预算，训练暴露及prompt/检索成本可核。",
       "guide": "member_2_judge.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "K0/K1/K2同checkpoint/动作工具/预算，训练暴露及prompt/检索成本可核。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S2.P1",
@@ -395,10 +433,12 @@
       "acceptance_requires": [
         "S2.E1"
       ],
-      "acceptance": "冻结训练任务/初始化/动作/history/预算与默认3共同seed，实际更新/曲线/重载，多步策略交独立评价。",
+      "acceptance": "冻结训练任务/初始化/动作/history/预算与默认3共同seed，实际更新/曲线/重载，多步策略交独立评价。 固定知识版本与示范暴露，学习对照获得相同知识。",
       "guide": "member_3_agent_training.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "固定知识版本与示范暴露，学习对照获得相同知识。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S2.P2",
@@ -416,10 +456,12 @@
         "S2.P1",
         "S2.J1"
       ],
-      "acceptance": "共同SFT起点真实反馈优化，固定奖励无参考输入、同起点继续SFT等对照，默认3seed全终态、checkpoint/独立质量/成本。",
+      "acceptance": "共同SFT起点真实反馈优化，固定奖励无参考输入、同起点继续SFT等对照，默认3seed全终态、checkpoint/独立质量/成本。 无参考反馈及知识条件被冻结，和同知识/同起点训练对照比较。",
       "guide": "member_3_agent_training.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "无参考反馈及知识条件被冻结，和同知识/同起点训练对照比较。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "S2.P3",
@@ -435,10 +477,12 @@
         "S2.P2",
         "S2.E1"
       ],
-      "acceptance": "无状态/文本/显式/结合、有无回退/固定学习同预算，错误未知历史与谱长，边界/传播/误改/重算和seed变异独立评价。",
+      "acceptance": "无状态/文本/显式/结合、有无回退/固定学习同预算，错误未知历史与谱长，边界/传播/误改/重算和seed变异独立评价。 知识使用、取证序列及误用按机制解释；训练/推理知识变化分列。",
       "guide": "member_3_agent_training.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "知识使用、取证序列及误用按机制解释；训练/推理知识变化分列。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "F1",
@@ -449,10 +493,12 @@
       "status": "pending",
       "start_after": [],
       "acceptance_requires": [],
-      "acceptance": "按课程日程独立验收proposal、中期、final与live demo，直接核四项技术产物、三人贡献/AI说明和核实引用；G1可引用不作强前置，现场未完成保持partial。",
+      "acceptance": "按课程日程独立验收proposal、中期、final与live demo，直接核四项技术产物、三人贡献/AI说明和核实引用；G1可引用不作强前置，现场未完成保持partial。 报告/demo展示一条专家知识→证据→动作链及正确保护反例。",
       "guide": "course_delivery.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "报告/demo展示一条专家知识→证据→动作链及正确保护反例。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "F2",
@@ -470,10 +516,12 @@
         "S2.J3",
         "S2.P3"
       ],
-      "acceptance": "完整论文/方法结果失败分析与引用，具名目标届次要求核查、合法可访问代码/资源获取和证据对应。",
+      "acceptance": "完整论文/方法结果失败分析与引用，具名目标届次要求核查、合法可访问代码/资源获取和证据对应。 写清知识修订/机制、D与A贡献边界、外部实现证据和知识实验。",
       "guide": "progress_and_acceptance.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "写清知识修订/机制、D与A贡献边界、外部实现证据和知识实验。",
+      "knowledge_guide": "knowledge_integration.md"
     },
     {
       "id": "F3",
@@ -486,13 +534,28 @@
       "acceptance_requires": [
         "F2"
       ],
-      "acceptance": "针对完成冻结研究并按真实结果形成的具名论文版本，对具名会议/届次/轨道首轮投稿前景评估；A及作者判断、R1-R5全部通过、接收度>80%（区间下界>80），主要反证/版本绑定；B核新增代码与复现。",
+      "acceptance": "针对完成冻结研究并按真实结果形成的具名论文版本，对具名会议/届次/轨道首轮投稿前景评估；A及作者判断、R1-R5全部通过、接收度>80%（区间下界>80），主要反证/版本绑定；B核新增代码与复现。 R1/R2含专家知识机制与同知识学习的独立增量，接收度严格>80%的终门不变。",
       "guide": "progress_and_acceptance.md",
       "evidence": [],
-      "claim_outcome": null
+      "claim_outcome": null,
+      "knowledge_delivery": "R1/R2含专家知识机制与同知识学习的独立增量，接收度严格>80%的终门不变。",
+      "knowledge_guide": "knowledge_integration.md"
     }
   ],
-  "planning_review": {
+  "coordination": {
+    "title": "paper A stages",
+    "thread_id": "01a20e7c-52ea-7b93-8a5d-cf418c2c249e",
+    "host_id": "local",
+    "role": "User-owned member merge, integration and acceptance chat"
+  },
+  "predecessor": {
+    "baseline_id": "paper_a_execution_v1_20261125",
+    "path": "tasks_v1_20261125.json",
+    "sha256": "452c3515772c519ea8af4fc2aa234a585af9aa39166fac761cf3270738011bc9",
+    "crosswalk": "Same 25 task IDs, owners, stages and weights; knowledge requirements strengthen existing pending tasks; no research credit awarded",
+    "hash_scope": "Exact predecessor Git blob bytes (LF), portable across checkouts"
+  },
+  "inherited_planning_review_v1": {
     "date": "2026-11-25",
     "coordinator_thread": "01a20709-9c80-7db2-a86e-8d978b3752a3",
     "research_reviewer": "/root/stage2_supervisor",
@@ -509,10 +572,218 @@
       "01a20e7b-c951-7143-be3f-c11b970363b3"
     ]
   },
-  "coordination": {
-    "title": "paper A stages",
-    "thread_id": "01a20e7c-52ea-7b93-8a5d-cf418c2c249e",
-    "host_id": "local",
-    "role": "User-owned member merge, integration and acceptance chat"
+  "planning_review": {
+    "scope": "v2 knowledge integration delta",
+    "status": "pending_incremental_review_before_content_execution",
+    "inherited_review": "inherited_planning_review_v1 applies to unchanged v1 scope only",
+    "required_checks": [
+      "D/A shared ownership and bounded implementation",
+      "Knowledge contracts and runtime/reference split",
+      "G1 coverage, knowledge ablations and unchanged weights",
+      "F3 target strictly greater than80 preserved"
+    ]
+  },
+  "crosswalk": [
+    {
+      "previous_id": "S1.E1",
+      "current_id": "S1.E1",
+      "weight_before": 4,
+      "weight_after": 4,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S1.E2",
+      "current_id": "S1.E2",
+      "weight_before": 4,
+      "weight_after": 4,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S1.E3",
+      "current_id": "S1.E3",
+      "weight_before": 3,
+      "weight_after": 3,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S1.E4",
+      "current_id": "S1.E4",
+      "weight_before": 3,
+      "weight_after": 3,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S1.J1",
+      "current_id": "S1.J1",
+      "weight_before": 3,
+      "weight_after": 3,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S1.J2",
+      "current_id": "S1.J2",
+      "weight_before": 5,
+      "weight_after": 5,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S1.J3",
+      "current_id": "S1.J3",
+      "weight_before": 4,
+      "weight_after": 4,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S1.J4",
+      "current_id": "S1.J4",
+      "weight_before": 3,
+      "weight_after": 3,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S1.P1",
+      "current_id": "S1.P1",
+      "weight_before": 4,
+      "weight_after": 4,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S1.P2",
+      "current_id": "S1.P2",
+      "weight_before": 4,
+      "weight_after": 4,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S1.P3",
+      "current_id": "S1.P3",
+      "weight_before": 5,
+      "weight_after": 5,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S1.I1",
+      "current_id": "S1.I1",
+      "weight_before": 3,
+      "weight_after": 3,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S2.E1",
+      "current_id": "S2.E1",
+      "weight_before": 5,
+      "weight_after": 5,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S2.E2",
+      "current_id": "S2.E2",
+      "weight_before": 6,
+      "weight_after": 6,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S2.E3",
+      "current_id": "S2.E3",
+      "weight_before": 4,
+      "weight_after": 4,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S2.E4",
+      "current_id": "S2.E4",
+      "weight_before": 3,
+      "weight_after": 3,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S2.J1",
+      "current_id": "S2.J1",
+      "weight_before": 4,
+      "weight_after": 4,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S2.J2",
+      "current_id": "S2.J2",
+      "weight_before": 4,
+      "weight_after": 4,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S2.J3",
+      "current_id": "S2.J3",
+      "weight_before": 4,
+      "weight_after": 4,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S2.P1",
+      "current_id": "S2.P1",
+      "weight_before": 5,
+      "weight_after": 5,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S2.P2",
+      "current_id": "S2.P2",
+      "weight_before": 6,
+      "weight_after": 6,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "S2.P3",
+      "current_id": "S2.P3",
+      "weight_before": 4,
+      "weight_after": 4,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "F1",
+      "current_id": "F1",
+      "weight_before": 3,
+      "weight_after": 3,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "F2",
+      "current_id": "F2",
+      "weight_before": 4,
+      "weight_after": 4,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    },
+    {
+      "previous_id": "F3",
+      "current_id": "F3",
+      "weight_before": 3,
+      "weight_after": 3,
+      "change": "strengthened_pending_acceptance_no_score_change"
+    }
+  ],
+  "knowledge_scope": {
+    "inventory": "knowledge_inventory.json",
+    "guide": "knowledge_integration.md",
+    "priority_mechanisms": [
+      "KA01",
+      "KA02",
+      "KA03",
+      "KA04",
+      "KA05",
+      "KA06"
+    ],
+    "all_item_disposition": 185,
+    "implementation": "Adopted scope with real consumers, evidence and justified refusals; not every legacy item becomes an automatic editor",
+    "shared_semantic_owner": "Paper D Stage2 Part1",
+    "a_owners": {
+      "P1": "binding/tasks/execution/private evaluation",
+      "P2": "applicability/visual evidence/diagnosis",
+      "P3": "state/decision/policy learning"
+    },
+    "conditions": [
+      "K0 generic",
+      "K1 revised textual knowledge",
+      "K2 adopted executable conditions/evidence guards"
+    ],
+    "confidence_target_unchanged": true
   }
 }

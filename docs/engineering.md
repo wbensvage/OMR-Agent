@@ -44,6 +44,23 @@ are not a generic current-data API. Formatting alone can invalidate their
 normalized AST receipts. Current research execution stays in Stage 2 versioned
 local directories; completed receipts keep their original bytes.
 
+## Shared music semantics for Papers D and A
+
+Paper D Stage 2 Part 1 owns shared ABC/reader semantics, versioned rule decisions,
+deterministic checks/edits and their rollback contracts. Paper A consumes named
+versions: P1 owns knowledge/task/execution/evaluation bindings, P2 owns runtime
+diagnosis and applicability, P3 owns predicted state, decisions and policy learning.
+The executable split and issue handoff are in
+[`paper_a/knowledge_integration.md`](paper_a/knowledge_integration.md).
+
+Review every inherited item; implement and validate the adopted scope. A guideline
+or human workflow need not become an automatic edit. Specific-score conventions
+must be revised, scoped, made optional or removed where inappropriate. Keep
+objective octave, staff displacement and timing semantics accurate. Preserve
+historical profiles and receipts; fix shared defects once in the owning module,
+bind a successor version and add consumer evidence rather than copying parsers.
+The portable A inventory contains reviewed decision seeds, not a runtime allowlist.
+
 ## Local history and Git scope
 
 Dated scripts, progress writers and evolving research records remain at their
