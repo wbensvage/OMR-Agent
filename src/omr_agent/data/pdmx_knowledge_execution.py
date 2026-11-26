@@ -16,6 +16,123 @@ from omr_agent.data.pdmx_field_compare import FIELDS
 
 FREEZE_SCHEMA = "B4-F01-new-optin-numeric-identity-v1"
 
+SOURCE_FIELDS = (
+    "pitched_event_Fraction_voice_staff_chordordinal",
+    "numeric_fingering_sequence_note_anchor",
+    "visible_hidden_rest_interval_union",
+    "tie_slur_endpoint_graph",
+)
+
+
+def source_topic_associations():
+    """Legacy topics are not evidence of execution of the current callable."""
+    return [dict(knowledge_id=kid, knowledge_version=get(kid).version,
+                 legacy_field=field, current_checker_execution="UNSUPPORTED_NOT_EXECUTED",
+                 not_equivalent_to_current_api=True)
+            for kid, field in (("D.STAFF01", SOURCE_FIELDS[0]),
+                               ("D.RHYTHM01", SOURCE_FIELDS[2]),
+                               ("D.TIES01", SOURCE_FIELDS[3]))]
+
+
+def bind_archived_source_diagnostic(receipt_path, *, expected_receipt_sha256, root,
+                                    purpose="contract_inspection"):
+    """Associate two historical source diagnostics using metadata/results only.
+
+    XML, ABC, MXL and raw record bodies are never opened. Old descriptor hashes
+    remain declarations verified by the historical outer bridge, not a new
+    identity or musical-content inspection of those payloads.
+    """
+    if purpose != "contract_inspection":
+        raise ValueError("Source archive permits contract_inspection only")
+    root = Path(root).resolve()
+    def load(binding):
+        path = Path(binding["path"])
+        if not path.is_absolute():
+            path = root/path
+        if path.suffix.lower() != ".json" or not path.resolve().is_relative_to(root):
+            raise ValueError("Only in-repository pinned JSON metadata may be opened")
+        return pinned_json(path, binding["sha256"])
+    receipt = load(dict(path=str(receipt_path), sha256=expected_receipt_sha256))
+    if (receipt.get("wholeHELD_and_usefalse") is not True
+            or receipt.get("controller_status", {}).get("state") != "COMPLETE_ACTUAL_TWO_VIEW_DIAGNOSTIC"):
+        raise ValueError("Incomplete or upgraded historical source scope")
+    policy = load(receipt["policy"])
+    aggregate = load(receipt["results"])
+    summary = load(receipt["summary"])
+    frame = load(receipt["full744_denominator"])
+    if (policy.get("case_ID") != "5812012" or aggregate.get("case_ID") != "5812012"
+            or summary.get("case_ID") != "5812012"
+            or aggregate.get("planned_views") != 2 or aggregate.get("terminal_views") != 2
+            or frame.get("frame_views") != 744 or frame.get("selected_views") != 2
+            or frame.get("other742_status") != "NOT_AUTHORIZED_NOT_EXECUTED"
+            or frame.get("not_budget_failure_or_musicalNA") is not True
+            or frame.get("no_sample_replacement") is not True
+            or tuple(policy["field_contract"]["mapped"]) != SOURCE_FIELDS):
+        raise ValueError("Historical identity, field scope or denominator differs")
+    assets = {Path(row["path"]).name: row for row in policy["bindings"]}
+    trace_binding = assets["ACTUAL_CONVERTER_VOICE_STAFF_TRACE.json"]
+    trace = load(trace_binding)
+    producer = policy["reader_producer"]
+    if producer["reader_versions"] != ["v238", "v245"] or producer["preserve_merged_rests"] is not True:
+        raise ValueError("Reader profile differs")
+    for key, name in (("result","result.json"),("cachedABC","source_rebuilt.abc")):
+        if any(producer[key].get(field) != assets[name].get(field) for field in ("path","sha256")):
+            raise ValueError("Historical producer and cached ABC bindings differ")
+    artifacts = {str(Path(row["path"]).resolve()): row for row in receipt["artifacts"]}
+    views = []
+    for version in ("v238", "v245"):
+        base = Path(receipt_path).parent/"execution"/version
+        final_binding = artifacts[str((base/"FINAL_VIEW_RESULT.json").resolve())]
+        mapping_binding = artifacts[str((base/"ACTUAL_MAPPING_AND_BINDING_VERIFICATION.json").resolve())]
+        result, verification = load(final_binding), load(mapping_binding)
+        if (result["case_ID"] != "5812012" or result["reader"] != version
+                or result["terminal"] != "ACTUAL_DECLARED_FIELD_DIAGNOSTIC_COMPLETE"
+                or result["whole_document_status"] != "HELD" or result["use_eligible"] is not False
+                or set(result["mapped_fields"]) != set(SOURCE_FIELDS)):
+            raise ValueError("View identity or HELD boundary differs")
+        old_rows = [row for row in aggregate["rows"] if row.get("reader") == version]
+        if len(old_rows) != 1 or old_rows[0] != result:
+            raise ValueError("Aggregate and per-view receipts differ")
+        request = verification["request"]
+        source = request["source_metadata"]["asset_binding"]
+        candidate = request["candidate_metadata"]["asset_binding"]
+        if (request["case_ID"] != "5812012" or request["source_ID"] != policy["source_ID"]
+                or source != assets["source_member.xml"]
+                or candidate != assets["rebuilt_"+version+".xml"]
+                or verification["outer_verification"]["actual_converter_trace"] != trace):
+            raise ValueError("Source/candidate/actual-trace identity chain differs")
+        from omr_agent.data.pdmx_semantic_state_audit import validated_reader_maps
+        validated_reader_maps(request["actual_provenance"])
+        fields = {name: {key: value for key, value in report.items()
+                         if key in ("status", "equal", "complete", "removed", "added",
+                                    "reference_records", "raw_candidate_records", "projected_candidate_records",
+                                    "flags", "source_issues", "candidate_issues")}
+                  for name, report in result["mapped_fields"].items()}
+        views.append(dict(reader=version, result_sha256=final_binding["sha256"],
+            binding_verification_sha256=mapping_binding["sha256"],
+            raw9={name:report["status"] for name,report in result["raw_literal_V2"].items()},
+            legacy_mapped_fields=fields, source=source, candidate=candidate,
+            source_issues=result["source_issues"],candidate_issues=result["candidate_issues"],
+            identity_coverage_flags=result["identity_coverage_flags"],
+            current_mapping_shape="VALIDATED_METADATA_ONLY_NOT_XML_EXECUTION",
+            whole_document="HELD", use_eligible=False))
+    for association in source_topic_associations():
+        validate_implementation(get(association["knowledge_id"]),root)
+    return dict(schema="paper-d-knowledge-historical-source-association-v1",
+        association_kind="historical_source_bound_evidence", case_id="5812012",
+        current_checker_execution="UNSUPPORTED_NOT_EXECUTED",
+        incompatibility="Legacy coordinate-field-record-v1 four-field reports are not current semantic-state-v1 or current notation-graph callable results",
+        topics=source_topic_associations(), views=views,
+        unassociated_legacy_fields=[SOURCE_FIELDS[1]],
+        denominator=dict(frame_views=744,executed=2,not_authorized_not_executed=742),
+        cached_ABC_descriptor=producer["cachedABC"], reader_producer=producer,
+        actual_converter_trace=trace_binding,
+        payload_identity_status="HISTORICAL_OUTER_BRIDGE_ATTESTATION_NOT_REHASHED_NOW",
+        source_PDF_truth="NA", music_content="NOT_NEWLY_EVALUATED", completeness="UNKNOWN",
+        raw_XML_ABC_MXL_payload_reads=0,new_XML_parser_or_music_calls=0,
+        raw_reference_examples_exported=False, training_eligible=False,evaluation_eligible=False,
+        whole_document="HELD",use_eligible=False,score_delta=0)
+
 
 def _one(rows, case_id):
     if not isinstance(rows, list):
