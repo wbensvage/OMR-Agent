@@ -6,7 +6,7 @@ import hashlib
 import os
 from pathlib import Path
 
-from .contracts import ContractError, contained, read_json, validate_manifest
+from .contracts import ContractError, RESERVED_SPLITS, contained, read_json, validate_manifest
 
 CHUNK_BYTES = 1024 * 1024
 
@@ -144,6 +144,107 @@ class Bundle:
             "declared_counts": self.manifest.get("declared_counts", {}),
             "declared_counts_are": "source_declarations_not_verified_musical_work_counts",
             "dependencies": list(self.declarations),
+        }
+
+    def _record_policy_reasons(self, record):
+        reasons = []
+        if record.get("external_assets") is True:
+            reasons.append("external_payload_not_in_package")
+        if "smoke" not in record:
+            reasons.append("no_development_loader_selection")
+        if record.get("held") is not False:
+            reasons.append("record_held")
+        if record.get("exposure") not in {"development_exposed", "synthetic_development"}:
+            reasons.append("exposure_not_development")
+        if record.get("split", "").casefold() in RESERVED_SPLITS:
+            reasons.append("reserved_or_test_split")
+        if "development_smoke" not in record.get("allowed_uses", []):
+            reasons.append("development_smoke_not_allowed")
+        return reasons
+
+    def record_diagnostic(self, record, file_status):
+        """Return a stable, read-only readiness diagnosis for one record."""
+        reasons = self._record_policy_reasons(record)
+        assets = []
+        for asset_id in record["asset_ids"]:
+            descriptor = self.files[asset_id]
+            status = file_status[asset_id]
+            assets.append({
+                "asset_id": asset_id, "role": descriptor["role"],
+                "rights_status": descriptor["rights_status"],
+                "exposure": descriptor["exposure"], "held": descriptor["held"],
+                "file_status": status,
+            })
+            if status != "ok":
+                reasons.append("asset_file_" + status)
+
+        smoke = record.get("smoke")
+        if smoke is not None:
+            expected = (("input_asset_id", "input"),
+                        ("development_label_asset_id", "development_label"))
+            for field, role in expected:
+                asset_id = smoke.get(field)
+                if asset_id is None and field == "development_label_asset_id":
+                    continue
+                descriptor = self.files.get(asset_id)
+                if descriptor is None:
+                    reasons.append(field + "_missing_descriptor")
+                    continue
+                if descriptor["role"] != role:
+                    reasons.append(field + "_wrong_role")
+                if descriptor["rights_status"] != "cleared_for_team":
+                    reasons.append(field + "_rights_not_cleared")
+                if descriptor["held"] is not False:
+                    reasons.append(field + "_held")
+                if descriptor["exposure"] not in {"development_exposed", "synthetic_development"}:
+                    reasons.append(field + "_exposure_not_development")
+                if "development_smoke" not in descriptor["allowed_uses"]:
+                    reasons.append(field + "_development_smoke_not_allowed")
+
+        reasons = list(dict.fromkeys(reasons))
+        if not reasons:
+            status = "development_io_ready"
+        elif record.get("external_assets") is True and "smoke" not in record:
+            status = "external_metadata_only"
+        elif any(reason.startswith("asset_file_") for reason in reasons):
+            status = "blocked_file_integrity"
+        else:
+            status = "blocked_policy_or_scope"
+        bridge = record.get("identity_bridge")
+        return {
+            "dataset": record["dataset"], "version": record["version"],
+            "record_id": record["record_id"], "unit": record["unit"],
+            "section": record["section"], "split": record["split"],
+            "status": status, "reason_codes": reasons, "assets": assets,
+            "external_payload_declared": record.get("external_assets") is True,
+            "identity_bridge_status": "declared" if bridge is not None else "not_declared",
+            "reference_scope": record["reference_scope"],
+        }
+
+    def diagnose(self):
+        """Combine integrity and policy facts without loading private references."""
+        verification = self.verify()
+        file_status = {row["asset_id"]: row["status"] for row in verification["files"]}
+        records = [self.record_diagnostic(row, file_status) for row in self.manifest["records"]]
+        return {
+            "schema_version": "paper-d-team-diagnostic-v1",
+            "package_id": self.package_id, "version": self.manifest["version"],
+            "manifest_sha256": self.manifest_sha256,
+            "ok": verification["ok"],
+            "record_count": len(records),
+            "record_status_counts": dict(Counter(row["status"] for row in records)),
+            "reason_counts": dict(Counter(reason for row in records for reason in row["reason_codes"])),
+            "identity_bridge_counts": dict(Counter(row["identity_bridge_status"] for row in records)),
+            "verification": {
+                "ok": verification["ok"], "expected_files": verification["expected_files"],
+                "counts": verification["counts"], "extra_count": verification["extra_count"],
+                "walk_error_count": len(verification["walk_errors"]),
+                "dependency_count": len(verification["dependencies"]),
+                "dependencies_ok": all(d.get("report", {}).get("ok", False)
+                                       for d in verification["dependencies"]),
+            },
+            "records": records,
+            "qualification": "development_entry_diagnostic_not_musical_or_training_qualification",
         }
 
     def roots(self):

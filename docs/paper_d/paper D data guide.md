@@ -55,11 +55,13 @@ D:/research_data/
 ```powershell
 python -S scripts/paper_d_team.py verify "D:/research_data/paper_d_data/<package_id>"
 python -S scripts/paper_d_team.py list "D:/research_data/paper_d_data/<package_id>"
+python -S scripts/paper_d_team.py diagnose "D:/research_data/paper_d_data/<package_id>"
 python -S scripts/paper_d_team.py smoke "D:/research_data/paper_d_data/<package_id>" --output "D:/paper_d_runs/first_run"
 ```
 
 - **verify**：核对缺失、额外文件、大小、SHA、路径和依赖，回答“文件是否完整、版本是否正确”。
 - **list**：显示来源、记录/段/页、资产角色与用途，分清声明计数和实际携带数量。
+- **diagnose**：把文件完整性、依赖、用途、曝光、held、外部载荷和身份桥声明合并成逐记录入口诊断；所有记录保留状态和原因码，不读取受控reference正文。
 - **smoke**：实际读取允许的开发输入和标签，生成任务输入队列与逐记录终态；它不运行 OMR、音乐转换或训练。
 
 如果素材不与包目录并排，显式指定共同数据根：
@@ -162,11 +164,53 @@ python -S scripts/paper_d_team.py pack-results "D:/paper_d_runs/first_run" --out
 
 Stage 2统一审核新代码与实际证据，已审相同版本直接继承。
 
+### Stage 2小批开发处理
+
+激活项目环境后，可对清单中允许的已曝光开发ABC标签运行固定processor：
+
+```bash
+python scripts/paper_d_team.py process-development \
+  /path/to/paper_d_data/part2_development_v1 \
+  --data-root /path/to/paper_d_data \
+  --output /path/to/paper_d_runs/development_batch_v1 \
+  --source-group source_piano_solo_2staff
+```
+
+相同输入、代码、profile、flags和分片参数中断后使用`--resume`；任一配置变化都使用新的输出目录。可用`--shard-index`与`--shard-count`分片，`--max-records`只用于开发先导。运行目录保存配置、环境、实现文件SHA、输入账本、逐条C0/C1/C2与终态、全分母汇总和日志。这里处理的是已曝光开发标签，不是从PNG执行图像OMR，也不是独立保留评价或训练资格证明。
+
+完成后用以下命令校验并打包内部开发结果：
+
+```bash
+python scripts/paper_d_team.py pack-development-results \
+  /path/to/paper_d_runs/development_batch_v1 \
+  --output /path/to/paper_d_runs/development_batch_v1.zip
+```
+
+结果包包含已曝光开发标签的C0/C1/C2，供内部核对；不重复复制源PNG，不能作为公开数据发布包。
+
+### M3正式冻结前检查
+
+正式自然、复杂专项或开发后保留验证之前，先生成全分母frame和逐条阻断账本：
+
+```bash
+python scripts/paper_d_team.py m3-freeze-preflight \
+  /path/to/paper_d_data/part2_development_v1 \
+  --data-root /path/to/paper_d_data \
+  --output /path/to/paper_d_runs/m3_natural_preflight_v1 \
+  --source-group source_piano_solo_2staff \
+  --frame-kind natural_stratified \
+  --budget-seconds 3600 \
+  --target-yield 16
+```
+
+`frame-kind`还可选`complex_targeted`或`post_development_heldout`。预检不打开独立参考、不开始生产；缺身份桥、独立参考、用途或外部载荷时保留`blocked`和原因，不能把开发样本改名为保留验证。
+
 ## 八、更新和排错
 
 首批用于开工，后续按版本提供增量。旧包不覆盖；索引说明新增、修订、隔离和依赖。raw 只读，derived 按 producer/profile 保存，outputs 按 run_id 保存。
 
 - **缺文件/SHA不符**：核对包 ID、依赖和解压位置，补齐指定版本，不手改 SHA。
 - **有素材却不进 smoke**：用 list 查用途、split、held 和 demo 关联。受限或未选入 demo 会有明确状态。
+- **需要逐条解释为什么没有进入**：运行`diagnose`，查看`record_status_counts`、`reason_counts`和`records`。`development_io_ready`仅表示开发I/O入口就绪；`identity_bridge_status=not_declared`必须保留为缺口，不能据此声称字段映射已经完成。
 - **原谱没有随包**：看 external 和来源获取说明，不照搬作者电脑的 D 盘路径。
 - **音乐事实核验**：优先 ABC，写清 M/L/K、clef/staff 和位置；原话保存为主参考，音名/Fraction 另作派生说明。

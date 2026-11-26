@@ -15,6 +15,10 @@ from omr_agent.delivery.bundle import Bundle, file_digest
 from omr_agent.delivery.contracts import ContractError
 from omr_agent.delivery.dataset import PortableDataset, describe_payload
 from omr_agent.delivery.results import ResultArchive, SmokeRun
+from omr_agent.delivery.processing import DevelopmentBatchRun, DevelopmentResultArchive
+from omr_agent.delivery.planning import M3FreezePreflight
+from omr_agent.delivery.capability import CapabilityMatrixRun
+from omr_agent.delivery.summary import aggregate_preflights
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -66,6 +70,160 @@ class DeliveryTests(unittest.TestCase):
     def smoke(self):
         return SmokeRun(Bundle(self.root)).run(self.base / "run", run_id="test-run")
 
+    def processor(self, text, source_group, profile, **flags):
+        changed = text.replace("z2 z2", "z4")
+        return {"C0": text, "C1": text, "C2": changed, "proposals": [],
+                "rules": [{"status": "reader_checked_development"}] if changed != text else [],
+                "reader_preserved": True, "source_group": source_group, "profile": profile, "flags": flags}
+
+    def batch(self, output, **run_args):
+        runner = DevelopmentBatchRun(Bundle(self.root), source_group="source_piano_solo_2staff",
+            profile="fixture-profile", processor=self.processor, implementation={"fixture": {"sha256": "0" * 64}})
+        return runner.run(output, **run_args)
+
+    def test_processing_shards_are_disjoint_and_cover_selected_denominator(self):
+        self.manifest["records"].append(dict(self.manifest["records"][0], record_id="demo-2"))
+        self.save()
+        first = self.batch(self.base / "batch-0", shard_index=0, shard_count=2)
+        second = self.batch(self.base / "batch-1", shard_index=1, shard_count=2)
+        a = {json.loads(line)["record_key"] for line in (self.base / "batch-0/inputs.jsonl").read_text().splitlines()}
+        b = {json.loads(line)["record_key"] for line in (self.base / "batch-1/inputs.jsonl").read_text().splitlines()}
+        self.assertFalse(a & b)
+        self.assertEqual(len(a | b), 2)
+        self.assertEqual(first["selected_record_count"] + second["selected_record_count"], 2)
+
+    def test_processing_counts_declared_pages_and_work_groups(self):
+        first = self.manifest["records"][0]
+        first["page_context"] = {"work": "work-a", "pages": [{"page": 1}, {"page": 2}]}
+        second = dict(first, record_id="demo-2")
+        second["page_context"] = {"work": "work-a", "pages": [{"page": 3}]}
+        self.manifest["records"].append(second)
+        self.save()
+        run = self.batch(self.base / "batch-pages")
+        self.assertEqual(run["page_count"], 3)
+        self.assertEqual(run["group_count"], 1)
+
+    def test_processing_resume_reuses_terminal_and_configuration_change_is_rejected(self):
+        output = self.base / "batch"
+        first = self.batch(output)
+        result = next((output / "results").glob("*/result.json"))
+        before = result.stat().st_mtime_ns
+        second = self.batch(output, resume=True)
+        self.assertEqual(first["processed_record_count"], 1)
+        self.assertEqual(second["reused_record_count"], 1)
+        self.assertEqual(result.stat().st_mtime_ns, before)
+        with self.assertRaisesRegex(ContractError, "configuration mismatch"):
+            self.batch(output, resume=True, shard_count=2)
+
+    def test_processing_resume_rebuilds_corrupt_completed_stage(self):
+        output = self.base / "batch"
+        self.batch(output)
+        result = next((output / "results").glob("*/result.json"))
+        c2 = result.parent / "C2.abc"
+        c2.write_text("corrupt", encoding="utf8")
+        resumed = self.batch(output, resume=True)
+        self.assertEqual(resumed["reused_record_count"], 0)
+        metadata = json.loads(result.read_text())
+        self.assertEqual(hashlib.sha256(c2.read_bytes()).hexdigest(), metadata["c2_sha256"])
+
+    def test_processing_outputs_bound_stages_and_full_axis_terminals(self):
+        output = self.base / "batch"
+        run = self.batch(output)
+        result_path = next((output / "results").glob("*/result.json"))
+        result = json.loads(result_path.read_text())
+        self.assertEqual(result["processing_status"], "changed")
+        for stage in ("c0", "c1", "c2"):
+            digest = hashlib.sha256((result_path.parent / (stage.upper() + ".abc")).read_bytes()).hexdigest()
+            self.assertEqual(result[stage + "_sha256"], digest)
+        terminals = [json.loads(line) for line in (output / "terminals.jsonl").read_text().splitlines()]
+        self.assertEqual(len(terminals), 2)
+        self.assertEqual({row["processing_status"] for row in terminals}, {"changed", "not_started"})
+        self.assertEqual(run["accepted_edit_count"], 1)
+        self.assertEqual(run["proposal_count"], 0)
+        self.assertEqual(run["rule_status_counts"], {"reader_checked_development": 1})
+        self.assertEqual(run["judgeable_record_count"], 1)
+        self.assertEqual(run["external_cost_usd"], 0)
+        implementation = json.loads((output / "implementation.json").read_text())
+        environment = json.loads((output / "environment.json").read_text())
+        self.assertIn("fixture", implementation)
+        self.assertEqual(environment["python_implementation"], "CPython")
+
+    def test_processing_failure_timeout_and_unknown_validation_are_explicit(self):
+        output = self.base / "batch-timeout"
+        def timeout(*args, **kwargs):
+            raise TimeoutError("fixture deadline")
+        runner = DevelopmentBatchRun(Bundle(self.root), source_group="source_piano_solo_2staff",
+            profile="fixture-profile", processor=timeout, implementation={"fixture": {"sha256": "0" * 64}})
+        run = runner.run(output)
+        result = json.loads(next((output / "results").glob("*/result.json")).read_text())
+        self.assertEqual((result["processing_status"], result["validation_status"]), ("failed", "unknown"))
+        self.assertEqual(result["error_code"], "timeout")
+        self.assertEqual(run["judgeable_record_count"], 0)
+
+        unknown_output = self.base / "batch-unknown"
+        def unknown(text, source_group, profile, **flags):
+            return {"C0": text, "C1": text, "C2": text, "proposals": [], "rules": [],
+                    "reader_preserved": None}
+        unknown_run = DevelopmentBatchRun(Bundle(self.root), source_group="source_piano_solo_2staff",
+            profile="fixture-profile", processor=unknown, implementation={"fixture": {"sha256": "0" * 64}}).run(unknown_output)
+        unknown_result = json.loads(next((unknown_output / "results").glob("*/result.json")).read_text())
+        self.assertEqual(unknown_result["validation_status"], "unknown")
+        self.assertEqual(unknown_run["judgeable_record_count"], 0)
+
+    def test_development_result_archive_validates_and_rejects_tampering(self):
+        output = self.base / "batch-pack"
+        self.batch(output)
+        report = DevelopmentResultArchive(output).pack(self.base / "batch.zip")
+        self.assertTrue(report["ok"])
+        self.assertFalse(report["source_image_assets_copied"])
+        self.assertTrue(report["development_label_stages_included"])
+        result = next((output / "results").glob("*/C2.abc"))
+        result.write_text("tampered", encoding="utf8")
+        with self.assertRaisesRegex(ContractError, "SHA mismatch"):
+            DevelopmentResultArchive(output).validate()
+
+    def test_m3_preflight_has_full_denominator_and_explicit_missing_locks(self):
+        output = self.base / "m3-preflight"
+        report = M3FreezePreflight(Bundle(self.root),
+            processor_profile="fixture-profile", source_group="source_piano_solo_2staff",
+            budget_seconds=60, target_yield=1, frame_kind="natural_stratified").run(output)
+        frame = [json.loads(line) for line in (output / "frame.jsonl").read_text().splitlines()]
+        self.assertEqual(len(frame), 2)
+        self.assertEqual(report["record_count"], 2)
+        self.assertEqual(report["locks"]["independent_reference"], "missing")
+        self.assertEqual(report["locks"]["identity_bridge"], "missing")
+        self.assertEqual(report["status"], "blocked_before_formal_freeze")
+        self.assertFalse(report["reference_opened"])
+
+    def test_m3_preflight_refuses_output_inside_input_package(self):
+        with self.assertRaisesRegex(ContractError, "outside immutable"):
+            M3FreezePreflight(Bundle(self.root), processor_profile="fixture-profile",
+                source_group="source_piano_solo_2staff", budget_seconds=60, target_yield=1,
+                frame_kind="complex_targeted").run(self.root / "output")
+
+    def test_processor_capability_matrix_covers_accept_hold_and_controls(self):
+        report = CapabilityMatrixRun(source_group="source_piano_solo_2staff",
+            profile="pdmx-conservative-development-v5-rest-preserving").run(self.base / "capability")
+        self.assertEqual(report["status"], "complete")
+        self.assertEqual(report["passed_count"], report["case_count"])
+        self.assertEqual(set(report["outcome_counts"]), {"accepted_change", "held_change", "unchanged_control"})
+
+    def test_m3_preflight_summary_aggregates_plans_and_preserves_blockers(self):
+        first = self.base / "m3-a"
+        second = self.base / "m3-b"
+        M3FreezePreflight(Bundle(self.root), processor_profile="fixture-profile",
+            source_group="source_piano_solo_2staff", budget_seconds=60, target_yield=1,
+            frame_kind="complex_targeted").run(first)
+        M3FreezePreflight(Bundle(self.root), processor_profile="fixture-profile",
+            source_group="source_piano_solo_2staff", budget_seconds=60, target_yield=1,
+            frame_kind="post_development_heldout").run(second)
+        report = aggregate_preflights([first / "plan.json", second / "plan.json"], self.base / "m3-summary.json")
+        self.assertEqual(report["plan_count"], 2)
+        self.assertEqual(report["record_count"], 4)
+        self.assertEqual(report["freeze_ready_count"], 0)
+        self.assertFalse(report["reference_opened"])
+        self.assertIn("identity_bridge_not_declared", report["blocker_counts"])
+
     def test_integrity_counts_and_real_getitem(self):
         bundle = Bundle(self.root)
         self.assertTrue(bundle.verify()["ok"])
@@ -74,6 +232,51 @@ class DeliveryTests(unittest.TestCase):
         self.assertIn("z2 z2 A2", item["development_label_text"])
         self.assertEqual(item["input_summary"]["kind"], "utf8_text")
         self.assertEqual(bundle.inventory()["actual_record_entries"], 2)
+
+    def test_diagnose_accounts_for_all_records_and_missing_identity_bridge(self):
+        report = Bundle(self.root).diagnose()
+        self.assertTrue(report["ok"])
+        self.assertEqual(report["record_count"], 2)
+        self.assertEqual(report["record_status_counts"], {
+            "development_io_ready": 1, "blocked_policy_or_scope": 1,
+        })
+        self.assertEqual(report["reason_counts"], {
+            "no_development_loader_selection": 1,
+            "development_smoke_not_allowed": 1,
+        })
+        self.assertEqual(report["identity_bridge_counts"], {"not_declared": 2})
+        self.assertNotIn("development_label_text", str(report))
+
+    def test_diagnose_external_metadata_and_file_failure_are_explicit(self):
+        external = dict(self.manifest["records"][1], external_assets=True,
+                        rights_status="unresolved")
+        self.manifest["records"][1] = external
+        (self.root / "input.abc").unlink()
+        self.save()
+        report = Bundle(self.root).diagnose()
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["record_status_counts"], {
+            "blocked_file_integrity": 1, "external_metadata_only": 1,
+        })
+        by_id = {row["record_id"]: row for row in report["records"]}
+        self.assertIn("asset_file_missing", by_id["demo"]["reason_codes"])
+        self.assertEqual(by_id["metadata_only"]["reason_codes"], [
+            "external_payload_not_in_package", "no_development_loader_selection",
+            "development_smoke_not_allowed",
+        ])
+
+    def test_diagnose_reports_asset_policy_blockers(self):
+        row = self.manifest["files"][0]
+        row.update(rights_status="unresolved", held=True, exposure="unknown",
+                   allowed_uses=["inventory"])
+        self.save()
+        result = Bundle(self.root).diagnose()["records"][0]
+        self.assertEqual(result["status"], "blocked_policy_or_scope")
+        self.assertEqual(set(result["reason_codes"]), {
+            "input_asset_id_rights_not_cleared", "input_asset_id_held",
+            "input_asset_id_exposure_not_development",
+            "input_asset_id_development_smoke_not_allowed",
+        })
 
     def test_missing_tampered_extra_keep_full_file_denominator(self):
         (self.root / "input.abc").unlink()
@@ -319,7 +522,8 @@ class DeliveryTests(unittest.TestCase):
 
     def test_cli_runs_without_site_packages(self):
         command = [sys.executable, "-S", str(ROOT / "scripts/paper_d_team.py")]
-        for args in (["verify", str(self.root)], ["list", str(self.root)]):
+        for args in (["verify", str(self.root)], ["list", str(self.root)],
+                     ["diagnose", str(self.root)]):
             result = subprocess.run(command + args, capture_output=True, text=True, timeout=30)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertNotIn("Traceback", result.stderr)
