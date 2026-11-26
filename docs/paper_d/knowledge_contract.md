@@ -58,3 +58,20 @@ D Part1 当前主线不变；本次是执行重点与共享交付的补强。文
 收到共享问题时，记录问题ID、知识/决定版本、最小输入、预期/实际、受影响caller和证据。按共享语义或消费者含义确定唯一实现主责；提交最小补丁和实际回归结果，绑定后继版本。同SHA/同范围审查继承，新实现与新消费者集中审一次。
 
 最近的相关讨论与消费者约定见 [A知识接入指南](../paper_a/knowledge_integration.md)。D的实际状态以本地研究控制记录和验收事件为准。
+
+## Part1采用子集交接边界（2026-11-26）
+
+本表汇合现有采用子集及后继触发条件，不修改上文要求、固定v2验收单位或既有分数。是否完成Part1全范围以独立验收记录为准。
+
+|交付能力|当前证据与状态|尚未支持的能力及后继条件|
+|---|---|---|
+|逐条知识取舍|B3的185项登记继承；查询清单为11项KnowledgeSpec、八族，含checker/editor/disabled及明确限制|新增知识或改变决定须具名版本、适用域和独立复核，不把清单数当全部已实现功能数|
+|staff/voice、active state、Fraction休止、directions|D4专项控制继承；真实5812012两reader旧semantic13缓存由现有archive消费者绑定四项KnowledgeSpec，保留DIFF|依赖实际converter映射和评价侧source_reference；映射冲突拒判。source-free推断、accidental作用域修复、方向spanner完整连通性不由此证据认证|
+|tie/slur与图端点|D4非空图专项结果继承；旧5812012四字段图仅保持其具名历史实现和主题关联|开放/孤立/歧义端点保NA；旧四字段结果不冒充当前graph调用，新域/端点主张须满足原图与映射前提后另冻任务|
+|忠实编辑与回滚|F01有限语法子集、rare5/complex13结果及精确回滚继承；真实candidate本例全NOOP|S21/S22/S24固定challenge为gate-held；不据此宣布成功编辑。需要新能力时先明确非目标保护、真实触发和拒绝边界，不换例求正|
+|layout与主观编辑偏好|强制重排、隐藏连音显示、删音等未采用行为disabled|忠实图像显示或可选编辑profile须独立需求、证据和具名版本；不默认删改原谱信息|
+|查询、请求与交付消费者|既有query/request、单例真实candidate消费、E3实际receiver/提交后核验均已交付；归档入口新增semantic缓存消费|历史执行SHA4444eb71与当前静态兼容SHA8b635ffa分开，当前音乐调用NOT_NEWLY_EXECUTED。参考侧字段不进入运行时候选投影，元数据消费不授新processing许可|
+|原生输出、ABC派生与评价轴|273个既有native/cachedABC/image身份及3制图准备排除保留，currentGold交叉索引与candidate提交身份链继承|身份匹配不证明native→ABC语义无损；独立PDF音乐真值、整谱完整性和显示正确性未知，需原定资格与相应独立证据|
+|生产研究与使用资格|已有冻结结果、全部失败/NA/STOP、旧分母和参考角色原样保留|D3/D5/D6生产、自然/heldout/损伤批属于既有Stage2后续关口，不由本交接自动启动。12外域UNRESOLVED、有限42803域及正式evaluation正文前拒绝继续有效|
+
+真实交付入口仍为 `pdmx_knowledge`、既有candidate/request/delivery接口和 `examples/paper_d_source_archive_consumer.py`。归档消费者的可选semantic输入及字段位置见 [源诊断消费说明](knowledge_source_archive_v1.md)。本次关联的历史semantic分母372×2已执行，与当前仅选择两视图、以及四字段桥自身2/744授权分母分别记录；不新增音乐样本、质量收益或验收分。

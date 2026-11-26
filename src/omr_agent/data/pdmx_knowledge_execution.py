@@ -34,6 +34,121 @@ def source_topic_associations():
                                ("D.TIES01", SOURCE_FIELDS[3]))]
 
 
+def bind_archived_semantic_diagnostic(review_path, *, expected_review_sha256, root,
+                                      purpose="contract_inspection"):
+    """Consume reviewed historical semantic results, never reference music bytes.
+
+    The independent, SHA-pinned review attests valid-path compatibility. The old
+    execution SHA and current static implementation SHA remain separate facts.
+    """
+    if purpose != "contract_inspection":
+        raise ValueError("Semantic cache permits contract_inspection only")
+    root = Path(root).resolve()
+
+    def path_for(value):
+        path = Path(value)
+        path = (root/path).resolve() if not path.is_absolute() else path.resolve()
+        if not path.is_relative_to(root):
+            raise ValueError("Metadata/code path outside repository")
+        return path
+
+    path = path_for(review_path)
+    if path.suffix.lower() != ".json":
+        raise ValueError("Review must be pinned JSON")
+    review = pinned_json(path, expected_review_sha256)
+    if (review.get("schema") != "paper-d-independent-code-review-increment-v1"
+            or review.get("reviewer") != "B"
+            or review.get("verdict") !=
+            "PASS_FOR_HISTORICAL_CACHE_INHERITANCE_AND_STATIC_VALID_MAP_COMPATIBILITY"):
+        raise ValueError("Independent compatibility review required")
+    pins = review["pins"]
+    for name, digest in pins.items():
+        pinned = path_for(name)
+        if pinned.suffix.lower() not in (".json", ".py", ".before"):
+            raise ValueError("Only reviewed JSON/code may be read")
+        if sha256(pinned.read_bytes()).hexdigest() != digest:
+            raise ValueError("Reviewed metadata/code drift")
+
+    base = "data/PDMX/source_rebuilt372_semantic_state_20261121_01/"
+    old = "data/PDMX/source_rebuilt372_independent_fields_20261121_04/rows/5812012.json"
+    policy_name = ("data/PDMX/actual_binding_firstsource_bridge_20261122_01/"
+                   "FROZEN_BINDINGS_FIELD_SCHEMA_AND_EXECUTION_POLICY.json")
+
+    def load(name):
+        return pinned_json(path_for(name), pins[name])
+
+    protocol, inputs = load(base+"FROZEN_SEMANTIC_PROTOCOL.json"), load(base+"FROZEN_SEMANTIC_INPUTS372.json")
+    row, provenance = load(base+"rows/5812012.json"), load(old)
+    summary, terminal, policy = load(base+"summary.json"), load(base+"status.json"), load(policy_name)
+    historical_module = ".local/paper_d_provenance_maps_20261124/v1/pdmx_semantic_state_audit.py.before"
+    caller = "scripts/pdmx_source_rebuilt372_semantic_state_20261121.py"
+    if (protocol["module_sha256"] != pins[historical_module]
+            or protocol["runner_sha256"] != pins[caller]
+            or protocol["inputs_sha256"] != pins[base+"FROZEN_SEMANTIC_INPUTS372.json"]
+            or summary["module_sha256"] != protocol["module_sha256"]
+            or summary["protocol_sha256"] != pins[base+"FROZEN_SEMANTIC_PROTOCOL.json"]
+            or summary["state"] != "complete" or summary["denominator"] != 372
+            or terminal["state"] != "complete"
+            or terminal["summary_sha256"] != pins[base+"summary.json"]):
+        raise ValueError("Historical execution chain differs")
+    selected = [r for r in inputs if r.get("filename") == "5812012"]
+    if len(inputs) != 372 or len(selected) != 1:
+        raise ValueError("Historical frame/case identity differs")
+    selected = selected[0]
+    if (row["filename"] != "5812012" or policy["case_ID"] != "5812012"
+            or len({r["source_ID"] for r in (row, selected, policy, provenance)}) != 1
+            or row["old04_sha256"] != pins[old]
+            or selected["actual_provenance_report"]["sha256"] != pins[old]
+            or set(row["versions"]) != {"v238", "v245"}):
+        raise ValueError("Source/provenance identity differs")
+    from omr_agent.data.pdmx_semantic_state_audit import STATE_FIELDS, validated_reader_maps
+    field_names = set(STATE_FIELDS) | {"other_attribute_coverage", "logical_staff_topology",
+        "direction_semantic_events", "direction_spanner_connectivity", "rest_intervals"}
+    views = []
+    for version in ("v238", "v245"):
+        chosen = [r for r in policy["selected"] if r["reader"] == version]
+        if len(chosen) != 1:
+            raise ValueError("Reader selection differs")
+        chosen = chosen[0]
+        source, candidate = chosen["source_reference"], chosen["candidate_reader_XML"]
+        if (chosen["old_semantic_report"]["sha256"] != pins[base+"rows/5812012.json"]
+                or source["sha256"] != selected["source_member"]["sha256"]
+                or candidate["sha256"] != selected["reader_XML"][version]["sha256"]):
+            raise ValueError("Source/candidate cached binding differs")
+        validated_reader_maps(provenance["versions"][version]["provenance"])
+        report = row["versions"][version]
+        if set(report["fields"]) != field_names:
+            raise ValueError("All thirteen historical fields required")
+        fields = {name: {key: value for key, value in value.items()
+                        if key in ("status", "equal", "complete", "equal_over_complete", "removed", "added")}
+                  for name, value in report["fields"].items()}
+        if any(r.get("status") not in ("EQUAL", "DIFF", "NA") for r in fields.values()):
+            raise ValueError("Unrecognized historical field status")
+        associations = []
+        for kid in ("D.STAFF01", "D.STATE01", "D.RHYTHM01", "D.DIRECTIONS01"):
+            spec = get(kid)
+            implementation = validate_implementation(spec, root)
+            associations.append(dict(knowledge_id=kid, knowledge_version=spec.version,
+                decision_version=spec.decision_version, role="checker",
+                evidence_roles=list(spec.required_evidence_roles), current_implementation=implementation,
+                fields={name:fields[name] for name in spec.supported_fields}))
+        views.append(dict(reader=version, source=source, candidate=candidate,
+            fields=fields, knowledge_bindings=associations,
+            all_declared_components_complete_equal=report["all_declared_components_complete_equal"]))
+    return dict(schema="paper-d-historical-semantic-cache-binding-v1", case_id="5812012",
+        evidence_role="source_reference", purpose=purpose, views=views,
+        review_sha256=expected_review_sha256, historical_result_sha256=pins[base+"rows/5812012.json"],
+        historical_module_sha256=protocol["module_sha256"], historical_caller_sha256=pins[caller],
+        current_checker_execution="NOT_NEWLY_EXECUTED",
+        compatibility="INDEPENDENTLY_REVIEWED_STATIC_VALID_MAP_PATH_ONLY",
+        payload_identity="HISTORICAL_HASH_ATTESTATION_NOT_REHASHED_NOW",
+        historical_semantic_frame=dict(cases=372, reader_views=744, state="complete"),
+        current_association=dict(selected_views=2, other_views_not_selected=742),
+        raw_reference_examples_exported=False, new_music_payload_reads=0, new_checker_calls=0,
+        training_eligible=False, evaluation_eligible=False, whole_document="HELD",
+        independent_quality="UNKNOWN", score_delta=0)
+
+
 def bind_archived_source_diagnostic(receipt_path, *, expected_receipt_sha256, root,
                                     purpose="contract_inspection"):
     """Associate two historical source diagnostics using metadata/results only.
