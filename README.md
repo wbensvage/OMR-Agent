@@ -20,7 +20,7 @@ python -S scripts/paper_d_team.py --help
 
 ## Paper A：三人、两阶段执行
 
-从 [Paper A执行入口](docs/paper_a/README.md) 开始。三位成员分别负责环境/执行/独立评价、诊断反馈、音乐状态/决策/策略训练；每位成员有独立开工指南，两个stage贯穿同一模块。目录包含8份Markdown及25项/100分任务基线，并对应高级机器学习final project的环境、harness、训练和self-judge闭环及课程交付。
+从 [Paper A执行入口](docs/paper_a/README.md) 开始。三位成员分别负责环境/执行/独立评价、诊断反馈、音乐状态/决策/策略训练；每位成员有独立开工指南，两个stage贯穿同一模块。v2包含9份Markdown、可移植的185项知识处置种子及25项/100分任务基线；[知识修订与接入](docs/paper_a/knowledge_integration.md)明确D/A共享代码分工，对应高级机器学习final project的环境、harness、训练和self-judge闭环及课程交付。
 
 人话说明见 [tmp_paper_A.md](tmp_paper_A.md)。成员成果在用户指定的 **paper A stages** 统一合并、集成与验收；历史Paper A方案保留为背景。
 

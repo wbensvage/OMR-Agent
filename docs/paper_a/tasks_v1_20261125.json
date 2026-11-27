@@ -1,0 +1,518 @@
+{
+  "baseline_id": "paper_a_execution_v1_20261125",
+  "schema_version": 1,
+  "date": "2026-11-25",
+  "status": "reviewed_execution_plan_v1",
+  "total_weight": 100,
+  "stage_weights": {
+    "stage1": 45,
+    "stage2": 45,
+    "cross_stage": 10
+  },
+  "completed_weight": 0,
+  "accepted_ids": [],
+  "planning_delivery": "8 Markdown files plus this task baseline; research evidence acceptance remains pending",
+  "acceptance_confidence": {
+    "target_strictly_greater_than_percent": 80,
+    "current_percent": null,
+    "status": "awaiting_evidence_based_research_assessment",
+    "final_gate": "F3 and R1-R5; no conversion from delivery percentage",
+    "assessment_target": "Frozen research and evidence-bound manuscript version, first submission to one named conference/year/track, with counterevidence and assessment history preserved.",
+    "assessment_nature": "evidence-based subjective judgment"
+  },
+  "dependency_semantics": {
+    "start_after": "Tasks whose stable deliverables are needed to start the actual dependent content execution; interface/fixture preparation can begin independently.",
+    "acceptance_requires": "Accepted dependencies required before accepting this unit. This is not a requirement to serialize all preparation."
+  },
+  "tasks": [
+    {
+      "id": "S1.E1",
+      "weight": 4,
+      "owner": "P1",
+      "stage": "stage1",
+      "name": "可移植开工与资产入口",
+      "status": "pending",
+      "start_after": [],
+      "acceptance_requires": [],
+      "acceptance": "真实开发包验证/加载、相对路径与用途检查；另一成员可重复，缺料与未选项有记录。",
+      "guide": "member_1_environment.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S1.E2",
+      "weight": 4,
+      "owner": "P1",
+      "stage": "stage1",
+      "name": "连续任务与参考分离",
+      "status": "pending",
+      "start_after": [
+        "S1.E1"
+      ],
+      "acceptance_requires": [
+        "S1.E1"
+      ],
+      "acceptance": "真实连续段、区域/边界证据、TaskVisible/ReferencePrivate分离、作品/曝光与字段范围可查询；12族覆盖清单保缺口。",
+      "guide": "member_1_environment.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S1.E3",
+      "weight": 3,
+      "owner": "P1",
+      "stage": "stage1",
+      "name": "工具执行、预算与回滚设施",
+      "status": "pending",
+      "start_after": [
+        "S1.E1"
+      ],
+      "acceptance_requires": [
+        "S1.E1"
+      ],
+      "acceptance": "真实调用、失败/超时/过期版本、候选与状态快照、回滚和预算终态可重放；失败不覆盖accepted版本。",
+      "guide": "member_1_environment.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S1.E4",
+      "weight": 3,
+      "owner": "P1",
+      "stage": "stage1",
+      "name": "独立评价与轨迹存储",
+      "status": "pending",
+      "start_after": [
+        "S1.E1"
+      ],
+      "acceptance_requires": [
+        "S1.E2",
+        "S1.E3"
+      ],
+      "acceptance": "提交后私有评价、原生/适配分开、轨迹与训练监督join、完整性/边界分项、全输入终态和NA可核对。",
+      "guide": "member_1_environment.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S1.J1",
+      "weight": 3,
+      "owner": "P2",
+      "stage": "stage1",
+      "name": "结构化诊断与可见证据",
+      "status": "pending",
+      "start_after": [],
+      "acceptance_requires": [],
+      "acceptance": "版本化诊断接口真实调用，定位/类型/证据/方向/不确定性/成本齐备；正确、合法错音和缺证据分别记录；runtime无参考。",
+      "guide": "member_2_judge.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S1.J2",
+      "weight": 5,
+      "owner": "P2",
+      "stage": "stage1",
+      "name": "图像定位与音乐关系",
+      "status": "pending",
+      "start_after": [
+        "S1.J1"
+      ],
+      "acceptance_requires": [
+        "S1.J1",
+        "S1.E2"
+      ],
+      "acceptance": "获准真实图像/错误候选有定位与关系匹配，跨排版正控制与真实音乐错误负控制，报告误报/漏检/未知与费用。",
+      "guide": "member_2_judge.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S1.J3",
+      "weight": 4,
+      "owner": "P2",
+      "stage": "stage1",
+      "name": "真实候选选择与校准",
+      "status": "pending",
+      "start_after": [
+        "S1.J1"
+      ],
+      "acceptance_requires": [
+        "S1.J2",
+        "S1.E4"
+      ],
+      "acceptance": "固定真实候选池、开发校准与未拟合对照、候选内排序和选择误差/定位/拒判/费用，oracle仅评价。",
+      "guide": "member_2_judge.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S1.J4",
+      "weight": 3,
+      "owner": "P2",
+      "stage": "stage1",
+      "name": "固定奖励分量与漏洞审计",
+      "status": "pending",
+      "start_after": [
+        "S1.J1"
+      ],
+      "acceptance_requires": [
+        "S1.J2",
+        "S1.E4"
+      ],
+      "acceptance": "RewardSpec版本/方向/失败语义、删除/移调/空检测等反例与正确保护，独立质量和反馈分别报告，P3实际可消费。",
+      "guide": "member_2_judge.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S1.P1",
+      "weight": 4,
+      "owner": "P3",
+      "stage": "stage1",
+      "name": "音乐状态与动作决策定义",
+      "status": "pending",
+      "start_after": [],
+      "acceptance_requires": [],
+      "acceptance": "预测音乐状态/证据/未知/冲突/依赖及动作条件明确，正确继承/真变化/错误历史/跨界/过期版本有可运行用例。",
+      "guide": "member_3_agent_training.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S1.P2",
+      "weight": 4,
+      "owner": "P3",
+      "stage": "stage1",
+      "name": "真实多步骤固定闭环",
+      "status": "pending",
+      "start_after": [
+        "S1.P1",
+        "S1.J1",
+        "S1.E3"
+      ],
+      "acceptance_requires": [
+        "S1.P1",
+        "S1.J1",
+        "S1.E3",
+        "S1.E4"
+      ],
+      "acceptance": "真实连续段完整循环、实际行动/无效失败/回退/预算停止与独立质量成本；非header边界行为可核。",
+      "guide": "member_3_agent_training.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S1.P3",
+      "weight": 5,
+      "owner": "P3",
+      "stage": "stage1",
+      "name": "真实轨迹与初版SFT策略",
+      "status": "pending",
+      "start_after": [
+        "S1.P1",
+        "S1.E4"
+      ],
+      "acceptance_requires": [
+        "S1.P2",
+        "S1.J4"
+      ],
+      "acceptance": "有监督来源的真实轨迹、实际optimizer更新与checkpoint重载、历史状态预算输入、不同开发作品上的多步固定策略同预算对照。",
+      "guide": "member_3_agent_training.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S1.I1",
+      "weight": 3,
+      "owner": "shared",
+      "stage": "stage1",
+      "name": "十二族覆盖与完整段集成出口",
+      "status": "pending",
+      "start_after": [],
+      "acceptance_requires": [
+        "S1.E1",
+        "S1.E2",
+        "S1.E3",
+        "S1.E4",
+        "S1.J1",
+        "S1.J2",
+        "S1.J3",
+        "S1.J4",
+        "S1.P1",
+        "S1.P2",
+        "S1.P3"
+      ],
+      "acceptance": "coverage文档G1五项全部满足，三格/真实与合成身份、两类非header边界、初版学习与开发对照、A/B独立审核。",
+      "guide": "coverage_and_experiments.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S2.E1",
+      "weight": 5,
+      "owner": "P1",
+      "stage": "stage2",
+      "name": "扩展训练与独立保留任务",
+      "status": "pending",
+      "start_after": [
+        "S1.I1"
+      ],
+      "acceptance_requires": [
+        "S1.I1"
+      ],
+      "acceptance": "实测成本/方差/可判率后冻结规模、组/曝光/参考/预算，训练与保留真实可加载，三类验证分开。",
+      "guide": "member_1_environment.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S2.E2",
+      "weight": 6,
+      "owner": "P1",
+      "stage": "stage2",
+      "name": "完整长谱与强基线主实验",
+      "status": "pending",
+      "start_after": [
+        "S1.I1"
+      ],
+      "acceptance_requires": [
+        "S2.E1",
+        "S2.J1",
+        "S2.P1",
+        "S2.P2"
+      ],
+      "acceptance": "冻结G2，至少两类异构base、同输入/预算强基线与完整agent；全终态、完整性、独立质量、共同可测集与成本。",
+      "guide": "member_1_environment.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S2.E3",
+      "weight": 4,
+      "owner": "P1",
+      "stage": "stage2",
+      "name": "泛化与质量成本",
+      "status": "pending",
+      "start_after": [
+        "S1.I1"
+      ],
+      "acceptance_requires": [
+        "S2.E1",
+        "S2.J1",
+        "S2.P2"
+      ],
+      "acceptance": "独立排版/原PDF、长度复杂度和预算/停止曲线，保所有失败/成本；扫描主张有对应独立证据。",
+      "guide": "member_1_environment.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S2.E4",
+      "weight": 3,
+      "owner": "P1",
+      "stage": "stage2",
+      "name": "另一环境实际复现",
+      "status": "pending",
+      "start_after": [
+        "S1.I1"
+      ],
+      "acceptance_requires": [
+        "S2.E2",
+        "S2.E3"
+      ],
+      "acceptance": "另一成员在不同cwd/环境实际运行代表性完整任务与关键表，资产/版本/获取/许可和限制可核。",
+      "guide": "member_1_environment.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S2.J1",
+      "weight": 4,
+      "owner": "P2",
+      "stage": "stage2",
+      "name": "冻结并验证可迁移诊断",
+      "status": "pending",
+      "start_after": [
+        "S1.I1"
+      ],
+      "acceptance_requires": [
+        "S2.E1"
+      ],
+      "acceptance": "judge训练/校准/阈值冻结，独立作品与异构base/排版上的定位/排序/选择/拒判/成本齐备，shared bias有检查。",
+      "guide": "member_2_judge.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S2.J2",
+      "weight": 4,
+      "owner": "P2",
+      "stage": "stage2",
+      "name": "训练后反馈漏洞审计",
+      "status": "pending",
+      "start_after": [
+        "S1.I1"
+      ],
+      "acceptance_requires": [
+        "S2.J1",
+        "S2.P2"
+      ],
+      "acceptance": "固定反馈已被策略消费，训练后实际输出的reward/独立质量/完整性/误改/费用与漏洞反例有审计，旧失败保留。",
+      "guide": "member_2_judge.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S2.J3",
+      "weight": 4,
+      "owner": "P2",
+      "stage": "stage2",
+      "name": "反馈消融与错误解释",
+      "status": "pending",
+      "start_after": [
+        "S1.I1"
+      ],
+      "acceptance_requires": [
+        "S2.J1",
+        "S2.P2"
+      ],
+      "acceptance": "同动作/预算更换反馈分量，独立评分；按音乐族/长度/base/置信分层，典型失败与质量费用解释可追溯。",
+      "guide": "member_2_judge.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S2.P1",
+      "weight": 5,
+      "owner": "P3",
+      "stage": "stage2",
+      "name": "正式SFT与重复训练",
+      "status": "pending",
+      "start_after": [
+        "S1.I1"
+      ],
+      "acceptance_requires": [
+        "S2.E1"
+      ],
+      "acceptance": "冻结训练任务/初始化/动作/history/预算与默认3共同seed，实际更新/曲线/重载，多步策略交独立评价。",
+      "guide": "member_3_agent_training.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S2.P2",
+      "weight": 6,
+      "owner": "P3",
+      "stage": "stage2",
+      "name": "固定无参考反馈策略优化",
+      "status": "pending",
+      "start_after": [
+        "S1.I1",
+        "S2.P1",
+        "S2.J1"
+      ],
+      "acceptance_requires": [
+        "S2.P1",
+        "S2.J1"
+      ],
+      "acceptance": "共同SFT起点真实反馈优化，固定奖励无参考输入、同起点继续SFT等对照，默认3seed全终态、checkpoint/独立质量/成本。",
+      "guide": "member_3_agent_training.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "S2.P3",
+      "weight": 4,
+      "owner": "P3",
+      "stage": "stage2",
+      "name": "状态、回退和学习消融",
+      "status": "pending",
+      "start_after": [
+        "S1.I1"
+      ],
+      "acceptance_requires": [
+        "S2.P2",
+        "S2.E1"
+      ],
+      "acceptance": "无状态/文本/显式/结合、有无回退/固定学习同预算，错误未知历史与谱长，边界/传播/误改/重算和seed变异独立评价。",
+      "guide": "member_3_agent_training.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "F1",
+      "weight": 3,
+      "owner": "shared",
+      "stage": "cross_stage",
+      "name": "课程proposal、中期、final与live demo",
+      "status": "pending",
+      "start_after": [],
+      "acceptance_requires": [],
+      "acceptance": "按课程日程独立验收proposal、中期、final与live demo，直接核四项技术产物、三人贡献/AI说明和核实引用；G1可引用不作强前置，现场未完成保持partial。",
+      "guide": "course_delivery.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "F2",
+      "weight": 4,
+      "owner": "shared",
+      "stage": "cross_stage",
+      "name": "论文与可访问资源交付",
+      "status": "pending",
+      "start_after": [],
+      "acceptance_requires": [
+        "S2.E2",
+        "S2.E3",
+        "S2.E4",
+        "S2.J2",
+        "S2.J3",
+        "S2.P3"
+      ],
+      "acceptance": "完整论文/方法结果失败分析与引用，具名目标届次要求核查、合法可访问代码/资源获取和证据对应。",
+      "guide": "progress_and_acceptance.md",
+      "evidence": [],
+      "claim_outcome": null
+    },
+    {
+      "id": "F3",
+      "weight": 3,
+      "owner": "shared",
+      "stage": "cross_stage",
+      "name": "独立研究终审与接收度硬门",
+      "status": "pending",
+      "start_after": [],
+      "acceptance_requires": [
+        "F2"
+      ],
+      "acceptance": "针对完成冻结研究并按真实结果形成的具名论文版本，对具名会议/届次/轨道首轮投稿前景评估；A及作者判断、R1-R5全部通过、接收度>80%（区间下界>80），主要反证/版本绑定；B核新增代码与复现。",
+      "guide": "progress_and_acceptance.md",
+      "evidence": [],
+      "claim_outcome": null
+    }
+  ],
+  "planning_review": {
+    "date": "2026-11-25",
+    "coordinator_thread": "01a20709-9c80-7db2-a86e-8d978b3752a3",
+    "research_reviewer": "/root/stage2_supervisor",
+    "engineering_reviewer": "/root/stage2_code_reviewer",
+    "outcome": "Main plan passed; requested course/assessment/RL-dependency corrections confirmed; final one-sentence assessment definition applied per reviewer instruction, no further full review required",
+    "corrections": [
+      "F1 independent course acceptance; remove hard G1 dependency",
+      "Bind F3 acceptance-confidence assessment to evidence/manuscript and one named venue/year/track first submission",
+      "S2.P2 actual RL starts after common SFT checkpoint and frozen judge; fixture preparation parallel",
+      "State that acceptance confidence is an evidence-based subjective judgment"
+    ],
+    "review_turn_ids": [
+      "01a20e79-151f-72a1-a1ee-99ada94ebe14",
+      "01a20e7b-c951-7143-be3f-c11b970363b3"
+    ]
+  },
+  "coordination": {
+    "title": "paper A stages",
+    "thread_id": "01a20e7c-52ea-7b93-8a5d-cf418c2c249e",
+    "host_id": "local",
+    "role": "User-owned member merge, integration and acceptance chat"
+  }
+}

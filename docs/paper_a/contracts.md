@@ -1,4 +1,4 @@
-# 三方接口、版本与合并约定 v1
+# 三方接口、版本与合并约定 v2
 
 日期：2026-11-25。先读自己的成员指南。本页由P1维护接口实现，P2/P3提交消费者用例；接口变更在stages集中合并。
 
@@ -30,8 +30,12 @@
 |Transition/Trajectory|P1存储，P3用于学习|可见观察/动作/结果/诊断/奖励分量、前后状态与候选、预算、终态；训练监督单独join|
 |PolicyCheckpoint|P3→P1运行侧|参数/config，训练数据/初始化/seed/feedback/action-schema版本、history输入、decode与预算|
 |EvaluationReport|P1→全组|全分母与共同可测集、独立质量/边界/完整性/误改/失败、分层/区间、成本与覆盖|
+|KnowledgeBinding|P1→P2/P3|知识ID/修订版本、处置、D代码/工具绑定、允许用途/可见字段、task/region、已支持或缺口及证据；静态清单不自动授运行权限|
+|KnowledgeSpec|P2→P3/P1|适用条件、图像/预测上下文证据、诊断/反例、unknown、建议动作、禁止推断、非目标保护及成本；共享语义继承D版本|
 
 P2的连续性检查读取P3的预测状态并给诊断；P3决定是否改状态。P1提供持久化、回滚与失效标记设施，音乐依赖重算规则由P3给出。
+
+知识对象是新增目标合同，仍使用`papera.v1`，实现时随schema演进校验。StateSnapshot、ActionRequest、JudgeReport和Trajectory增加`knowledge_refs`及使用/不使用原因，关联KnowledgeSpec版本与可见证据ID；不能附入参考真状态。知识ID分别继承R/O/S/T命名空间，不能因文字相似视为同一版本。完整字段、作用域和D/A分工见[知识接入](knowledge_integration.md)。
 
 ## 动作与原子性
 
@@ -74,6 +78,8 @@ P2/P3不等真实数据即可用自己的fixture构造上述对象；接入真�
 |P3|`agent/`状态解释/规划/策略，新增`training/`（拟建）、训练配置及其测试|
 
 旧`env/state.py`由P1维持兼容；P3的后继音乐状态解释放`agent/`，通过Snapshot接入，避免双方同时改旧状态类。`abc/`、`rules/`和D历史绑定接口由其原维护者拥有；A通过固定版本调用，需要修改先向stages提出具体diff和作用域。
+
+共享修改按含义分配：通用音乐语义/规则取舍、reader/转换和确定性工具由D Part1主责；A P1绑定/执行/评价，P2诊断，P3状态/决策/训练。简单共享修复可由用户已授权作者在同一模块提交，附最小复现与消费者测试后协调一次合并；不复制另一套parser，不经过已收口Stage1审批。`shared_changes.jsonl`跟踪owner、阻塞A任务和关闭结果，同SHA/同范围审核继承。
 
 从用户指定共同基线建立`codex/paper-a-p1-<topic>`、p2、p3分支；本机现有未提交文件先保留，不切走别人的工作。若各人在独立机器可用独立clone；本机共目录并发者不同时checkout不同分支，先由stages分配目录/合并时段。用户在 **paper A stages** review/merge，成员不自行push main。已有用户特殊操作要求按最新指示执行。
 

@@ -1,0 +1,3457 @@
+{
+  "schema": "papera.knowledge.inventory.v1",
+  "version": "paper_a_knowledge_seed_v1_20261125",
+  "date": "2026-11-25",
+  "role": "Portable inherited decision seed, not an executable registry, current implementation certificate or data-use grant",
+  "decision_source": {
+    "locator": "omr_agent/data/PDMX/paper_d_stage2_Gold_registry_20261124_v1/GOLD_RULE_SCOPE_REGISTRY.json",
+    "sha256": "7eec9e3d1abd0613203626b3047fa32c3de8d094eb32e03cd26077b4b22dc741",
+    "version": "20261124-v1",
+    "source_commit": "e5c203b6a4ac971fd0dc8ed066316170edf56bd3",
+    "availability": "Original receipt is a separate local research asset; portable entries below suffice for interface preparation"
+  },
+  "policy": {
+    "coverage": "Every item needs a traceable disposition; implement and validate the adopted scope",
+    "revision": "Revise specific-score/editorial/tool-limit conventions; preserve objective octave, cumulative I:staff and exact timing",
+    "current_binding": "Resolve the named successor D profile before A runtime use; historical statuses remain dated snapshots",
+    "historical_topic": "Historical text is provenance, not a runtime instruction; revised decisions and task evidence take precedence",
+    "reuse_review": "Inherit identical-SHA/scope reviews; review changed semantics or new consumers once",
+    "deferred": "Record owner, missing evidence, next trigger and affected claims; core gate requirements cannot be passed by deferral"
+  },
+  "counts": {
+    "R": 78,
+    "O": 61,
+    "S": 38,
+    "T": 8,
+    "total_items": 185,
+    "workflow_sources": 1,
+    "case_batches": 40
+  },
+  "source_manifest": [
+    {
+      "locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl",
+      "sha256": "a1e1a274775b158be28b1666f8ec4d286424a0db611a1196eb6b773691b671d6",
+      "bytes": 48339
+    },
+    {
+      "locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl",
+      "sha256": "062984907ac7deb395fb9832b558796d8e3e4c6b76ae95820c3323696678bc0f",
+      "bytes": 21106
+    },
+    {
+      "locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py",
+      "sha256": "acc1348b6a78eddbb2cae0d124dfba9ad7b15afd4a0f6d64245165cc1b09734b",
+      "bytes": 102041
+    },
+    {
+      "locator": "Audio2PianoScore/fapvar/scripts/abcstd/stage_check.py",
+      "sha256": "0838d51a8db6f30a363a9807918eca9e00a846b43ebe0d69aa6fc4b98dd7017b",
+      "bytes": 11904
+    },
+    {
+      "locator": "Audio2PianoScore/fapvar/scripts/format_abc.py",
+      "sha256": "d6ba89cabd957cbce67111f00dabaa768c653f09e17e81c0f42ad5918053c046",
+      "bytes": 25344
+    }
+  ],
+  "entries": [
+    {
+      "knowledge_id": "legacy:R:R01",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "engineering",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "按字符位置原地改, 不重新序列化整个文件, 不用 line.replace(old,new,1)",
+      "revised_instruction": "Prefer local span changes; serializer may alter unrelated bytes, so actual diff is a separate check.",
+      "application_guard": "Retain this workflow requirement in its authorized/versioned scope; current caller compliance must be evidenced, not assumed.",
+      "family": "verification_workflow",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R01"
+    },
+    {
+      "knowledge_id": "legacy:R:R02",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "只有音符逐个相同(notecmp, 起点取 0.01 拍) 且 gate(abctoolkit) 通过才写盘",
+      "revised_instruction": "Replace 0.01-beat tolerance with exact Fraction; named tool gate is not an independent musical oracle.",
+      "application_guard": "Use the explicit revised requirement below; old global/default wording is superseded for the faithful profile.",
+      "family": "verification_workflow",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R02"
+    },
+    {
+      "knowledge_id": "legacy:R:R03",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "engineering",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "写盘一律 临时文件 + os.replace",
+      "revised_instruction": "Retain this workflow requirement in its authorized/versioned scope; current caller compliance must be evidenced, not assumed.",
+      "application_guard": "Retain this workflow requirement in its authorized/versioned scope; current caller compliance must be evidenced, not assumed.",
+      "family": "verification_workflow",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R03"
+    },
+    {
+      "knowledge_id": "legacy:R:R04",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "渲染第一; 渲染不受影响时, 线条连续是硬约束(不许中途换声部)",
+      "revised_instruction": "Preserve actual physical staff and observable endpoints; melodic continuity does not uniquely determine logical voice IDs.",
+      "application_guard": "Use the explicit revised requirement below; old global/default wording is superseded for the faithful profile.",
+      "family": "staff_voice",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R04"
+    },
+    {
+      "knowledge_id": "legacy:R:R05",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "optional_editorial",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "一个声部一个角色; 结构相同的小节用同一分层",
+      "revised_instruction": "Historical subjective convention, disabled in faithful transcription; optional separately named editing profile only.",
+      "application_guard": "Historical subjective convention, disabled in faithful transcription; optional separately named editing profile only.",
+      "family": "staff_voice",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R05"
+    },
+    {
+      "knowledge_id": "legacy:R:R06",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "engineering",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "用户手改过/定稿的文件和写法不许再动; 用户的写法默认是刻意的",
+      "revised_instruction": "Retain this workflow requirement in its authorized/versioned scope; current caller compliance must be evidenced, not assumed.",
+      "application_guard": "Retain this workflow requirement in its authorized/versioned scope; current caller compliance must be evidenced, not assumed.",
+      "family": "verification_workflow",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R06"
+    },
+    {
+      "knowledge_id": "legacy:R:R07",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "engineering",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "报告问题/改动必须写全: 作品 + 声部 + 小节 + ABC 原文",
+      "revised_instruction": "Retain this workflow requirement in its authorized/versioned scope; current caller compliance must be evidenced, not assumed.",
+      "application_guard": "Retain this workflow requirement in its authorized/versioned scope; current caller compliance must be evidenced, not assumed.",
+      "family": "verification_workflow",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R07"
+    },
+    {
+      "knowledge_id": "legacy:R:R08",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "source_bound",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "删延音线前查: 同声部下一小节有没有同音, 对照 PDF; 跨声部延音只在同谱表内挪",
+      "revised_instruction": "Tie edit needs complete endpoints/repeat context and reference; no pitch-only deletion.",
+      "application_guard": "Retain the objective diagnostic; any edit requires exact source authority, staff/onset mapping and complete affected neighborhood.",
+      "family": "ties_slurs",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R08"
+    },
+    {
+      "knowledge_id": "legacy:R:R09",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "guarded_candidate",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "连音组成员不能全是 x(会叠连音号); 空闲声部写一个合并的 x; 空闲声部不写谱号变化",
+      "revised_instruction": "All-hidden tuplets may only change under exact-time and printed-visibility proof; retain meaningful clef state.",
+      "application_guard": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "family": "exact_rhythm",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R09"
+    },
+    {
+      "knowledge_id": "legacy:R:R10",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "diagnostic",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "abcm2ps 不认 /3 时值(Bad length divisor): 合并 x 或改用连音组",
+      "revised_instruction": "Divisor support is backend/version-specific; retain exact rational duration, never round.",
+      "application_guard": "Retain a versioned diagnostic with location and backend result; do not change data merely to silence a tool.",
+      "family": "exact_rhythm",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R10"
+    },
+    {
+      "knowledge_id": "legacy:R:R11",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "V: 头写标准谱号(staff1 treble, staff2 bass), 实际不同就在正文开头写内联 [K:]",
+      "revised_instruction": "Actual initial clefs prevail; no forced treble/bass headers (bass+bass exists).",
+      "application_guard": "Use the explicit revised requirement below; old global/default wording is superseded for the faithful profile.",
+      "family": "active_state",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R11"
+    },
+    {
+      "knowledge_id": "legacy:R:R12",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "谱表的谱号由首声部画(%%score 每组排第一的声部; abcm2ps 实验确认, 不是编号最小的声部); 首声部的谱号变化落在一个音中途时, 把 [K:] 挪到该小节开头; 其他声部要不要跟着写按 R39。(2026-10-27 修订: 原文'挪到小节开头(所有声部)'里的'所有声部'作废 —— 只有 x 的段落不写谱号)",
+      "revised_instruction": "Keep actual clef-change onset; never move it to bar start for convenience.",
+      "application_guard": "Use the explicit revised requirement below; old global/default wording is superseded for the faithful profile.",
+      "family": "active_state",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R12"
+    },
+    {
+      "knowledge_id": "legacy:R:R13",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "某类问题'完成' = 全库审核该类为 0, 否则不许说完成; 每改完一类跑全库审核并对照问题页清单; 改一类不能引出另一类",
+      "revised_instruction": "Use frozen supported domain/outcome denominators, no mandatory repeated whole-corpus zero sweeps.",
+      "application_guard": "Use the explicit revised requirement below; old global/default wording is superseded for the faithful profile.",
+      "family": "verification_workflow",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R13"
+    },
+    {
+      "knowledge_id": "legacy:R:R14",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "ABC 合法性判定必须跑 abctoolkit 本身, 不自写等价实现",
+      "revised_instruction": "Use actual named tool/version for syntax; not a truth oracle.",
+      "application_guard": "Use the explicit revised requirement below; old global/default wording is superseded for the faithful profile.",
+      "family": "verification_workflow",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R14"
+    },
+    {
+      "knowledge_id": "legacy:R:R15",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "guarded_candidate",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "引号文本带 ^_<>@ 前缀是标注(位置), 不是和弦记号; 不确定时说一次事实就服从用户。不带前缀的文字照原样写, 不强制补 ^(2026-11-04 用户: 有时不带前缀的文字本来就显示在该在的位置, 加了 ^ 反倒错了; 实测 abcm2ps 画在上方、abc2xml 读成上方文字、abctoolkit 能读)。例外: 文字长得像和弦名(\"Ab\" \"C#\" \"E\" \"Am\", 能被 abc2xml 的和弦语法读成 <harmony>)时补 ^, format_abc CHORD_SYM_RE 自动处理",
+      "revised_instruction": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "application_guard": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "family": "spelling",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R15"
+    },
+    {
+      "knowledge_id": "legacy:R:R16",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "guarded_candidate",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "两音震音: 不用 !/-! !//-! !///-!(abcm2ps 不认); 斜线数 N -> 第二个音前写 !tremN!",
+      "revised_instruction": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "application_guard": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "family": "spelling",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R16"
+    },
+    {
+      "knowledge_id": "legacy:R:R17",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "engineering",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "审核只读: 不改, 列出 作品/声部/小节/问题",
+      "revised_instruction": "Retain this workflow requirement in its authorized/versioned scope; current caller compliance must be evidenced, not assumed.",
+      "application_guard": "Retain this workflow requirement in its authorized/versioned scope; current caller compliance must be evidenced, not assumed.",
+      "family": "verification_workflow",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R17"
+    },
+    {
+      "knowledge_id": "legacy:R:R18",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "source_bound",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "修跨声部/重叠问题前先看声部数能不能减",
+      "revised_instruction": "Retain the objective diagnostic; any edit requires exact source authority, staff/onset mapping and complete affected neighborhood.",
+      "application_guard": "Retain the objective diagnostic; any edit requires exact source authority, staff/onset mapping and complete affected neighborhood.",
+      "family": "staff_voice",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R18"
+    },
+    {
+      "knowledge_id": "legacy:R:R19",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "engineering",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "缩写/新说法第一次出现必须解释",
+      "revised_instruction": "Retain this workflow requirement in its authorized/versioned scope; current caller compliance must be evidenced, not assumed.",
+      "application_guard": "Retain this workflow requirement in its authorized/versioned scope; current caller compliance must be evidenced, not assumed.",
+      "family": "verification_workflow",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R19"
+    },
+    {
+      "knowledge_id": "legacy:R:R20",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "engineering",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "不要动用户没让动的文件",
+      "revised_instruction": "Retain this workflow requirement in its authorized/versioned scope; current caller compliance must be evidenced, not assumed.",
+      "application_guard": "Retain this workflow requirement in its authorized/versioned scope; current caller compliance must be evidenced, not assumed.",
+      "family": "verification_workflow",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R20"
+    },
+    {
+      "knowledge_id": "legacy:R:R21",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "guarded_candidate",
+      "related_ids": [],
+      "historical_implementation_status": "partial_current_subset",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "!courtesy! 一律删: 转换(xml2abc_revised)时删, 格式化(format_abc, 含和弦内部)时删, 原 abc 自带也删",
+      "revised_instruction": "Withdraw blanket courtesy deletion from faithful default. Existing current compatibility default needs optical-target protection.",
+      "application_guard": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "family": "spelling",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R21"
+    },
+    {
+      "knowledge_id": "legacy:R:R22",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "source_bound",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "[I:staff] 出界: 先查 MusicXML 的 <staff> 判断音该在哪个谱表, 再删/改移动; 移动是相对家谱表累计的",
+      "revised_instruction": "I:staff is cumulative relative displacement from home staff; preserve actual physical staff and refuse absent mapping.",
+      "application_guard": "Retain the objective diagnostic; any edit requires exact source authority, staff/onset mapping and complete affected neighborhood.",
+      "family": "staff_voice",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R22"
+    },
+    {
+      "knowledge_id": "legacy:R:R23",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "source_bound",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "空声部若是唯一占着某个谱表的声部: 不能只删它; 让跨到该谱表的声部改住该谱表(删开头的移动), 再删空声部、重编号、改 %%score/谱号; 看渲染",
+      "revised_instruction": "An empty voice can own a staff; deletion/rehome requires whole affected source context.",
+      "application_guard": "Retain the objective diagnostic; any edit requires exact source authority, staff/onset mapping and complete affected neighborhood.",
+      "family": "staff_voice",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R23"
+    },
+    {
+      "knowledge_id": "legacy:R:R24",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "engineering",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "报小节号前用行尾 %N 注释核对; 声部以 |: 开头时首段空白不算小节",
+      "revised_instruction": "Retain this workflow requirement in its authorized/versioned scope; current caller compliance must be evidenced, not assumed.",
+      "application_guard": "Retain this workflow requirement in its authorized/versioned scope; current caller compliance must be evidenced, not assumed.",
+      "family": "verification_workflow",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R24"
+    },
+    {
+      "knowledge_id": "legacy:R:R25",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "source_bound",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "【生成禁令】和弦 [...] 里不许出现 x 或 z。修法: 删掉 x/z; 剩 1 个音去 []; 全是 x 写一个 x(时值不变)。原因: abcm2ps 报 Not a note; abc2xml 会把全 x 和弦读短, 后面全部错位",
+      "revised_instruction": "Rest-in-chord is backend syntax diagnosis; no blind rest deletion/rebracketing.",
+      "application_guard": "Retain the objective diagnostic; any edit requires exact source authority, staff/onset mapping and complete affected neighborhood.",
+      "family": "spelling",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R25"
+    },
+    {
+      "knowledge_id": "legacy:R:R26",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "source_bound",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "【生成禁令】每个声部的 ( 与 ) 必须一一配对(连音号 (3 不算); 倚音内部的连奏线见 R27(已改为: 2 个倚音不加连奏线); 连奏线起点紧挨连音号时写成 ((3…, 不许丢 (。修复时以 MusicXML 的 slur start/stop 为准, 无依据就报告不改",
+      "revised_instruction": "Slur balance excludes tuplet syntax; missing endpoints require context/reference or remain unknown.",
+      "application_guard": "Retain the objective diagnostic; any edit requires exact source authority, staff/onset mapping and complete affected neighborhood.",
+      "family": "ties_slurs",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R26"
+    },
+    {
+      "knowledge_id": "legacy:R:R27",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "optional_editorial",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "【生成禁令 · 修订 R26 的倚音部分】只有 2 个倚音时绝不加连奏线: 倚音 {..} 里不许出现 ( 或 ); 已有的直接删掉, 不许配平。修连奏线不配对时, 删掉多余的 ) 或 ( 与补上缺的同样合法, 以乐谱为准",
+      "revised_instruction": "Retain actually printed two-grace-note slurs; withdraw universal deletion.",
+      "application_guard": "Historical subjective convention, disabled in faithful transcription; optional separately named editing profile only.",
+      "family": "ties_slurs",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R27"
+    },
+    {
+      "knowledge_id": "legacy:R:R29",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "guarded_candidate",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "【生成禁令】连音组 (3 / (p:q:r 的成员不许全是 x; 空闲声部直接写一个普通 x, 时值 = 成员时值和 × q/p。原因: abcm2ps 会把它的连音号和同位置另一声部的连音号叠在一起",
+      "revised_instruction": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "application_guard": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "family": "exact_rhythm",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R29"
+    },
+    {
+      "knowledge_id": "legacy:R:R30",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "diagnostic",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "渲染检查用多缩放: 默认 0.75 出现排版类警告(Extra symbol may be misplaced 等)时, 依次换 0.70/0.65/0.60/0.80 重渲染, 任一下消失就是排版问题, 不改数据; 这类能自证的事自主做完再汇报",
+      "revised_instruction": "Retain a versioned diagnostic with location and backend result; do not change data merely to silence a tool.",
+      "application_guard": "Retain a versioned diagnostic with location and backend result; do not change data merely to silence a tool.",
+      "family": "layout_visibility",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R30"
+    },
+    {
+      "knowledge_id": "legacy:R:R31",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "source_bound",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "【生成禁令】!<(! / !>(! 必须在同一声部内关上; 跨声部的写法不允许(要么把两端放进同一声部, 要么改成文字 \"_cresc.\" / \"_dim.\"); 切片后段首不许留下上一段的孤立 !>(!",
+      "revised_instruction": "Wedge endpoints need complete voice/time scope; text replacement is a separate edit.",
+      "application_guard": "Retain the objective diagnostic; any edit requires exact source authority, staff/onset mapping and complete affected neighborhood.",
+      "family": "ties_slurs",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R31"
+    },
+    {
+      "knowledge_id": "legacy:R:R32",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "【待建检查】同一谱表上不同声部的 8va(!8va(! … !8va)!) 起止拍子必须一致, 否则 EasyABC 会画出两个 8va",
+      "revised_instruction": "Verify actual octave-shift endpoints; do not force synchronization that changes printed scope.",
+      "application_guard": "Use the explicit revised requirement below; old global/default wording is superseded for the faithful profile.",
+      "family": "active_state",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R32"
+    },
+    {
+      "knowledge_id": "legacy:R:R33",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "source_bound",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "【生成禁令 · 延音线】同一声部里, '-' 后面的下一个音必须是同音高同八度: 不许接到不同音高、不同八度(含 8va 起止没包住)、x/休止、另一个声部、只有倚音的位置; 和弦延音写在和弦里面 [C-c] 或整个和弦 [Cc]-, 下一和弦必须含这些音; 延音跨第一/第二结尾时, 两个结尾的第一个音都要是这个音。'(' 不许写在和弦 [] 里面(abctoolkit 拒绝), 写在和弦前",
+      "revised_instruction": "Distinguish tie pitch/octave endpoints from slurs and preserve full repeat context.",
+      "application_guard": "Retain the objective diagnostic; any edit requires exact source authority, staff/onset mapping and complete affected neighborhood.",
+      "family": "ties_slurs",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R33"
+    },
+    {
+      "knowledge_id": "legacy:R:R34",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "source_bound",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "【延音接到另一声部的修法】延音必须在一个声部内闭合, 放在'接着走这条线'的那个声部: (1) 原声部的线接着走(下一个音还是它的旋律) -> 在原声部下一个音上把这个音并成和弦成员(AG- | [Gd]); 另一声部同一时刻若在和弦里重复这个音, 去掉只留单音 (2) 另一声部的线接着走(如低音线 E,, F,, G,,) -> 在那个声部、原音的位置补上同一个音并写延音线(Rach op42/14 m7: V:5 x2 E,,4- | E,,2; Viabelli_50/07 m29: [c'-e']2 -> e'2, V:2 x4 c'2-), 原声部和弦里的这个音去掉或保留但不再延音; 那个声部在该位置被占时, 把占位的内容挪到空出来的原声部(Viabelli_50/20 m2: V:2 与 V:4 互换, C,D,E, 正好上行接 V:4 的 F, 持续音) (3) 另一声部同一时刻已有同音 -> 把延音线挪过去。**不要为了让延音闭合去拆开一个长音(B,,6 -> [E,,B,,-]2 B,,4), 这是已被淘汰的做法**。前提: 不改变旋律线条, 显示接近原谱。**(1)/(2) 怎么分(2026-10-30 用户, op54/01 m1-2)**: 延音起点那个音在原声部是**和弦成员**(另一个和弦音才是原声部的线), 落点在另一声部又有同音高的单音接着走(F>E), 且那个声部在延音期间空着 -> 按 (2) 在起点就把这个音拆进那个声部: V:1 [FA]2- | [FA]^G + V:4 x2 | F>E -> V:1 A2- | A^G + V:4 F2- | F>E(每个音只弹一次, 线条完整, 落点小节与原谱一样); 按 (1) 并进原声部会让落点处同音叠两个符头。起点是原声部的**单音**(它就是原声部的线) -> (1); 另一声部重弹的是和弦成员就删掉, 是单音就保留(两条线各自的音, 同音多一次起音不算问题)。自动检查: audit_work.py 第 7 节 dup_strikes",
+      "revised_instruction": "Voice/chord redistribution is source-assisted editing, never automatic default repair.",
+      "application_guard": "Retain the objective diagnostic; any edit requires exact source authority, staff/onset mapping and complete affected neighborhood.",
+      "family": "staff_voice",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R34"
+    },
+    {
+      "knowledge_id": "legacy:R:R35",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "8va 在 abcm2ps 里按声部生效(只有写了 !8va(! 的声部, 它的音才往下移一个八度显示): 同一谱表上每个有音落在 8va 范围里的声部都要写自己的 !8va(! … !8va)!, 且所有声部的起止必须在同一时刻(EasyABC 才只画一条); 带 !8va)! 的那个音本身已不在 8va 里。某声部在结束时刻没有可挂的音(全是 x)时, 把 x 拆成连音并用 [I:tuplets 1 0 1] 关掉数字, 把 !8va)! 挂在对应时刻。不能删掉某个声部的 8va(那样它的音会直接按高音画出来)",
+      "revised_instruction": "Keep octave displacement and exact endpoint semantics; backend multi-voice encoding must be independently checked.",
+      "application_guard": "Use the explicit revised requirement below; old global/default wording is superseded for the faithful profile.",
+      "family": "active_state",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R35"
+    },
+    {
+      "knowledge_id": "legacy:R:R36",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "optional_editorial",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "连音号: 一组连音里有 x 成员(该时值的音由别的声部弹), 而另一声部(任何谱表)同一时段也有可见连音时, 这一组不画数字和括号: 前加 [I:tuplets 1 0 1](从这里起不画), 后加 [I:tuplets 0 0 0](恢复默认; 本身不画任何东西, 但不能省, 否则该声部后面所有连音都被藏)。每一簇重叠的连音只留 x 最少的那组显示数字(一样多留编号小的声部)。没有 x 的连音永远照常显示: 两个声部都是实音时各标各的数字是正常记谱。成员全是 x 的连音不写连音(R29)",
+      "revised_instruction": "Do not suppress reference tuplet numbers/brackets by overlap heuristics.",
+      "application_guard": "Historical subjective convention, disabled in faithful transcription; optional separately named editing profile only.",
+      "family": "layout_visibility",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R36"
+    },
+    {
+      "knowledge_id": "legacy:R:R39",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "内联标记统一标准(不要有特例; 唯一实现 fapvar/scripts/abcstd/std_one.py, 独立核对 verify_set.py): (1) [K:调] 与 [M:] 每个声部都写(包括只有 x 的声部), 同一时刻; 同一谱表每小节拍号一致, 两谱表不同只在原谱如此时。(2) [K:谱号]: 谱表的谱号由首声部(%%score 每组排第一的声部)决定, 首声部照原谱写全部谱号变化(即使它那段只有 x)。其他声部(次要声部)在自己谱表上时, 只有'从这个谱号到首声部下次换谱号之间, 本声部有实音, 且本声部当前谱号与首声部不同'才写, 写在首声部换谱号的同一拍: 该拍被 x 跨过就把 x 拆开(拆出的每段都是能写出的时值), 被实音跨过(不拆长音)就写在该音之后第一个位置; 只有 x 的段落不写谱号(如 [K:treble] x4 |[K:bass] x4 两个都删)。同谱表各声部 V: 行的初始谱号与首声部相同。声部用 [I:staff] 移到别的谱表时写的谱号不动(它作用于那个谱表)。(3) 8va 只写在范围内有实音的声部, 同谱表各声部起止同一时刻; 只盖住 x 的一对删掉。(4) [Q:] 同一时刻只写一次。(5) [I:staff] 按音实际印在哪个谱表写。(6) 连音见 R36, 时值见 R40。与 NotaGen 的 xml2abc 有意不同: xml2abc 在同谱表每个声部(包括只有 x 的段落)都写谱号, 我们只在次要声部后面有实音时写。(2026-10-27 改写: 第三版'所有声部(实音、x 都一样)都写'作废)",
+      "revised_instruction": "Split key/meter/clef/octave/tempo/staff/tuplet clauses. Keep exact objective state; no tempo dedup as default.",
+      "application_guard": "Use the explicit revised requirement below; old global/default wording is superseded for the faithful profile.",
+      "family": "active_state",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R39"
+    },
+    {
+      "knowledge_id": "legacy:R:R40",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "guarded_candidate",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "时值必须写成能用单个音符表示的时值(或它们相加): 隐形休止 x 太长时拆成几个, 从大到小取 1,2,3,4,6,7,8,12,16… 乘以 L 的 2 的幂分之一(例: L:1/8 下 177/8 -> x16 x6 x/8; x5 -> x4 x; x11/2 -> x4 x3/2)。不要写 x177/8(8.14.12 报 Bad length), 也不要写 x22、x5(Note too much dotted)。连音组里的 x 不拆。同一小节里紧挨着的几个 x 合成一种写法(R44)。xml2abc 原始输出会写 x5/2、x11/2, xml2abc_revised 转完自动按本条改(R48)",
+      "revised_instruction": "Exact hidden-rest decomposition stays within scope and tuplets; not current F01 by renaming.",
+      "application_guard": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "family": "exact_rhythm",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R40"
+    },
+    {
+      "knowledge_id": "legacy:R:R41",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "source_bound",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "一个小节过长(无小节线的华彩等)导致 abcm2ps 排不下时: 按原谱的小节线(包括隐形小节线)拆开, 写普通 |(与 NotaGen 的 xml2abc 输出一致), 不写 [|] 也不写小节内 $; 所有声部同一时刻拆; 跨切点的隐形休止拆成两段; 拆开后原来靠同小节临时记号延续的音补明确临时记号, 音高逐个不变",
+      "revised_instruction": "Cadenza/bar boundaries require observed source evidence; preserve note onsets and accidentals.",
+      "application_guard": "Retain the objective diagnostic; any edit requires exact source authority, staff/onset mapping and complete affected neighborhood.",
+      "family": "layout_visibility",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R41"
+    },
+    {
+      "knowledge_id": "legacy:R:R42",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "改完要过下游各阶段(stage_check.py), 没跑过的阶段不许说'没有问题': T1 NotaGen gate; T2 format_abc 不再改出东西; T3 abcm2ps 8.14.12(只跟排版有关的提示按 R30 换缩放); T4 abc2xml(abctoolkit 238 与 NotaGen 245)无提示(X: 行、I:linebreak 的说明除外); T5 转出的 MusicXML 每个音的音高、谱表、谱号与改之前相同(按原谱/延音线改的除外); T6 xml2abc_revised 往返音符相同、gate 通过、abcm2ps 无错误; T7 音高与原谱 MusicXML 对照(处理目录里的 musicxml 不一定与 abc 对应, 只作参考); T8 abc2xml+music21(导出/评测那条路)读出的每个音与 abctoolkit 读法一致。T4 的语法错误(misplaced symbol)打在 stdout, 一并收集; X: 行、I:linebreak、I:tuplets 的 skipped 提示是说明, 不算错。音符验收以 abctoolkit 的读法为准、按'声部 + 第几个非空小节 + 小节内起点'逐音比, 不拿旧文件经 music21 的读法当标准; 各声部每小节时值必须相等(gate 遇到 :| 前有空格等写法时会漏检, 不能只靠 gate)",
+      "revised_instruction": "Each T stage has named version/result/NA; only actually executed checks count.",
+      "application_guard": "Use the explicit revised requirement below; old global/default wording is superseded for the faithful profile.",
+      "family": "verification_workflow",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R42"
+    },
+    {
+      "knowledge_id": "legacy:R:R43",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "guarded_candidate",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "钢琴大谱表(一组花括号)的 %%score 写成 {*: %%score {* ( 1 3 ) | ( 2 4 ) }。abc2xml 只在花括号里恰好一个声部带 nm= 或写 {* 时才合成一个两谱表的 part, 否则拆成两个 part 并忽略全部 [I:staff](跨谱表的音落错谱表); 我们不写 nm=(会在谱面上印出声部名)。abcm2ps 画 {* 与 { 完全相同(SVG 逐字节)",
+      "revised_instruction": "Piano grand-staff encoding requires verified single-part two-staff source; no arbitrary part merge.",
+      "application_guard": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "family": "staff_voice",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R43"
+    },
+    {
+      "knowledge_id": "legacy:R:R44",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "guarded_candidate",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "同一小节里紧挨着的几个隐形休止 x(中间只有空格, 不在连音组里)写成一种: 总时值能写成一个音符就一个 x, 否则按 R40 从大到小拆(x x3 -> x4, x3/2 x4 x/ -> x6, x5 -> x4 x)。中间隔着装饰、谱号、连音号的不合",
+      "revised_instruction": "Merge hidden rests only in same proven scope with exact total; retain visible rests/directives.",
+      "application_guard": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "family": "exact_rhythm",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R44"
+    },
+    {
+      "knowledge_id": "legacy:R:R45",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "临时记号: (1) 谱面上一个临时记号对同一谱表、同一小节后面同音名同八度的音都有效(不管属于哪个声部), ABC 里只在本声部内延续 —— 两种读法不同的音写明临时记号, 让读谱的人和每个工具读到同一个音; (2) 延音线连过小节线, 接到的音写明与连出的音相同的临时记号(abc2xml 顺着延音线带过临时记号, abctoolkit/abcm2ps 不带); (3) 应有的音高 = ABC 现在的音高; ABC 没写临时记号的音, 同目录原谱 MusicXML 这一小节的音逐个对得上(起点、音名、八度)而升降不同时按原谱(旧版切片流程丢过临时记号, 如 Nightingale/04 m106); (4) ABC 明写的临时记号是有意写的, 不按原谱改, 与原谱不同的列入'待核对'由人判断(TAVERN 的 MusicXML 由 kern 转来, 本身可能错, 如 B080/18 m3); 只有登记在 SOURCE_AUTH 的已知工具错误按原谱改(K398/06)。(5) 倚音的临时记号同样延续到后面的音(abc2xml/abcm2ps 都这样读), 一并处理。只加或改临时记号, 不删",
+      "revised_instruction": "Keep explicit accidentals; distinguish key, staff/voice inheritance, ties and exact source-authority exceptions.",
+      "application_guard": "Use the explicit revised requirement below; old global/default wording is superseded for the faithful profile.",
+      "family": "active_state",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R45"
+    },
+    {
+      "knowledge_id": "legacy:R:R46",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "guarded_candidate",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "倚音组 {…} 里不写附点大小号 > <, 写成明确的时值({=e2>d2} -> {=e3d}); 附点大小号的两个音之间夹着倚音组时, 两个音都写明确时值(c>{dcBc}d -> c3/2{dcBc}d/)。原因: abc2xml 前者解析报错、后者不作用 >, 两种情况后面的音全部错位; 写成明确时值后 abcm2ps 渲染不变",
+      "revised_instruction": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "application_guard": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "family": "exact_rhythm",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R46"
+    },
+    {
+      "knowledge_id": "legacy:R:R47",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "guarded_candidate",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "行尾小节号注释必须以 % 开头(`|] %19`); 缺了 % 的(`|]19`)补上 —— 否则 19 被当成乐谱内容, 分词失败",
+      "revised_instruction": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "application_guard": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "family": "spelling",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R47"
+    },
+    {
+      "knowledge_id": "legacy:R:R48",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "工具跟着标准走: abc2xml(abctoolkit-0.0.6 与 third_party/notagen 的 data/gradio/notebook 共 4 份, 同样改法)支持 128 分音符(divisions 2520 -> 10080, 分母上限 64 -> 128, typeMap 加 128th; 原来 128 分音符一律读成 64 分)和嵌套连音(连音栈, 内层的音乘各层比例并计入外层音数); xml2abc_revised 转完默认接 std_one.standardize(--no-std 可关), 输出即标准 ABC; abcparse.tokenize 支持嵌套连音(与 abctoolkit 对账)",
+      "revised_instruction": "Reader patches get separate version/SHA provenance, not silent vendor mutation to force data acceptance.",
+      "application_guard": "Use the explicit revised requirement below; old global/default wording is superseded for the faithful profile.",
+      "family": "verification_workflow",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R48"
+    },
+    {
+      "knowledge_id": "legacy:R:R49",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "source_bound",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "倚音组 {…} 里不写 [I:staff ±n] 等字段: 倚音中途换谱表时在换谱表处拆成两组, [I:staff +1]{G,,/C,/E,/}[I:staff -1]{G/c/}。abc2xml 倚音组里不认字段(语法错误, 后面的音全部错位); abcm2ps 画法基本不变",
+      "revised_instruction": "Grace splitting around I:staff needs true staff/order and grace semantics; unsupported parser is not permission to omit fields.",
+      "application_guard": "Retain the objective diagnostic; any edit requires exact source authority, staff/onset mapping and complete affected neighborhood.",
+      "family": "exact_rhythm",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R49"
+    },
+    {
+      "knowledge_id": "legacy:R:R50",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "guarded_candidate",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "调名首字母大写: K:Bm, [K:Eb]。K:bm 这种小写调名 abc2xml 认不出, 当成 C 大调, 整首的升降号全丢(Beethoven/WoO79/04); abcm2ps 也画不出调号",
+      "revised_instruction": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "application_guard": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "family": "active_state",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R50"
+    },
+    {
+      "knowledge_id": "legacy:R:R51",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_contract",
+      "related_ids": [],
+      "historical_implementation_status": "partial_current_subset",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "每个小节所有声部时值相等(按 abctoolkit 的时值算)。只有隐形休止 x 的小节时值与其他声部不同时, 把 x 改成与其他声部相同的时值; 有实音的小节时值不齐不自动改, 列出来。不能只靠 NotaGen gate: 它遇到 `z :|` 这种写法时算不出时值, 会漏检",
+      "revised_instruction": "Keep narrow peer-consensus invisible-rest implementation as proposal/diagnosis. Natural103 zero triggers supplies no repair-effect evidence.",
+      "application_guard": "Use the explicit revised requirement below; old global/default wording is superseded for the faithful profile.",
+      "family": "exact_rhythm",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R51"
+    },
+    {
+      "knowledge_id": "legacy:R:R52",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "guarded_candidate",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "两条小节线之间没有任何音乐内容(只有空格、换行、小节号注释)时合成一条: || |: -> ||:, :| |: -> ::, :| |2 -> :|2, | | -> |。否则 abctoolkit 把小节线与小节内容的交替弄乱(冒号漏进小节文本), 我们的解析会多出一个空小节, abcm2ps 画出空小节",
+      "revised_instruction": "Preserve repeat/ending/pickup semantics; no blind barline collapse.",
+      "application_guard": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "family": "spelling",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R52"
+    },
+    {
+      "knowledge_id": "legacy:R:R53",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "guarded_candidate",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "不写空和弦 []: abctoolkit 当作 0 时值, abc2xml 当作一条隐形小节线把小节切开(Beethoven/B080/18 m9), 删掉; 空的调号字段 [K:] 也删(S29, 不表示任何调, Gelinek/00 曲末残留)",
+      "revised_instruction": "Empty chord/key removal requires lexical/context proof, not blind deletion.",
+      "application_guard": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "family": "spelling",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R53"
+    },
+    {
+      "knowledge_id": "legacy:R:R54",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "guarded_candidate",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "装饰的结束标记(!trill)! !8va)! !>)! 等)不写在倚音组 {…} 里, 挪到组后: {^f/!trill)!} -> {^f/}!trill)!。abc2xml 语法错误、abcm2ps 报 Decoration ignored; 装饰的开始标记和单个装饰(!marcato! !8va(!)写在倚音里两边都认, 不动",
+      "revised_instruction": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "application_guard": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "family": "ties_slurs",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R54"
+    },
+    {
+      "knowledge_id": "legacy:R:R55",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "guarded_candidate",
+      "related_ids": [],
+      "historical_implementation_status": "partial_current_subset",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "连奏线、延音线、装饰结束标记的书写顺序: 音符 -> 延音线 - -> 连奏线结束 ) -> 装饰结束标记 !x)!(`d'-)!trill)!`)。不写 `)-`、`!x)!)`、`!x)!-`(abc2xml: misplaced symbol, 连奏线/延音线丢失)。连奏线不结束在休止符上, 挪到前一个实音(可跨小节线)",
+      "revised_instruction": "Current S21/S22/S24 are ordering subset only; rest-endpoint relocation is not migrated.",
+      "application_guard": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "family": "ties_slurs",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R55"
+    },
+    {
+      "knowledge_id": "legacy:R:R56",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "source_bound",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "延音线只连同音名同八度的音: 连到的同一声部下一个音不同音时, 下一个音紧接着且不在连音组里 -> 改成连奏线; 否则删掉延音线(abc2xml 也会把它改成连奏线)",
+      "revised_instruction": "Wrong-pitch tie conversion/deletion needs actual source intent; otherwise diagnose/refuse.",
+      "application_guard": "Retain the objective diagnostic; any edit requires exact source authority, staff/onset mapping and complete affected neighborhood.",
+      "family": "ties_slurs",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R56"
+    },
+    {
+      "knowledge_id": "legacy:R:R57",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "两音震音只写 abcm2ps 的 !tremN!(第二个音前, 时值按写出的), 不写 abc2xml/xml2abc 的 !/-! !//-!; 倚音的时值写成 2 的幂; 被谱号等字段切开的 x 写不成普通时值时, 字段挪到这串 x 里最近的八分拍点(xml2abc 往回转时会写出 x8/3)",
+      "revised_instruction": "Split tremolo/grace-duration/field-shift clauses; retain exact grace time, never snap field onset to writable beat.",
+      "application_guard": "Use the explicit revised requirement below; old global/default wording is superseded for the faithful profile.",
+      "family": "exact_rhythm",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R57"
+    },
+    {
+      "knowledge_id": "legacy:R:R58",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "source_bound",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "xml2abc_revised 的跨谱表预处理: 只删单独成层(<backup> 之后)、且被同一声部在另一谱表的实音完全覆盖的隐形休止层; 同一层里先后排列的隐形休止是计时用的, 不删",
+      "revised_instruction": "Delete a hidden layer only with source layer/voice trace; retain time-accounting rests.",
+      "application_guard": "Retain the objective diagnostic; any edit requires exact source authority, staff/onset mapping and complete affected neighborhood.",
+      "family": "staff_voice",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R58"
+    },
+    {
+      "knowledge_id": "legacy:R:R59",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "guarded_candidate",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "力度一律写成装饰 !f! !p! !ff! !sfz! 等, 不写文字注释 \"_f\" \"^sfz\"; 组合力度拆成几个并排写: fp -> !f!!p!, sf -> !sfz!, sfp -> !sfz!!p!(abcm2ps 8.14.12 没有 !fp!, 报 Decoration not defined; !f!!p! 并排印成 fp, abc2xml 出两个 <dynamics>)。只用 abcm2ps 定义了的: pppp ppp pp p mp mf f ff fff ffff sfz",
+      "revised_instruction": "Text-to-dynamic is a semantic and graphic proposal, not blanket source-text normalization.",
+      "application_guard": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "family": "spelling",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R59"
+    },
+    {
+      "knowledge_id": "legacy:R:R60",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "source_bound",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "波浪滑音(gliss., 两个音之间画波浪线)写 !~(! … !~)!, 不写成颤音的 !trill(! … !trill)!(颤音波浪线前面有 tr, 即 T!trill(!)。abcm2ps 画波浪线无报错, abc2xml 转成 <glissando line-type=\"wavy\">",
+      "revised_instruction": "Wavy glissando and trill are distinct; preserve actual symbol type/endpoints.",
+      "application_guard": "Retain the objective diagnostic; any edit requires exact source authority, staff/onset mapping and complete affected neighborhood.",
+      "family": "spelling",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R60"
+    },
+    {
+      "knowledge_id": "legacy:R:R61",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "optional_editorial",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "扩展跨声部(extend cross voice, 不论声部数): 一条线不拆在两个声部里。稀疏声部(发声 <= 全曲 25%)里一段至少 2 个音的片段 R, 若另一声部 A 的线正好在 R 开始时停下、R 用同样的时值、相差 <= 纯五度的音接着走, 且 A 在 R 期间不发声 -> R 并进 A(A 在别的谱表就用 [I:staff ±1])。不算: 和别的声部同时响的第二层(op120/19 V:3 m10-13 持续低音、V:4 m15 cB); 单个音/和弦(op120/02 m8 V:3 [DF]); 与另一声部完全同节奏的伴随(op120/05 V:3); 只是'T 唱完 A 接上'(Brahms op24/17 m12, PDF 上 A 那两拍印着休止)。v2(2026-11-05, B043): 同音反复的片段不算(R 内部和交接处的音程一半以上是同音: Opus34/06 V:2 m50 `z/ F/F/F/ z/ F/F/F/`); T 自己紧挨着的前一个音比 A 交接更近的不算(是 T 自己的线, Viabelli_50/33 V:3 m8); R61b 整个声部只填在另一谱表主声部的 x 里(T 每段实音那段时间 A 只有 x, 且填了 A 的 x 一半以上) -> 整个并进 A、删掉 T(B078/04 '整篇就应该只 2 个 voice')。并的做法 merge_voice.py: 段前段后紧挨的休止 A 那里也空着就一起挪, A 的 x 拆开放进去, 谱表不同加 [I:staff ±n], T 原处写 x, T 空了就删、重新编号、改 %%score; 音符(含谱表)前后相同才写。用户确认该并: B064/06 V:2 m12-13、B070/06 V:2 m24-25 m29-33、B073/04、B078/04、B080/01; 不并: Opus34/06 V:2 m50, K613/06 V:2 m34-35 改不改都行",
+      "revised_instruction": "Sparse-voice 25-percent and interval heuristics are subjective; disable default melody merge.",
+      "application_guard": "Historical subjective convention, disabled in faithful transcription; optional separately named editing profile only.",
+      "family": "staff_voice",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R61"
+    },
+    {
+      "knowledge_id": "legacy:R:R62",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "source_bound",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "同一声部里楔形不重叠: 一个渐强/渐弱(!<(!/!>(!)没结束之前不开下一个。真实乐谱同一声部不会这么印; 而且 abc2xml 写出的 <wedge> 不带 number, 重叠时两个 stop 分不清各自结束哪一个, MusicXML 里的楔形就错了。修法: 对 PDF 定起止, 前一个在后一个开始处(或之前)结束, 同一处写成先关后开 !<)!!>(!。不同声部(上下两个谱表各自的楔形)可以同时进行, 不算",
+      "revised_instruction": "Do not invent wedge stops merely to satisfy backend limitations.",
+      "application_guard": "Retain the objective diagnostic; any edit requires exact source authority, staff/onset mapping and complete affected neighborhood.",
+      "family": "ties_slurs",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R62"
+    },
+    {
+      "knowledge_id": "legacy:R:R63",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "reject_lossy_default",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "一个和弦最多 8 个音(abcm2ps 写死 MAXHD 8, 超了报 Too many notes in chord): 超过时按和声减到 8 个: 外声部(最高、最低音)不动, 先删内声部里与和弦另一个音成八度重复的音(Hamelin/Paganini/13 m12 九音和弦删 F5, 留最高音 F6)",
+      "revised_instruction": "An eight-note backend cap is not a musical cap; preserve all notes and mark backend unsupported.",
+      "application_guard": "Reject this information-losing transformation as a faithful default; preserve symbols/events and report unsupported representation.",
+      "family": "spelling",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R63"
+    },
+    {
+      "knowledge_id": "legacy:R:R64",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "optional_editorial",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "连音数字/括号按真实版本的样子画(其余用 [I:tuplets 1 0 1] … [I:tuplets 0 0 0] 关掉, 用户 2026-11-01 定): 是否'规律'只看重复、不看比例(11-01 第二次纠正: 满篇 5 连、7 连、N 连也是规律的); 按'组'数, 不按小节; 11-01 第四次定(v6, 第三次的'任一声部空 2 小节就重新标'作废): 同一种连音(比例相同、占的时值相同; 3 连、5 连、N 连一样, 音数和节奏长短不论)全曲开头标 2 组, 之后不再标; 一个声部第一次出现这种连音(前面只有别的声部有过)标 1 组; 只空 1、2 个小节不算间隔, 哪个声部都一样, 不重新标(Bach/bwv988/20 V:1 m13、V:2 m14; 29 m9 V:1 紧跟 m8 又标 = 丑); 所有声部都连续 3 个小节以上没有连音才算间隔, 之后每个声部各标 1 组; 换了一种连音, 第一次出现时照开头标 2 组。原谱(mscz)印不印不参考(网友版 PDF 多标少标都有, Schubert/d760/02 每组都印 6、Hamelin/13 一个都不印); 只用原谱认出'那里根本不是连音'的(Bach/bwv988/26 3/4 那只手写成 (2:3:n)关掉; raw 里有几个 mscz 时取配得上的那个(Schumann/op13)。再叠加 R36(含 x 且与别的声部可见连音重叠、全是 x 的不画)。std_one S3 自动做(tupvis.py)。开关不能插在连奏线起点 ( 或装饰 !…! 和连音之间('([I:tuplets 1 0 1](3…' 会让 abcm2ps 丢掉连奏线起点, 画出一条拖到曲末的长线, Chopin/op2/06 m27 2026-11-01), 一律放在它们前面。[I:tuplets] 在 abcm2ps 里是全局设置、按声部顺序生效, 每个声部最后必须写回 [I:tuplets 0 0 0], 否则漏到下一个声部(Alyabyev/Nightingale/03 V:1 漏到 V:3 m1); MuseScore 2 用 numberType=2(不写数字, 括号自动 = 有符杠就不画)表示不印。audit 第 9 节用 abcm2ps 实际渲染核对。缘由: Hamelin/Paganini/13 m9 高音谱表 V:1、V:3 都是实音的三连音, R36 只管含 x 的组, 两层括号叠在一起; 原谱这一段的连音全部不印。全库配对 mscz 时, 惯例规则与 PDF 一致约 66%(不一致的主要是有的版本把每组都印出来)",
+      "revised_instruction": "Two-group/three-bar visibility habit is optional legacy editing; preserve actual printed tuplets by default.",
+      "application_guard": "Historical subjective convention, disabled in faithful transcription; optional separately named editing profile only.",
+      "family": "layout_visibility",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R64"
+    },
+    {
+      "knowledge_id": "legacy:R:R37",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "optional_editorial",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "同一首里音型/动机相同的小节, 用同一种声部分配和写法(Happy Birthday/02 m107-108 与 m110-111)",
+      "revised_instruction": "Historical subjective convention, disabled in faithful transcription; optional separately named editing profile only.",
+      "application_guard": "Historical subjective convention, disabled in faithful transcription; optional separately named editing profile only.",
+      "family": "staff_voice",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R37"
+    },
+    {
+      "knowledge_id": "legacy:R:R38",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "abcm2ps 的 'multi-staves slurs not treated yet'(连奏线跨谱表)不是数据错误, 审核里完全不报; 跨谱表的连奏线照常写在同一声部里",
+      "revised_instruction": "Preserve valid cross-staff slurs and record backend limits; never suppress the diagnostic globally.",
+      "application_guard": "Use the explicit revised requirement below; old global/default wording is superseded for the faithful profile.",
+      "family": "ties_slurs",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R38"
+    },
+    {
+      "knowledge_id": "legacy:R:R28",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "engineering",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "报告只列真正的错误(合法写法不报, 如第二结尾接前面的连奏线); 位置必须到小节, '全曲'不算位置",
+      "revised_instruction": "Retain this workflow requirement in its authorized/versioned scope; current caller compliance must be evidenced, not assumed.",
+      "application_guard": "Retain this workflow requirement in its authorized/versioned scope; current caller compliance must be evidenced, not assumed.",
+      "family": "verification_workflow",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R28"
+    },
+    {
+      "knowledge_id": "legacy:R:R65",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "不写多余的谱号: 任何声部(包括每个谱表的首声部)都不写与当前谱号相同的谱号变化 —— xml2abc 在原谱每行开头会重写一次谱号, 切片后就成了 [K:treble]…[K:treble] 连着出现(Bach/bwv988/20 m19-20、m21-22, 用户 2026-11-01 抓到)。std_one S1 自动删; 中间有 [I:staff] 移动的不判断。注意'当前谱号'要按谱面算: V: 头写标准谱号, 谱表开头实际是别的谱号时必须在正文开头写内联 [K:](R11) —— 少了它, 后面真正的换谱号会被误当成多余的删掉(Bach/bwv988/20 下谱表开头是高音谱号, xml2abc 丢了, 用户手补)",
+      "revised_instruction": "Use true active staff/I:staff history. Redundancy diagnosis alone does not authorize deleting a printed clef.",
+      "application_guard": "Use the explicit revised requirement below; old global/default wording is superseded for the faithful profile.",
+      "family": "active_state",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R65"
+    },
+    {
+      "knowledge_id": "legacy:R:R66",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "optional_editorial",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "abcm2ps 报 'Line too much shrunk'(一行排不下, 音符挤在一起)要修: 在已有小节线后面写 $ 强制换行(I:linebreak $), 所有声部同一处, 有反复结尾号写在号后面(|1$); 不加小节线、不改任何音。不写在小节中间或小节线前面(abctoolkit 会把 $ 当时值读, T1 报小节时值不齐; 原先 Beethoven/op120/31 的小节中间 $ 试验作废)。换行点由 std_one S35 自动定(v2, 2026-11-05): 先去掉正文所有 $, 没有 shrunk / 'beam with null length' 就一个都不加; 有的话逐个小节线试, 先比报错个数, 一样少时比每行宽度偏离(underfull 缺的 + overfull 多的 pt)最小的。v1 一样少时取最前面那个, 结果 Opus34/06 m2 后、B076/07 m1 后换行, 一行一两个正常小节, 用户否定。'Line overfull' 只是警告不管。T6 往返副本没有 $, 副本里重现的 shrunk 不算。Beethoven/op120/31 m7、m8、m14 后, Chopin/op2/06 m65 后(2026-11-01)",
+      "revised_instruction": "Adaptive line breaks belong to synthetic engraving profile, not original-PDF truth.",
+      "application_guard": "Historical subjective convention, disabled in faithful transcription; optional separately named editing profile only.",
+      "family": "layout_visibility",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R66"
+    },
+    {
+      "knowledge_id": "legacy:R:R74",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "optional_editorial",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "源文件的换行(行尾)只在小节线后面, 不在小节中间: 一行没以小节线结尾时, 把下一行开头到第一条小节线挪上来接在这一行末尾(行尾小节号注释留在最后)。小节中间断行时同一小节的 x 被写成两段(`x4 %9` / `x2 |`), S9 合并不了。std_one S36 自动做, 之后 S9 合并 x",
+      "revised_instruction": "Historical subjective convention, disabled in faithful transcription; optional separately named editing profile only.",
+      "application_guard": "Historical subjective convention, disabled in faithful transcription; optional separately named editing profile only.",
+      "family": "layout_visibility",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R74"
+    },
+    {
+      "knowledge_id": "legacy:R:R75",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "optional_editorial",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "同一谱表上两个声部互换了角色('犬牙交错'): 相邻两小节里两个声部各自接的是对方的音区和音型(节奏一样)、自己的音型变了 -> 后一小节两个声部的内容互换, 每个音留在原谱表(进出补 [I:staff ±n])。R61b 并声部时 T 自己谱表上同时还有一条线 B、B 比 T 更靠近 A(A 在上: B 更高) -> R61c: 那几段 B 并进 A, T 并进 B。",
+      "revised_instruction": "Voice-role swaps/proximity merges need separate editorial/reference authority.",
+      "application_guard": "Historical subjective convention, disabled in faithful transcription; optional separately named editing profile only.",
+      "family": "staff_voice",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R75"
+    },
+    {
+      "knowledge_id": "legacy:R:R76",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "source_bound",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "声部最后的终止线 |] 前紧挨着的 [I:staff ±n]、[K:…] 不写: 后面没有音了, 没有意义。[I:tuplets …](abcm2ps 全局设置, 声部末尾要关)、!…!、\"…\" 照留。",
+      "revised_instruction": "Trailing staff/key fields can affect global state; no blind deletion merely because no following note.",
+      "application_guard": "Retain the objective diagnostic; any edit requires exact source authority, staff/onset mapping and complete affected neighborhood.",
+      "family": "directions",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R76"
+    },
+    {
+      "knowledge_id": "legacy:R:R77",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "optional_editorial",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "倚音中间不能有 [I:staff](包括两个倚音组之间只隔着换谱表): 全部倚音放在主音谱表上加线不超过 3 条 -> 并成一组写在主音谱表上; 离得太远 -> 不写成倚音, 按 R73 写成普通音(其他声部同一时刻补 x)。",
+      "revised_instruction": "Three-ledger-line preference is subjective; keep actual staff and grace status.",
+      "application_guard": "Historical subjective convention, disabled in faithful transcription; optional separately named editing profile only.",
+      "family": "exact_rhythm",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R77"
+    },
+    {
+      "knowledge_id": "legacy:R:R78",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "reject_lossy_default",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "踏板 !ped!/!ped-up!: ① 永远写在最低声部(最下面谱表上平均音高最低、不是几乎全 x 的声部), 同一时刻放不下就删; ② 同一时刻 !ped!!ped-up!(踩下马上抬起)没有意义: 之前踩着 -> !ped-up!!ped!(换踏板), 否则两个都删; ③ 满篇的踏板只标开头: 连续每小节都有踏板时标前 2 个小节, 之后不标(留第一处抬起), 空 3 小节以上重新算。",
+      "revised_instruction": "Withdraw pedal relocation/deletion/repetition compression from faithful processing.",
+      "application_guard": "Reject this information-losing transformation as a faithful default; preserve symbols/events and report unsupported representation.",
+      "family": "directions",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R78"
+    },
+    {
+      "knowledge_id": "legacy:R:R67",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "source_bound",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "连奏线起点和终点是同一个音/和弦('([B,CE])')不写 —— 原谱 slur 只有 start、找不到另一端时 xml2abc 照写成这样, abcm2ps 结束不了, 画成拖到曲末的长线, T1-T8 查不出(Chopin/op2/06 V:2 m27, 2026-11-01 用户抓到)。按 R26 删这对括号。倚音写法 '({/d} (c)B)' 不会拖线, 不算。audit 第 10 节逐个渲染核对",
+      "revised_instruction": "Same-note slur anomaly needs reference/render context; token shape alone does not justify deletion.",
+      "application_guard": "Retain the objective diagnostic; any edit requires exact source authority, staff/onset mapping and complete affected neighborhood.",
+      "family": "ties_slurs",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R67"
+    },
+    {
+      "knowledge_id": "legacy:R:R68",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "guarded_candidate",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "附点音型统一写成附点大小号: 同一连杠里相邻两个音时值 3:1 写 A>B, 1:3 写 A<B(照 xml2abc mkBroken), 只在这一对从拍点(这一对总时值的整数倍)开始时写, 不连写(A>B>C 不写)。不连杠、在连音组里、中间隔着倚音组(R46/S12)、第一个是 x、第二个是休止、和弦里有自己的时值时照写明确时值。std_one S31 自动改。Mozart K025/04 同一音型有的写 >、有的写 3/2…/(2026-11-01)",
+      "revised_instruction": "Broken-rhythm shorthand is optional exact spelling with beam/grace/tuplet/chord guards.",
+      "application_guard": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "family": "exact_rhythm",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R68"
+    },
+    {
+      "knowledge_id": "legacy:R:R69",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "guarded_candidate",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "方向类记号(力度 !p! !f! …、楔形 !<(! !>)!、8va、踏板、文字 \"^…\" \"_…\"、内联字段 [K:] [M:] [I:staff] 等)的空格和位置统一, 为 OMR 训练: (1) 贴着它作用的后一个音写, 中间不留空格: c/ !p!d/; 断连杠的空格放在这串记号前面, 原来连不连杠不变; (2) 写在音的其他前缀(连奏线 (、连音 (3、. T 等)前面: !p!(c, 不写 (!p!c; (3) 后面紧跟小节线/行尾、没有音可贴的, 贴前一个音: c2!>)! |; (4) 小节线两侧各一个空格、行首缩进不动; (5) 字段只调空格不挪位置(它后面的音才按它读; 挪到倚音组前面倚音就换了谱号, Beethoven/op120/06 m31 试出来的), 装饰、文字不越过倚音组 {…}。跟着音走的记号(. T !>! !fermata! 等)本来就紧贴音。std_one S32(spacing.py)自动改; 全库试跑 568 首, abcm2ps 渲染、音符、记号逐首对比 0 处不同(2026-11-02)",
+      "revised_instruction": "Spacing must preserve beams, grace attachment and exact field onsets; stylistic uniformity is optional.",
+      "application_guard": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "family": "spelling",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R69"
+    },
+    {
+      "knowledge_id": "legacy:R:R70",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "guarded_candidate",
+      "related_ids": [],
+      "historical_implementation_status": "partial_current_subset",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "装饰记号的字母简写只保留 T(颤音, 10-09 用户定, 各工具读法一致); 其他一律写全名: 延长记号 !fermata!(不写 H), !mordent! !segno! !coda! !upbow! !downbow! 等(不写 M S O u v)。H 等字母写在音后时 abctoolkit 读时值出错。format_abc 自动转; K613/07 的 THc3/2 因为 H 前面是 T 漏转, 已修(2026-11-02)",
+      "revised_instruction": "Only current protected opt-in F03 subset; retain U: redefinitions and default segno, no blanket letter conversion.",
+      "application_guard": "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+      "family": "spelling",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R70"
+    },
+    {
+      "knowledge_id": "legacy:R:R71",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "只有 x 的声部段落里: 拍号 [M:]、调号 [K:调] 照写(全曲属性, R39; 只写在 V:1 时 abcm2ps 下谱表不画新拍号, K398/05 华彩实测); 谱号是谱表属性, 只写在该谱表首声部和后面有实音的声部(R65, 多余的删); 写在 x 上的力度、楔形、8va、文字是有意放在没有音的位置(如两谱表之间那一侧), 照留, 不搬、不删(全库 300 多处, 没有重复画同一记号的)",
+      "revised_instruction": "Keep meaningful key/meter/clef/directions on hidden rests. Invisibility is not redundancy.",
+      "application_guard": "Use the explicit revised requirement below; old global/default wording is superseded for the faithful profile.",
+      "family": "active_state",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R71"
+    },
+    {
+      "knowledge_id": "legacy:R:R72",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "各声部的小节线必须在同一时刻(最基础的要求)。某一段里几个声部的小节线位置不同、但这一段总时值相同时, 以实音最多的那组声部为准, 别的声部删掉多出的普通小节线、在缺的时刻补上(落在 x 中间就拆 x); 不改任何音的全曲起点。落在实音或连音组中间、或要删的是反复线/双线的, 不自动改, 报告(K398/06 华彩合并小节: V:1/V:3 删对了, V:2/V:4 删成了前一条)",
+      "revised_instruction": "Bar alignment is a diagnosis; strongest-voice heuristic alone cannot move reference boundaries.",
+      "application_guard": "Use the explicit revised requirement below; old global/default wording is superseded for the faithful profile.",
+      "family": "exact_rhythm",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R72"
+    },
+    {
+      "knowledge_id": "legacy:R:R73",
+      "kind": "R",
+      "decision_source_version": "20261124-v1",
+      "decision": "reject_lossy_default",
+      "related_ids": [],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "倚音组 {…} 里不写换谱表 [I:staff ±1](abc2xml 倚音组里不认字段: misplaced symbol, 后半组读成普通音; 拆成两组 abcm2ps 上下叠着画)。这样的倚音组写成普通音(时值照写), 补到整数个 L(后面加隐形 x), 同一小节其他声部同一时刻补同样长的 x(落在实音后面补); 一长串普通音挤在一行末尾时 abcm2ps 'Internal error: beam with null length' 整首停止输出, 由 S35 换行处理(R66 v2)。已经拆成两组、PDF 上印的就是倚音的(Mendelssohn op54/18、Happy Birthday cozilax_g_minor/05)不在此列",
+      "revised_instruction": "Never convert grace to timed notes/padding as default workaround.",
+      "application_guard": "Reject this information-losing transformation as a faithful default; preserve symbols/events and report unsupported representation.",
+      "family": "exact_rhythm",
+      "source_locator": "Audio2PianoScore/fapvar/docs/edit_rules.jsonl#R73"
+    },
+    {
+      "knowledge_id": "legacy:O:O01",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R04",
+        "legacy:R:R61"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "一条旋律线从头到尾写在同一个声部, 不在乐句中间换声部; 线中途换到另一个谱表时, 照常写在本声部里, 用 [I:staff +1]/[I:staff -1] 换谱表(连奏线也跟着走)。",
+      "category": "声部与谱表",
+      "revised_instructions": {
+        "R04": "Preserve actual physical staff and observable endpoints; melodic continuity does not uniquely determine logical voice IDs.",
+        "R61": "Sparse-voice 25-percent and interval heuristics are subjective; disable default melody merge."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O01"
+    },
+    {
+      "knowledge_id": "legacy:O:O02",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R61"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "一条线的一段即使印在另一层(或另一个谱表上、别的声部正好空着), 只要它是这条线接着往下走(前一个音刚结束、节奏相同、音程相近), 就写在这条线的声部里, 不另开一个几乎全空的声部。和别的声部同时响的第二层才是单独的声部; 同一个音的反复(F F F)不算接着走的线; 本声部自己紧挨着的前一个音比另一条线更近时, 是本声部自己的音型, 不挪。",
+      "category": "声部与谱表",
+      "revised_instructions": {
+        "R61": "Sparse-voice 25-percent and interval heuristics are subjective; disable default melody merge."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O02"
+    },
+    {
+      "knowledge_id": "legacy:O:O03",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R61"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "一个声部的音全都落在另一个谱表主声部空着(x)的地方、把那里大半填满时(主声部的伴奏和弦一会儿写在上谱表一会儿写在下谱表), 它们是同一个声部: 写在主声部里, 用 [I:staff +1]…[I:staff -1] 换谱表, 不另开声部。",
+      "category": "声部与谱表",
+      "revised_instructions": {
+        "R61": "Sparse-voice 25-percent and interval heuristics are subjective; disable default melody merge."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O03"
+    },
+    {
+      "knowledge_id": "legacy:O:O04",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R05",
+        "legacy:R:R37"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "每个声部只担一种角色: 高音旋律、低音线、中间的点缀音各占一个声部; 同一首里结构相同的小节、反复出现的同一音型, 用同样的声部分配和写法。",
+      "category": "声部与谱表",
+      "revised_instructions": {
+        "R05": "Historical subjective convention, disabled in faithful transcription; optional separately named editing profile only.",
+        "R37": "Historical subjective convention, disabled in faithful transcription; optional separately named editing profile only."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O04"
+    },
+    {
+      "knowledge_id": "legacy:O:O05",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "主旋律(如八度旋律)始终写在 V:1, 即使谱面为了排版把某个旋律音印在下方声部。",
+      "category": "声部与谱表",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O05"
+    },
+    {
+      "knowledge_id": "legacy:O:O06",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R18"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "声部数尽量少, 但不把两个独立的层硬合在一起: 只有同一条线、同一种角色的音才合进一个声部。两层即使从不同时发声(如一处低音持续层、另一处上方内声部), 只要不是同一条线, 就各自一个声部。",
+      "category": "声部与谱表",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O06"
+    },
+    {
+      "knowledge_id": "legacy:O:O07",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R23"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "音符印在哪个谱表就写在哪个谱表: 只有真正画到另一个谱表上的音才写 [I:staff ±1], 回来时写反方向。一个谱表上的音如果全是另一个声部跨过来的, 就让那个声部住在这个谱表上, 不为占位另开一个只有隐形休止的声部。",
+      "category": "声部与谱表",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O07"
+    },
+    {
+      "knowledge_id": "legacy:O:O08",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R43",
+        "legacy:R:R12"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "钢琴大谱表写成 %%score {* ( 1 3 ) | ( 2 4 ) }: 花括号后紧跟 *, 同一谱表的声部用圆括号括在一起, 每组排第一的声部是这个谱表的首声部。",
+      "category": "声部与谱表",
+      "revised_instructions": {
+        "R12": "Keep actual clef-change onset; never move it to bar start for convenience."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O08"
+    },
+    {
+      "knowledge_id": "legacy:O:O09",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R51"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "每个小节里每个声部的时值加起来都等于这一小节的长度; 声部这一段没有音、谱面上也没印休止, 写隐形休止 x 占满; 谱面上印出来的休止写 z。",
+      "category": "声部与谱表",
+      "revised_instructions": {
+        "R51": "Keep narrow peer-consensus invisible-rest implementation as proposal/diagnosis. Natural103 zero triggers supplies no repair-effect evidence."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O09"
+    },
+    {
+      "knowledge_id": "legacy:O:O10",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R11"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "V: 行写标准谱号(上谱表 treble, 下谱表 bass); 实际开头的谱号不同, 在正文开头写内联 [K:bass]/[K:treble]。",
+      "category": "谱号、调号、拍号",
+      "revised_instructions": {
+        "R11": "Actual initial clefs prevail; no forced treble/bass headers (bass+bass exists)."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O10"
+    },
+    {
+      "knowledge_id": "legacy:O:O11",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R12",
+        "legacy:R:R39"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "谱面上一个谱表在某一拍换了谱号: 这个谱表的首声部在那一拍写新谱号, 哪怕它那段只有隐形休止。同一谱表的其他声部只有在新谱号下面还有实际的音时才在同一拍写; 正在一个长音中间就写在长音之后; 到下一次换谱号之前都没有音就不写。",
+      "category": "谱号、调号、拍号",
+      "revised_instructions": {
+        "R12": "Keep actual clef-change onset; never move it to bar start for convenience.",
+        "R39": "Split key/meter/clef/octave/tempo/staff/tuplet clauses. Keep exact objective state; no tempo dedup as default."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O11"
+    },
+    {
+      "knowledge_id": "legacy:O:O12",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R65"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "不写多余的谱号: 谱号变化只写在谱面真的换谱号的地方; 与当前谱号相同的不写(原谱每行开头重印的谱号不是换谱号)。谱表开头的谱号以谱面为准, 和 V: 行不同就一定要在正文开头写内联 [K:]。",
+      "category": "谱号、调号、拍号",
+      "revised_instructions": {
+        "R65": "Use true active staff/I:staff history. Redundancy diagnosis alone does not authorize deleting a printed clef."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O12"
+    },
+    {
+      "knowledge_id": "legacy:O:O13",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "声部临时移到另一个谱表时, 它在那里写的谱号属于那个谱表, 按那个谱表上看到的谱号写。",
+      "category": "谱号、调号、拍号",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O13"
+    },
+    {
+      "knowledge_id": "legacy:O:O14",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "第一结尾末尾印的谱号是为了反复回去的提示: 它属于反复开头那一段; 第二结尾开头仍然沿用第一结尾之前的谱号, 按那个谱号读第二结尾的音。",
+      "category": "谱号、调号、拍号",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O14"
+    },
+    {
+      "knowledge_id": "legacy:O:O15",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R50"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "调名首字母大写: K:Bm、K:Eb、[K:F#m], 不写 K:bm。",
+      "category": "谱号、调号、拍号",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O15"
+    },
+    {
+      "knowledge_id": "legacy:O:O16",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R71"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "只有隐形休止 x 的段落: 拍号、调号照写(所有声部); 谱号按上面两条只写在首声部和有实音的声部; 印在没有音位置的力度、楔形、文字照写在 x 上。",
+      "category": "谱号、调号、拍号",
+      "revised_instructions": {
+        "R71": "Keep meaningful key/meter/clef/directions on hidden rests. Invisibility is not redundancy."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O16"
+    },
+    {
+      "knowledge_id": "legacy:O:O17",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R72"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "所有声部的小节线在同一时刻: 每个声部每一小节总时值相同; 华彩等自由小节合并/拆分时, 每个声部都在同一时刻删/加小节线(没有音的声部用 x 补齐)。",
+      "category": "小节线、反复、结尾",
+      "revised_instructions": {
+        "R72": "Bar alignment is a diagnosis; strongest-voice heuristic alone cannot move reference boundaries."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O17"
+    },
+    {
+      "knowledge_id": "legacy:O:O18",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R73"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "倚音组 {…} 里不写 [I:staff]; 跨两个谱表的长跑句(华彩)写成普通音, 后面用 x 补到整数个 L, 其他声部同一时刻补 x。",
+      "category": "倚音",
+      "revised_instructions": {
+        "R73": "Never convert grace to timed notes/padding as default workaround."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O18"
+    },
+    {
+      "knowledge_id": "legacy:O:O19",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R39"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "调号、拍号变化时所有声部(包括只有隐形休止的)在同一小节、同一时刻都写; 只有谱面上两个谱表本来就印着不同拍号时才各写各的(如上 3/4、下 18/16)。",
+      "category": "谱号、调号、拍号",
+      "revised_instructions": {
+        "R39": "Split key/meter/clef/octave/tempo/staff/tuplet clauses. Keep exact objective state; no tempo dedup as default."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O19"
+    },
+    {
+      "knowledge_id": "legacy:O:O20",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R45"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "谱面上一个临时记号对这个谱表、这一小节里后面同音名同八度的音都有效, 不管属于哪个声部; ABC 的临时记号只在本声部、本八度内延续, 所以别的声部、别的八度里受影响的音要自己写出临时记号。",
+      "category": "音高与临时记号",
+      "revised_instructions": {
+        "R45": "Keep explicit accidentals; distinguish key, staff/voice inheritance, ties and exact source-authority exceptions."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O20"
+    },
+    {
+      "knowledge_id": "legacy:O:O21",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R45"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "小节线后前一小节的临时记号失效, 新小节要升降就重新写; 延音线连过小节线时, 被连到的音在 ABC 里写出与前一个音相同的临时记号(谱面上不印, ABC 要写)。",
+      "category": "音高与临时记号",
+      "revised_instructions": {
+        "R45": "Keep explicit accidentals; distinguish key, staff/voice inheritance, ties and exact source-authority exceptions."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O21"
+    },
+    {
+      "knowledge_id": "legacy:O:O22",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "重升(×)之后同一小节又回到单升, 谱面印 ♮♯(或只印 ♯): 这是升音, 写 ^f, 不是还原 =f。重降回到单降同理写 _。",
+      "category": "音高与临时记号",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O22"
+    },
+    {
+      "knowledge_id": "legacy:O:O23",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R21"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "括号里的提示性临时记号不转写(它不改变音高; 需要的话照上面两条在 ABC 里写明)。",
+      "category": "音高与临时记号",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O23"
+    },
+    {
+      "knowledge_id": "legacy:O:O24",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R40",
+        "legacy:R:R44"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "时值写成能用一个音符表示的长度或它们相加: 一个音的时值写不成单个音符(如 10 个八分)就拆开用延音线连(8- 4); 隐形休止拆成几个(5 个八分写 x4 x, 11 个十六分在 L:1/8 下写 x4 x3/2), 不写 x5、x11/2; 同一段相邻的隐形休止合成一个(x x3 -> x4)。",
+      "category": "时值、休止、连音",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O24"
+    },
+    {
+      "knowledge_id": "legacy:O:O25",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R29"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "数清一拍里几个音: 6 个十六分占一个四分音符时写成 6 连音 (6:4:6c/d/e/f/g/a/(6 个音占 4 个的时值)。连音号只写给谱面上真正标着连音号的音组; 某个声部在那段没有音就写一个普通的隐形休止补满, 不照抄别的声部的连音组(连音组不会全由隐形休止组成)。",
+      "category": "时值、休止、连音",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O25"
+    },
+    {
+      "knowledge_id": "legacy:O:O26",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R36"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "两个声部都是实际的音、各自标着连音号时各标各的; 一组连音的音分在两个声部里、谱面上只有一个数字时, 只在一个声部显示数字, 其他补位的声部用 [I:tuplets 1 0 1] … [I:tuplets 0 0 0] 不显示。同一谱表上附点节奏(按 6 连音对齐)与十六分三连音记的是同一组音时, 只在下层标连音号。",
+      "category": "时值、休止、连音",
+      "revised_instructions": {
+        "R36": "Do not suppress reference tuplet numbers/brackets by overlap heuristics."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O26"
+    },
+    {
+      "knowledge_id": "legacy:O:O27",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R64"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "连音数字/括号只画谱面上印着的: 谱面没印数字的连音组(一串相同连音只在开头标 '3', 后面省略)照样写成连音 (3…, 但前面加 [I:tuplets 1 0 1], 下一个印着数字的连音前写 [I:tuplets 0 0 0]; 连续几组都不印就用一对开关包起来; 每个声部写到最后都要回到 [I:tuplets 0 0 0](这个开关对后面所有声部都生效)。开关写在连奏线起点 ( 和装饰 !…! 的前面, 不夹在它们和连音之间(写成 [I:tuplets 1 0 1]((3…, 不写 ([I:tuplets 1 0 1](3…)。按真实乐谱的印刷惯例: 是否省略只看重复, 不看几连音: 同一种连音(3 连、5 连、N 连都一样)全曲开头标 2 组, 之后不再标; 另一个声部第一次出现这种连音时标 1 组; 只空 1、2 个小节(哪个声部都一样)不重新标; 所有声部都连续 3 个小节以上没有连音之后, 每个声部各重新标 1 组; 换了一种连音, 第一次出现标 2 组。",
+      "category": "时值、休止、连音",
+      "revised_instructions": {
+        "R64": "Two-group/three-bar visibility habit is optional legacy editing; preserve actual printed tuplets by default."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O27"
+    },
+    {
+      "knowledge_id": "legacy:O:O28",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R25",
+        "legacy:R:R53"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "和弦 [ ] 里只写实际发声的音, 不写休止或隐形休止; 不写空和弦 []; 谱面上一个和弦有多少音就写多少个(最多 8 个, 超过按下面'声部与谱表'里的 8 音规则减)。",
+      "category": "时值、休止、连音",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O28"
+    },
+    {
+      "knowledge_id": "legacy:O:O29",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R33",
+        "legacy:R:R56"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "弧线连着两个同音名同八度的音是延音线: 写在同一声部, 前一个音后写 '-'(中间可以隔小节线或另一声部的休止)。弧线两端音高不同是连奏线: 起点音前写 '(', 终点音后写 ')'。",
+      "category": "延音线与连奏线",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O29"
+    },
+    {
+      "knowledge_id": "legacy:O:O30",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R33"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "和弦里只有部分音延续时, 延音写在那几个音上 [C-c]; 整个和弦都延续写 [Cc]-。'(' 写在和弦前面, 不写在 [ ] 里面。",
+      "category": "延音线与连奏线",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O30"
+    },
+    {
+      "knowledge_id": "legacy:O:O31",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R34"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "延音线从一个声部连到另一个声部的同一个音时, 看哪个声部接着走这条线, 延音就写在那个声部: 原声部的线接着走 -> 在原声部下一个音上把这个音写成和弦成员(AG- | [Gd]), 另一声部和弦里重复的这个音去掉; 另一声部(如低音线)接着走 -> 在那个声部的原位置补上这个音并写延音线; 那个位置被占时两个声部互换这一段。不为了接延音去拆开一个长音。",
+      "category": "延音线与连奏线",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O31"
+    },
+    {
+      "knowledge_id": "legacy:O:O32",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R34"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "和弦整体延音、下一小节两个音分成两条线走(上面的音接原声部旋律, 下面的音成了另一声部的旋律音)时, 在延音起点就把和弦拆到这两个声部: 每个声部各写自己的音和延音线(V:1 A2- | A^G, V:4 F2- | F>E), 不写成一个声部的和弦延音再让另一声部同音重弹。",
+      "category": "延音线与连奏线",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O32"
+    },
+    {
+      "knowledge_id": "legacy:O:O33",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "和弦里有一个音被延音线连到后面一串音型的第一个音: 它和那串音型是同一条线, 从和弦里拆出来放进同一个声部。低音的半音上行(A–B♭–B♮)和它解决到的音(C)属于同一个声部。",
+      "category": "延音线与连奏线",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O33"
+    },
+    {
+      "knowledge_id": "legacy:O:O34",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "延音线跨进第一/第二结尾时, 两个结尾开头都是这个音。弧线画到 :| 为止、跳回反复开头第一个音才结束: 在 :| 前的音写 '(', 在反复开头第一个音后写 ')'。",
+      "category": "延音线与连奏线",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O34"
+    },
+    {
+      "knowledge_id": "legacy:O:O35",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R26",
+        "legacy:R:R55"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "连奏线结束在最后一个实际的音上, 不结束在休止上。一条连奏线至少连两个不同的音; 起点和终点是同一个音或同一个和弦的(如 ([B,CE]))不写, 谱面上看不到另一端就不写。起点正好是连音组第一个音时写 '((3…', 两个括号都要有。只看得到一端的弧线, 能找到另一端就补全, 找不到就不写。",
+      "category": "延音线与连奏线",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O35"
+    },
+    {
+      "knowledge_id": "legacy:O:O36",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R55"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "一个音同时有延音线、连奏线结束、装饰结束时, 按 音符 - ) !x)! 的顺序写: d'-)!trill)!。",
+      "category": "延音线与连奏线",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O36"
+    },
+    {
+      "knowledge_id": "legacy:O:O37",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R59"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "力度记号一律写成装饰: !p! !f! !ff! !sfz! …; fp 写 !f!!p!, sf 写 !sfz!, sfp 写 !sfz!!p!; 写在音符或和弦 [ ] 前面, 不写在和弦里面。只写谱面上印出来的力度。",
+      "category": "力度、楔形、文字",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O37"
+    },
+    {
+      "knowledge_id": "legacy:O:O38",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "印在两个谱表之间的力度、楔形、'_文字' 挂在离两谱表之间最近的声部: 高音谱表上取最下面的声部, 低音谱表上取最上面的声部。",
+      "category": "力度、楔形、文字",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O38"
+    },
+    {
+      "knowledge_id": "legacy:O:O39",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R31"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "渐强/渐弱楔形 !<(! … !<)!、!>(! … !>)! 的起点和终点写在同一个声部; 画在两个谱表中间、看不出属于哪个声部时写成文字 \"_cresc.\"/\"_dim.\"。",
+      "category": "力度、楔形、文字",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O39"
+    },
+    {
+      "knowledge_id": "legacy:O:O40",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R63"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "一个和弦最多写 8 个音(abcm2ps 上限)。谱面上超过 8 个音的和弦(如 flat hand 音簇)按和声减到 8 个: 最高、最低音保留, 先删内声部里和另一个音成八度重复的音。",
+      "category": "声部与谱表",
+      "revised_instructions": {
+        "R63": "An eight-note backend cap is not a musical cap; preserve all notes and mark backend unsupported."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O40"
+    },
+    {
+      "knowledge_id": "legacy:O:O41",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R62"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "同一声部里楔形一个接一个, 不重叠: 渐强 <> 渐弱紧挨着时, 前一个在后一个开始处结束, 写成 !<(! … !<)!!>(! … !>)!(先关后开); 识别出两个楔形重叠, 是端点读错了, 回到图上找各自的起止。",
+      "category": "力度、楔形、文字",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O41"
+    },
+    {
+      "knowledge_id": "legacy:O:O42",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R69"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "力度、楔形、8va、踏板、文字和内联字段 [K:] [M:] [I:staff] 贴着它作用的后一个音写, 不留空格: c/ !p!d/; 断连杠的空格写在记号前面; 写在连奏线 (、连音 (3、. T 前面: !p!(c; 后面紧跟小节线没有音的贴前一个音: c2!>)! |。小节线两侧各一个空格。内联字段不挪位置(挪到倚音组前面会改变倚音的谱号), 记号不越过倚音组。",
+      "category": "力度、楔形、文字",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O42"
+    },
+    {
+      "knowledge_id": "legacy:O:O43",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R15"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "音符上方/下方的表情文字是标注, 不是和弦记号: 印在下方写 \"_文字\", 印在上方写 \"^文字\"; 不带前缀的 \"文字\" 照原样留着(工具都画在上方), 不刻意补 ^; 只有文字像和弦名(\"Ab\" \"C#\" \"E\" \"Am\")时必须写 ^, 否则会被读成和弦。文字用 ASCII(più -> piu); 谱面上文字分两行印的, 写成一行、中间用空格; 两行意思相同(如 m.d. 与 R.H.)只留一个; 速度词末尾不带句点。",
+      "category": "力度、楔形、文字",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O43"
+    },
+    {
+      "knowledge_id": "legacy:O:O44",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R35"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "8va 虚线管整个谱表: 这个谱表上每个在虚线范围内有音的声部都写自己的 !8va(! … !8va)!, 起止放在同一拍; 范围内只有隐形休止的声部不写。虚线下最后一个音也在范围内, !8va)! 写在虚线结束后的第一个音前(即最后一个在范围内的音之后)。",
+      "category": "8va",
+      "revised_instructions": {
+        "R35": "Keep octave displacement and exact endpoint semantics; backend multi-voice encoding must be independently checked."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O44"
+    },
+    {
+      "knowledge_id": "legacy:O:O45",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R68"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "附点音型写成附点大小号: 同一连杠里相邻两个音 3:1 写 A>B, 1:3 写 A<B, 只在这一对从拍点开始时写, 不连写 A>B>C; 不连杠、在连音组里、中间夹倚音、第一个是 x、第二个是休止的照写明确时值。",
+      "category": "时值、休止、连音",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O45"
+    },
+    {
+      "knowledge_id": "legacy:O:O46",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R27",
+        "legacy:R:R46",
+        "legacy:R:R57"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "倚音组 {…} 里的音写各自的时值(2 的幂), 不用附点大小号 > <; 附点节奏的两个音中间夹着倚音时写明确时值: c3/2{dcBc}d/。只有两个音的倚音组不加连奏线。",
+      "category": "倚音",
+      "revised_instructions": {
+        "R27": "Retain actually printed two-grace-note slurs; withdraw universal deletion.",
+        "R57": "Split tremolo/grace-duration/field-shift clauses; retain exact grace time, never snap field onset to writable beat."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O46"
+    },
+    {
+      "knowledge_id": "legacy:O:O47",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R49",
+        "legacy:R:R54"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "倚音中途换谱表时在换处分成两组: [I:staff +1]{低音的几个倚音}[I:staff -1]{高音的几个倚音}; 颤音线、8va、楔形结束在倚音上时, 结束标记写在倚音组后面: {^f/}!trill)!。",
+      "category": "倚音",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O47"
+    },
+    {
+      "knowledge_id": "legacy:O:O48",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R16",
+        "legacy:R:R57"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "两音震音(两个音之间几道斜杠横梁): 斜杠 N 道, 在第二个音前写 !tremN!, 两个音按谱面上的时值写。单音震音(符干上 N 道斜杠)在音前写 !/!、!//!、!///!。",
+      "category": "装饰与演奏记号",
+      "revised_instructions": {
+        "R57": "Split tremolo/grace-duration/field-shift clauses; retain exact grace time, never snap field onset to writable beat."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O48"
+    },
+    {
+      "knowledge_id": "legacy:O:O49",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R60"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "颤音: tr 写 T(不写 !trill!); 后面跟波浪线的写 T!trill(! … !trill)!。两个音之间画波浪线的滑音(gliss.)写 !~(! … !~)!, 不是颤音线。",
+      "category": "装饰与演奏记号",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O49"
+    },
+    {
+      "knowledge_id": "legacy:O:O50",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R70"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "装饰记号的字母简写只用 T(颤音); 其他写全名: 延长记号 !fermata!(不写 H), !mordent! !segno! !coda! !upbow! !downbow!(不写 M S O u v)。",
+      "category": "装饰与演奏记号",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O50"
+    },
+    {
+      "knowledge_id": "legacy:O:O51",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "终止线(或反复线)上的延长记号写在每个谱表最后一个音或休止上: !fermata!c2 —— 上下谱表各一个。",
+      "category": "装饰与演奏记号",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O51"
+    },
+    {
+      "knowledge_id": "legacy:O:O52",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R66"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "一行音符太密、排版时挤成一团(abcm2ps 报 Line too much shrunk)时, 在已有的小节线后面写 $ 强制换行(文件头要有 I:linebreak $), 所有声部写在同一个小节线后; 小节线后面有反复结尾号就写在号后面(|1$)。不在小节中间或小节线前面写 $, 不为了换行加小节线。换行点选在让各行宽度最均匀的小节线后面, 不在曲首一两个普通小节后就换行; 不挤的地方不写 $。",
+      "category": "小节线、反复、结尾",
+      "revised_instructions": {
+        "R66": "Adaptive line breaks belong to synthetic engraving profile, not original-PDF truth."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O52"
+    },
+    {
+      "knowledge_id": "legacy:O:O53",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R75"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "同一个谱表上的两个声部不互相'交叉'换角色: 一个声部始终是同一条线(同一音区、同一音型); 某几个小节两条线在两个声部里写反了, 就把那几个小节换回来(音留在原谱表上, 用 [I:staff] 进出)。下谱表上同时有两条线、上谱表的声部空着时, 较高的那条并进上面的声部。",
+      "category": "声部与谱表",
+      "revised_instructions": {
+        "R75": "Voice-role swaps/proximity merges need separate editorial/reference authority."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O53"
+    },
+    {
+      "knowledge_id": "legacy:O:O54",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R76"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "声部最后的终止线前不写换谱表/换谱号字段(后面没有音了); 连音显示开关、力度、文字照写。",
+      "category": "小节线、反复、结尾",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O54"
+    },
+    {
+      "knowledge_id": "legacy:O:O55",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R78"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "踏板记号只写在最低声部; 不在同一个音上先踩后抬(要换踏板写成先抬后踩); 每小节都踩的段落只标开头两个小节。",
+      "category": "装饰与演奏记号",
+      "revised_instructions": {
+        "R78": "Withdraw pedal relocation/deletion/repetition compression from faithful processing."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O55"
+    },
+    {
+      "knowledge_id": "legacy:O:O56",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R77"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "倚音组里、两个倚音组之间都不换谱表: 都放得进主音谱表(加线不超过 3 条)就写成一组; 放不进就不写成倚音, 写成普通音。",
+      "category": "倚音",
+      "revised_instructions": {
+        "R77": "Three-ledger-line preference is subjective; keep actual staff and grace status."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O56"
+    },
+    {
+      "knowledge_id": "legacy:O:O57",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "revise_split_source_fact_from_editorial_policy",
+      "related_ids": [
+        "legacy:R:R74"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "源文件里换行只在小节线后面, 一个小节不拆在两行里(拆开时同一小节的 x 会写成两段 x4 / x2)。",
+      "category": "小节线、反复、结尾",
+      "revised_instructions": {
+        "R74": "Historical subjective convention, disabled in faithful transcription; optional separately named editing profile only."
+      },
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O57"
+    },
+    {
+      "knowledge_id": "legacy:O:O58",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R52"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "两条小节线紧挨着(中间没有音)时写成一条: 段落结束接反复开始 ||:, 反复结束接反复开始 ::, 反复结束接第二结尾 :|2; |1 写在第一结尾括号开始的那条小节线上。",
+      "category": "小节线、反复、结尾",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O58"
+    },
+    {
+      "knowledge_id": "legacy:O:O59",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "弱起小节照写成第一个小节(只有弱起那几拍的长度), 不补成整小节、不省略。",
+      "category": "小节线、反复、结尾",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O59"
+    },
+    {
+      "knowledge_id": "legacy:O:O60",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R41"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "华彩等自由段落里, 谱面上能看到的小节线(包括只用来分行、不印实线的位置)都照写成 |; 不把整段华彩写成一个小节。",
+      "category": "小节线、反复、结尾",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O60"
+    },
+    {
+      "knowledge_id": "legacy:O:O61",
+      "kind": "O",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_source_anchored_guidance",
+      "related_ids": [
+        "legacy:R:R47"
+      ],
+      "historical_implementation_status": "guideline_not_callable_operator",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "historical_topic": "行尾的小节号写成注释: |] %19。",
+      "category": "小节线、反复、结尾",
+      "revised_instructions": {},
+      "required_evidence": "Observed notation plus explicit ABC/key/meter/clef/staff context; no musical guess",
+      "source_locator": "Audio2PianoScore/fapvar/docs/omr_rules.jsonl#O61"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S0",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R15",
+        "legacy:R:R21",
+        "legacy:R:R43",
+        "legacy:R:R70"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+        "Withdraw blanket courtesy deletion from faithful default. Existing current compatibility default needs optical-target protection.",
+        "Piano grand-staff encoding requires verified single-part two-staff source; no arbitrary part merge.",
+        "Only current protected opt-in F03 subset; retain U: redefinitions and default segno, no blanket letter conversion."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S0"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S1",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R11",
+        "legacy:R:R12",
+        "legacy:R:R39",
+        "legacy:R:R65"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Actual initial clefs prevail; no forced treble/bass headers (bass+bass exists).",
+        "Keep actual clef-change onset; never move it to bar start for convenience.",
+        "Split key/meter/clef/octave/tempo/staff/tuplet clauses. Keep exact objective state; no tempo dedup as default.",
+        "Use true active staff/I:staff history. Redundancy diagnosis alone does not authorize deleting a printed clef."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S1"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S2",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R32",
+        "legacy:R:R35"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Verify actual octave-shift endpoints; do not force synchronization that changes printed scope.",
+        "Keep octave displacement and exact endpoint semantics; backend multi-voice encoding must be independently checked."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S2"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S3",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R36",
+        "legacy:R:R64"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Do not suppress reference tuplet numbers/brackets by overlap heuristics.",
+        "Two-group/three-bar visibility habit is optional legacy editing; preserve actual printed tuplets by default."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S3"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S4",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R39"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Split key/meter/clef/octave/tempo/staff/tuplet clauses. Keep exact objective state; no tempo dedup as default."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S4"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S5",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R39"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Split key/meter/clef/octave/tempo/staff/tuplet clauses. Keep exact objective state; no tempo dedup as default."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S5"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S6",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R39"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Split key/meter/clef/octave/tempo/staff/tuplet clauses. Keep exact objective state; no tempo dedup as default."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S6"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S7",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R40",
+        "legacy:R:R44"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Exact hidden-rest decomposition stays within scope and tuplets; not current F01 by renaming.",
+        "Merge hidden rests only in same proven scope with exact total; retain visible rests/directives."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S7"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S9",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R40",
+        "legacy:R:R44"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Exact hidden-rest decomposition stays within scope and tuplets; not current F01 by renaming.",
+        "Merge hidden rests only in same proven scope with exact total; retain visible rests/directives."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S9"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S10",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R45"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Keep explicit accidentals; distinguish key, staff/voice inheritance, ties and exact source-authority exceptions."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S10"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S11",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R46"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S11"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S12",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R46"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S12"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S13",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R47"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S13"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S15",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R49"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Grace splitting around I:staff needs true staff/order and grace semantics; unsupported parser is not permission to omit fields."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S15"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S16",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R50"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S16"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S17",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R51"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Keep narrow peer-consensus invisible-rest implementation as proposal/diagnosis. Natural103 zero triggers supplies no repair-effect evidence."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S17"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S18",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R52"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Preserve repeat/ending/pickup semantics; no blind barline collapse."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S18"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S19",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R53"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Empty chord/key removal requires lexical/context proof, not blind deletion."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S19"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S20",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R54"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S20"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S21",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R55"
+      ],
+      "historical_implementation_status": "ordering_subset",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Current S21/S22/S24 are ordering subset only; rest-endpoint relocation is not migrated."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S21"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S22",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R55"
+      ],
+      "historical_implementation_status": "ordering_subset",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Current S21/S22/S24 are ordering subset only; rest-endpoint relocation is not migrated."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S22"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S23",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R55"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Current S21/S22/S24 are ordering subset only; rest-endpoint relocation is not migrated."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S23"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S24",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R55"
+      ],
+      "historical_implementation_status": "ordering_subset",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Current S21/S22/S24 are ordering subset only; rest-endpoint relocation is not migrated."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S24"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S25",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R56"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Wrong-pitch tie conversion/deletion needs actual source intent; otherwise diagnose/refuse."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S25"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S26",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R16",
+        "legacy:R:R57"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "A guarded encoding candidate, not an unconditional musical standard; exact targeted fields and non-target visibility/scope must be preserved.",
+        "Split tremolo/grace-duration/field-shift clauses; retain exact grace time, never snap field onset to writable beat."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S26"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S27",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R57"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Split tremolo/grace-duration/field-shift clauses; retain exact grace time, never snap field onset to writable beat."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S27"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S28",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R57"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Split tremolo/grace-duration/field-shift clauses; retain exact grace time, never snap field onset to writable beat."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S28"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S29",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R53"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Empty chord/key removal requires lexical/context proof, not blind deletion."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S29"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S30",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R59"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Text-to-dynamic is a semantic and graphic proposal, not blanket source-text normalization."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S30"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S31",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R68"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Broken-rhythm shorthand is optional exact spelling with beam/grace/tuplet/chord guards."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S31"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S32",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R69"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Spacing must preserve beams, grace attachment and exact field onsets; stylistic uniformity is optional."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S32"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S33",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R72"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Bar alignment is a diagnosis; strongest-voice heuristic alone cannot move reference boundaries."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S33"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S34",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R73"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Never convert grace to timed notes/padding as default workaround."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S34"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S35",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R66"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Adaptive line breaks belong to synthetic engraving profile, not original-PDF truth."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S35"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S36",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R74"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Historical subjective convention, disabled in faithful transcription; optional separately named editing profile only."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S36"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S37",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R76"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Trailing staff/key fields can affect global state; no blind deletion merely because no following note."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S37"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S38",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R77"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Three-ledger-line preference is subjective; keep actual staff and grace status."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S38"
+    },
+    {
+      "knowledge_id": "legacy:std_one:S39",
+      "kind": "S",
+      "decision_source_version": "20261124-v1",
+      "decision": "inherit_related_R_revisions",
+      "related_ids": [
+        "legacy:R:R78"
+      ],
+      "historical_implementation_status": "legacy_only_not_migrated",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instructions": [
+        "Withdraw pedal relocation/deletion/repetition compression from faithful processing."
+      ],
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/std_one.py#S39"
+    },
+    {
+      "knowledge_id": "legacy:stage_check:T1",
+      "kind": "T",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_named_adapter_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy stage, not full current migration",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instruction": "NotaGen gate: syntax only",
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/stage_check.py#T1"
+    },
+    {
+      "knowledge_id": "legacy:stage_check:T2",
+      "kind": "T",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_named_adapter_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy stage, not full current migration",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instruction": "format fixed point: idempotence only",
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/stage_check.py#T2"
+    },
+    {
+      "knowledge_id": "legacy:stage_check:T3",
+      "kind": "T",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_named_adapter_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy stage, not full current migration",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instruction": "abcm2ps: versioned renderer",
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/stage_check.py#T3"
+    },
+    {
+      "knowledge_id": "legacy:stage_check:T4",
+      "kind": "T",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_named_adapter_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy stage, not full current migration",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instruction": "two abc2xml: shared family, preserve messages/NA",
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/stage_check.py#T4"
+    },
+    {
+      "knowledge_id": "legacy:stage_check:T5",
+      "kind": "T",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_named_adapter_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy stage, not full current migration",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instruction": "source event/clef: exact correspondence required",
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/stage_check.py#T5"
+    },
+    {
+      "knowledge_id": "legacy:stage_check:T6",
+      "kind": "T",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_named_adapter_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy stage, not full current migration",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instruction": "revised roundtrip: pipeline stability",
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/stage_check.py#T6"
+    },
+    {
+      "knowledge_id": "legacy:stage_check:T7",
+      "kind": "T",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_named_adapter_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy stage, not full current migration",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instruction": "source pitch/onset: exact source authority, not all fields",
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/stage_check.py#T7"
+    },
+    {
+      "knowledge_id": "legacy:stage_check:T8",
+      "kind": "T",
+      "decision_source_version": "20261124-v1",
+      "decision": "retain_named_adapter_contract",
+      "related_ids": [],
+      "historical_implementation_status": "legacy stage, not full current migration",
+      "a_binding_status": "pending_task_and_current_version_binding",
+      "runtime_authorization": "not_granted_by_inventory",
+      "revised_instruction": "music21 vs abctoolkit: reading contrast not image truth",
+      "source_locator": "Audio2PianoScore/fapvar/scripts/abcstd/stage_check.py#T8"
+    }
+  ],
+  "workflow_sources": [
+    {
+      "knowledge_id": "workflow:abc-std-audit",
+      "source_locator": "Audio2PianoScore/.claude/skills/abc-std-audit/SKILL.md",
+      "sha256": "5567b414f3366fd6e67180eb5ba90b7f7c0866b3e6849c8e9f984b42484272e3",
+      "stages": [
+        "read prior decisions",
+        "audit to staging",
+        "inspect source PDF",
+        "judge each finding",
+        "edit with evidence",
+        "recheck",
+        "install with backup when authorized",
+        "record outcome"
+      ],
+      "disposition": "Adapt evidence gathering and rechecking; do not import source-specific authority or installation instructions as runtime music truth",
+      "a_status": "pending_runtime_workflow_binding",
+      "owners": [
+        "P1",
+        "P2",
+        "P3"
+      ]
+    }
+  ],
+  "case_batches": [
+    {
+      "batch_id": "B001",
+      "date": "2026-10",
+      "historical_outcome": "accepted_after_user_edit",
+      "recorded_edit_count": 3,
+      "request_is_verbatim": false,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B002",
+      "date": "2026-10",
+      "historical_outcome": "accepted",
+      "recorded_edit_count": 0,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B003",
+      "date": "2026-10",
+      "historical_outcome": "accepted_after_user_edit",
+      "recorded_edit_count": 1,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B004",
+      "date": "2026-10",
+      "historical_outcome": "accepted_after_user_edit",
+      "recorded_edit_count": 1,
+      "request_is_verbatim": false,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B005",
+      "date": "2026-10",
+      "historical_outcome": "accepted_after_user_edit",
+      "recorded_edit_count": 1,
+      "request_is_verbatim": false,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B006",
+      "date": "2026-10",
+      "historical_outcome": "accepted",
+      "recorded_edit_count": 2,
+      "request_is_verbatim": false,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B007",
+      "date": "2026-10",
+      "historical_outcome": "redone",
+      "recorded_edit_count": 3,
+      "request_is_verbatim": false,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B008",
+      "date": "2026-10",
+      "historical_outcome": "accepted_after_user_edit",
+      "recorded_edit_count": 3,
+      "request_is_verbatim": false,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B009",
+      "date": "2026-10",
+      "historical_outcome": "accepted_after_user_edit",
+      "recorded_edit_count": 1,
+      "request_is_verbatim": false,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B010",
+      "date": "2026-10-22",
+      "historical_outcome": "accepted",
+      "recorded_edit_count": 0,
+      "request_is_verbatim": false,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B011",
+      "date": "2026-10-22",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 0,
+      "request_is_verbatim": false,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B012",
+      "date": "2026-10-22",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 63,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B013",
+      "date": "2026-10-22",
+      "historical_outcome": "accepted_after_user_edit",
+      "recorded_edit_count": 7,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B014",
+      "date": "2026-10-22",
+      "historical_outcome": "accepted",
+      "recorded_edit_count": 2,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B015",
+      "date": "2026-10-22",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 2,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B016",
+      "date": "2026-10-22",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 6,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B017",
+      "date": "2026-10-22",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 1,
+      "request_is_verbatim": false,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B018",
+      "date": "2026-10-23",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 16,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B019",
+      "date": "2026-10-23",
+      "historical_outcome": "accepted_after_user_edit",
+      "recorded_edit_count": 11,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B020",
+      "date": "2026-10-23",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 9,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B021",
+      "date": "2026-10-23",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 1,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B022",
+      "date": "2026-10-23",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 12,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B023",
+      "date": "2026-10-23",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 0,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B024",
+      "date": "2026-10-23",
+      "historical_outcome": "accepted",
+      "recorded_edit_count": 1,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B025",
+      "date": "2026-10-23",
+      "historical_outcome": "accepted",
+      "recorded_edit_count": 0,
+      "request_is_verbatim": false,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B026",
+      "date": "2026-10-24",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 4,
+      "request_is_verbatim": false,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B027",
+      "date": "2026-10-24",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 4,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B028",
+      "date": "2026-10-25",
+      "historical_outcome": "accepted",
+      "recorded_edit_count": 4,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B029",
+      "date": "2026-10-25",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 43,
+      "request_is_verbatim": false,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B030",
+      "date": "2026-10-25",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 5,
+      "request_is_verbatim": false,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B031",
+      "date": "2026-10-25",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 5,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B032",
+      "date": "2026-10-26",
+      "historical_outcome": "accepted",
+      "recorded_edit_count": 2,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B033",
+      "date": "2026-10-27",
+      "historical_outcome": "rejected",
+      "recorded_edit_count": 2,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B034",
+      "date": "2026-10-26",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 1,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B035",
+      "date": "2026-10-26",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 2,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B036",
+      "date": "2026-10-26",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 2,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B037",
+      "date": "2026-10-26",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 1,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B038",
+      "date": "2026-10-26",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 1,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B039",
+      "date": "2026-10-27",
+      "historical_outcome": "accepted",
+      "recorded_edit_count": 10,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    },
+    {
+      "batch_id": "B040",
+      "date": "2026-10-27",
+      "historical_outcome": "pending",
+      "recorded_edit_count": 9,
+      "request_is_verbatim": true,
+      "a_use_status": "pending_outcome_revision_rights_and_split_review",
+      "runtime_reference_access": false
+    }
+  ],
+  "case_source": {
+    "locator": "Audio2PianoScore/fapvar/docs/edit_log.jsonl",
+    "sha256": "11e60cb4834f2bc09a765d62f091f44f12f7a72d780148bf2887e7af38afe002",
+    "payload_delivery": "Original cases and images are separate assets, not included here",
+    "historical_outcomes": {
+      "accepted_after_user_edit": 8,
+      "accepted": 9,
+      "redone": 1,
+      "pending": 21,
+      "rejected": 1
+    },
+    "recorded_edits": 241
+  },
+  "current_successor_notes": [
+    {
+      "fact": "Current faithful profile excludes R21 and disallows structural mode; older registry gap labels are historical",
+      "source": "src/omr_agent/data/pdmx_processor.py",
+      "sha256": "715f32ab99fcb33b4de1c75b44fb98e391247fd7765471d252ee59afa34a1993",
+      "evidence": "tests/test_pdmx_faithful_profile.py; policy/caller tests, not all musical fidelity"
+    },
+    {
+      "fact": "Exact-state and notation graph diagnostics exist; source-bound comparisons are not runtime truth",
+      "sources": [
+        "src/omr_agent/data/pdmx_semantic_state_audit.py",
+        "src/omr_agent/data/pdmx_notation_graph.py"
+      ]
+    }
+  ],
+  "research_completion_credit": 0
+}
