@@ -16,9 +16,14 @@ from omr_agent.delivery.contracts import ContractError
 from omr_agent.delivery.dataset import PortableDataset, describe_payload
 from omr_agent.delivery.results import ResultArchive, SmokeRun
 from omr_agent.delivery.processing import DevelopmentBatchRun, DevelopmentResultArchive
-from omr_agent.delivery.planning import M3FreezePreflight
+from omr_agent.delivery.planning import (M3FreezePreflight, audit_experiment_config,
+                                         experiment_config_template)
 from omr_agent.delivery.capability import CapabilityMatrixRun
 from omr_agent.delivery.summary import aggregate_preflights
+from omr_agent.delivery.registration import (audit_registration, enrich_development_evidence,
+                                             registration_template)
+from omr_agent.delivery.m3_handoff import (audit_holdout_overlap, authority_handoff_template,
+                                           ruleset_manifest)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -200,6 +205,163 @@ class DeliveryTests(unittest.TestCase):
             M3FreezePreflight(Bundle(self.root), processor_profile="fixture-profile",
                 source_group="source_piano_solo_2staff", budget_seconds=60, target_yield=1,
                 frame_kind="complex_targeted").run(self.root / "output")
+
+    def test_m3_registration_template_preserves_isolation_and_unopened_reference(self):
+        value = registration_template(Bundle(self.root))
+        self.assertEqual(len(value["records"]), 2)
+        by_id = {row["record_id"]: row for row in value["records"]}
+        self.assertEqual(by_id["demo"]["isolation_status"], "development_only")
+        self.assertEqual(by_id["metadata_only"]["isolation_status"], "metadata_only")
+        self.assertEqual(by_id["demo"]["identity_bridge"]["source_asset_sha256"],
+                         self.manifest["files"][0]["sha256"])
+        self.assertEqual(len(by_id["demo"]["identity_bridge"]["reader_field_mappings"]), 9)
+        self.assertFalse(by_id["demo"]["independent_reference"]["content_opened"])
+        path = self.base / "registration.json"
+        write_json(path, value)
+        audit = audit_registration(Bundle(self.root), path)
+        self.assertEqual(audit["identity_bridge_counts"], {"missing": 2})
+        self.assertEqual(audit["independent_reference_counts"], {"missing": 2})
+        self.assertFalse(audit["reference_opened"])
+
+    def test_m3_registration_requires_resolved_bridge_and_blinded_reference(self):
+        value = registration_template(Bundle(self.root))
+        for row in value["records"]:
+            row["identity_bridge"].update(
+                status="declared", source_asset_sha256="1" * 64, abc_asset_sha256="2" * 64,
+                authority="fixture-owner", reader_field_mappings=[{
+                    "field": "clef", "status": "verified", "source_anchor": "page-1/staff-1",
+                    "authority": "fixture-owner",
+                }])
+            row["independent_reference"].update(
+                status="declared", reference_sha256="3" * 64, scope="clef only",
+                authority="independent-reviewer", custodian="fixture-custodian",
+                frozen_before_run=True, operator_blinded=True)
+        path = self.base / "registration-complete.json"
+        write_json(path, value)
+        output = self.base / "m3-registered"
+        report = M3FreezePreflight(Bundle(self.root), processor_profile="fixture-profile",
+            source_group="source_piano_solo_2staff", budget_seconds=60, target_yield=1,
+            frame_kind="complex_targeted", registration=path).run(output)
+        self.assertTrue(report["registration_audited"])
+        self.assertEqual(report["locks"]["identity_bridge"], "locked")
+        self.assertEqual(report["locks"]["independent_reference"], "locked")
+        self.assertFalse(report["reference_opened"])
+
+    def test_m3_registration_enriches_reader_evidence_without_claiming_image_authority(self):
+        value = registration_template(Bundle(self.root))
+        registration = self.base / "registration-reader.json"
+        write_json(registration, value)
+        run = self.base / "batch-reader"
+        fields = [mapping["field"] for mapping in value["records"][0]["identity_bridge"]["reader_field_mappings"]]
+        signatures = {field: {"count": 1, "sha256": hashlib.sha256(field.encode()).hexdigest()}
+                      for field in fields}
+        def reader_processor(text, source_group, profile, **flags):
+            readers = {version: {"field_signatures": signatures} for version in ("v238", "v245")}
+            return {"C0": text, "C1": text, "C2": text, "proposals": [], "rules": [],
+                    "reader_preserved": True, "task_sha256": "4" * 64,
+                    "task": {"image": None, "binding_state": "declared_unverified"},
+                    "baseline_readers": readers, "final_readers": readers}
+        DevelopmentBatchRun(Bundle(self.root), source_group="source_piano_solo_2staff",
+            profile="fixture-profile", processor=reader_processor,
+            implementation={"fixture": {"sha256": "0" * 64}}).run(run)
+        output = self.base / "registration-reader-enriched.json"
+        report = enrich_development_evidence(Bundle(self.root), registration, run, output)
+        self.assertEqual(report["record_count"], 1)
+        self.assertEqual(report["reader_field_evidence_count"], 9)
+        self.assertFalse(report["identity_bridge_declared"])
+        enriched = json.loads(output.read_text())
+        demo = next(row for row in enriched["records"] if row["record_id"] == "demo")
+        evidence = demo["identity_bridge"]["reader_field_mappings"][0]["development_reader_evidence"]
+        self.assertEqual(evidence["status"], "verified_c1_to_c2_only")
+        self.assertFalse(evidence["image_or_pdf_authority_established"])
+
+    def test_m3_experiment_config_stays_closed_and_metadata_is_excluded(self):
+        config = experiment_config_template(
+            Bundle(self.root), processor_profile="fixture-profile",
+            source_group="source_piano_solo_2staff", budget_seconds=60,
+            target_yield=1, frame_kind="complex_targeted")
+        audit = audit_experiment_config(Bundle(self.root), config)
+        self.assertFalse(audit["ready_for_formal_freeze"])
+        self.assertIn("formal_sample_not_frozen", audit["blocker_codes"])
+        self.assertIn("production_permission_not_granted", audit["blocker_codes"])
+        self.assertFalse(audit["training_authorized"])
+        registration = self.base / "registration-isolation.json"
+        write_json(registration, registration_template(Bundle(self.root)))
+        config_path = self.base / "m3-config.json"
+        write_json(config_path, config)
+        output = self.base / "m3-config-preflight"
+        report = M3FreezePreflight(
+            Bundle(self.root), processor_profile="fixture-profile",
+            source_group="source_piano_solo_2staff", budget_seconds=60,
+            target_yield=1, frame_kind="complex_targeted", registration=registration,
+            experiment_config=config_path).run(output)
+        self.assertTrue(report["experiment_configuration_audited"])
+        self.assertEqual(report["locks"]["permissions"], "missing")
+        self.assertEqual(report["production_queue_counts"]["excluded_metadata_only"], 1)
+        frame = [json.loads(line) for line in (output / "frame.jsonl").read_text().splitlines()]
+        metadata = next(row for row in frame if row["record_id"] == "metadata_only")
+        self.assertIn("metadata_only_not_production_input", metadata["blocker_codes"])
+        self.assertEqual(metadata["production_queue_status"], "excluded_metadata_only")
+
+    def test_m3_ruleset_manifest_is_content_bound_and_not_formally_authorized(self):
+        baseline = "f" * 40
+        first = ruleset_manifest(profile="pdmx-conservative-development-v5-rest-preserving",
+                                 source_group="source_piano_solo_2staff",
+                                 part1_baseline=baseline, repository_root=ROOT)
+        second = ruleset_manifest(profile="pdmx-conservative-development-v5-rest-preserving",
+                                  source_group="source_piano_solo_2staff",
+                                  part1_baseline=baseline, repository_root=ROOT)
+        self.assertEqual(first["ruleset_sha256"], second["ruleset_sha256"])
+        self.assertEqual([row["id"] for row in first["rules"]], ["R21", "S21", "S22", "S24"])
+        self.assertEqual(first["formal_status"], "candidate_not_frozen")
+        self.assertFalse(first["evaluation_eligible"])
+        self.assertEqual(first["part1_semantic_contract"]["baseline_commit"], baseline)
+        self.assertEqual(set(first["part1_semantic_contract"]["contract_files"]), {
+            "docs/paper_d/knowledge_contract.md",
+            "docs/paper_a/knowledge_inventory.json",
+            "src/omr_agent/data/pdmx_knowledge.py",
+        })
+        self.assertTrue(all(set(row) == {"sha256"}
+                            for row in first["implementation_files"].values()))
+        structural = ruleset_manifest(
+            profile="pdmx-conservative-development-v5-rest-preserving",
+            source_group="source_piano_solo_2staff", enable_structural=True,
+            part1_baseline=baseline, repository_root=ROOT)
+        self.assertNotEqual(first["ruleset_sha256"], structural["ruleset_sha256"])
+        self.assertEqual(structural["rules"][-1]["id"], "R51")
+
+    def test_m3_authority_handoff_template_keeps_all_permissions_closed(self):
+        value = authority_handoff_template()
+        self.assertEqual(value["identity_bridge_authority"]["status"], "awaiting_authority")
+        self.assertEqual(value["unseen_reserved_package"]["status"], "not_delivered")
+        self.assertFalse(value["permissions"]["production_authorized"])
+        self.assertFalse(value["permissions"]["formal_evaluation_authorized"])
+        self.assertFalse(value["permissions"]["training_authorized"])
+
+    def test_m3_holdout_overlap_audit_rejects_development_relabeling(self):
+        candidate_root = self.base / "candidate"
+        candidate = package(candidate_root, package_id="candidate")
+        candidate["records"] = [dict(candidate["records"][0], exposure="unseen_reserved",
+                                     split="heldout", held=True)]
+        candidate["files"] = [dict(row, exposure="unseen_reserved", held=True)
+                              for row in candidate["files"]]
+        write_json(candidate_root / "manifest.json", candidate)
+        report = audit_holdout_overlap(Bundle(candidate_root), [Bundle(self.root)])
+        self.assertEqual(report["status"], "blocked_possible_development_leakage")
+        reasons = {item["blocker_code"] for item in report["blockers"]}
+        self.assertIn("record_id_seen_in_development", reasons)
+        self.assertIn("asset_sha_seen_in_development", reasons)
+        self.assertFalse(report["formal_holdout_accepted"])
+
+    def test_m3_config_rejects_development_records_as_formal_sample(self):
+        config = experiment_config_template(
+            Bundle(self.root), processor_profile="fixture-profile",
+            source_group="source_piano_solo_2staff", budget_seconds=60,
+            target_yield=1, frame_kind="post_development_heldout")
+        key = "synthetic|v1|demo"
+        config["sample"].update(selection_status="formally_frozen", formal_record_keys=[key])
+        audit = audit_experiment_config(Bundle(self.root), config)
+        self.assertIn("formal_sample_contains_development_exposed_records", audit["blocker_codes"])
 
     def test_processor_capability_matrix_covers_accept_hold_and_controls(self):
         report = CapabilityMatrixRun(source_group="source_piano_solo_2staff",

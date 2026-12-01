@@ -10,9 +10,13 @@ from .bundle import Bundle
 from .contracts import ContractError
 from .results import ResultArchive, SmokeRun
 from .processing import DevelopmentBatchRun, DevelopmentResultArchive
-from .planning import M3FreezePreflight
+from .planning import (M3FreezePreflight, audit_experiment_config,
+                       write_experiment_config_template)
 from .capability import CapabilityMatrixRun
 from .summary import aggregate_preflights
+from .registration import audit_registration, enrich_development_evidence, write_registration_template
+from .m3_handoff import (audit_holdout_overlap, write_authority_handoff_template,
+                         write_ruleset_manifest)
 
 
 def main(argv=None):
@@ -56,6 +60,55 @@ def main(argv=None):
     freeze.add_argument("--target-yield", required=True, type=int)
     freeze.add_argument("--frame-kind", required=True,
                         choices=("natural_stratified", "complex_targeted", "post_development_heldout"))
+    freeze.add_argument("--registration", type=Path,
+                        help="Declaration-only identity/reference registry; reference content is never opened")
+    freeze.add_argument("--experiment-config", type=Path,
+                        help="Audited sample/method/budget/permission declaration")
+    config_template = commands.add_parser("m3-experiment-config-template")
+    config_template.add_argument("package", type=Path)
+    config_template.add_argument("--data-root", type=Path)
+    config_template.add_argument("--output", type=Path, required=True)
+    config_template.add_argument("--profile", required=True)
+    config_template.add_argument("--source-group", required=True)
+    config_template.add_argument("--budget-seconds", required=True, type=int)
+    config_template.add_argument("--target-yield", required=True, type=int)
+    config_template.add_argument("--frame-kind", required=True,
+                                 choices=("natural_stratified", "complex_targeted",
+                                          "post_development_heldout"))
+    config_audit = commands.add_parser("m3-experiment-config-audit")
+    config_audit.add_argument("package", type=Path)
+    config_audit.add_argument("config", type=Path)
+    config_audit.add_argument("--data-root", type=Path)
+    ruleset = commands.add_parser("m3-ruleset-manifest")
+    ruleset.add_argument("--output", type=Path, required=True)
+    ruleset.add_argument("--profile", default="pdmx-conservative-development-v5-rest-preserving")
+    ruleset.add_argument("--source-group", required=True)
+    ruleset.add_argument("--part1-baseline", required=True)
+    ruleset.add_argument("--enable-structural", action="store_true")
+    ruleset.add_argument("--enable-spelling", action="store_true")
+    ruleset.add_argument("--enable-decoration-aliases", action="store_true")
+    ruleset.add_argument("--enable-letter-decorations", action="store_true")
+    handoff = commands.add_parser("m3-authority-handoff-template")
+    handoff.add_argument("--output", type=Path, required=True)
+    overlap = commands.add_parser("m3-holdout-overlap-audit")
+    overlap.add_argument("candidate", type=Path)
+    overlap.add_argument("--against-package", type=Path, action="append", required=True)
+    overlap.add_argument("--data-root", type=Path)
+    overlap.add_argument("--output", type=Path)
+    registration_template = commands.add_parser("m3-registration-template")
+    registration_template.add_argument("package", type=Path)
+    registration_template.add_argument("--data-root", type=Path)
+    registration_template.add_argument("--output", type=Path, required=True)
+    registration_audit = commands.add_parser("m3-registration-audit")
+    registration_audit.add_argument("package", type=Path)
+    registration_audit.add_argument("registration", type=Path)
+    registration_audit.add_argument("--data-root", type=Path)
+    registration_enrich = commands.add_parser("m3-registration-enrich-development")
+    registration_enrich.add_argument("package", type=Path)
+    registration_enrich.add_argument("registration", type=Path)
+    registration_enrich.add_argument("run", type=Path)
+    registration_enrich.add_argument("--data-root", type=Path)
+    registration_enrich.add_argument("--output", type=Path, required=True)
     capability = commands.add_parser("processor-capability-matrix")
     capability.add_argument("--output", type=Path, required=True)
     capability.add_argument("--source-group", default="source_piano_solo_2staff")
@@ -73,7 +126,42 @@ def main(argv=None):
             report = M3FreezePreflight(Bundle(args.package, data_root=args.data_root),
                 processor_profile=args.profile, source_group=args.source_group,
                 budget_seconds=args.budget_seconds, target_yield=args.target_yield,
-                frame_kind=args.frame_kind).run(args.output)
+                frame_kind=args.frame_kind, registration=args.registration,
+                experiment_config=args.experiment_config).run(args.output)
+        elif args.command == "m3-experiment-config-template":
+            report = write_experiment_config_template(
+                Bundle(args.package, data_root=args.data_root), args.output,
+                processor_profile=args.profile, source_group=args.source_group,
+                budget_seconds=args.budget_seconds, target_yield=args.target_yield,
+                frame_kind=args.frame_kind)
+        elif args.command == "m3-experiment-config-audit":
+            report = audit_experiment_config(
+                Bundle(args.package, data_root=args.data_root), args.config)
+        elif args.command == "m3-ruleset-manifest":
+            report = write_ruleset_manifest(
+                args.output, profile=args.profile, source_group=args.source_group,
+                part1_baseline=args.part1_baseline,
+                enable_structural=args.enable_structural, enable_spelling=args.enable_spelling,
+                enable_decoration_aliases=args.enable_decoration_aliases,
+                enable_letter_decorations=args.enable_letter_decorations)
+        elif args.command == "m3-authority-handoff-template":
+            report = write_authority_handoff_template(args.output)
+        elif args.command == "m3-holdout-overlap-audit":
+            report = audit_holdout_overlap(
+                Bundle(args.candidate, data_root=args.data_root),
+                [Bundle(path, data_root=args.data_root) for path in args.against_package])
+            if args.output:
+                if args.output.exists():
+                    raise ContractError("M3 overlap audit output already exists")
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+        elif args.command == "m3-registration-template":
+            report = write_registration_template(Bundle(args.package, data_root=args.data_root), args.output)
+        elif args.command == "m3-registration-audit":
+            report = audit_registration(Bundle(args.package, data_root=args.data_root), args.registration)
+        elif args.command == "m3-registration-enrich-development":
+            report = enrich_development_evidence(
+                Bundle(args.package, data_root=args.data_root), args.registration, args.run, args.output)
         elif args.command == "processor-capability-matrix":
             report = CapabilityMatrixRun(source_group=args.source_group,
                                          profile=args.profile).run(args.output)
