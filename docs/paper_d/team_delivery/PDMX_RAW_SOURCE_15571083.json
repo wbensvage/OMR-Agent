@@ -1,0 +1,100 @@
+{
+  "schema": "paper-d-pdmx-upstream-raw-source-v1",
+  "checked_at": "2026-12-01T08:09:05.826047+00:00",
+  "source_repository": "https://github.com/pnlong/PDMX",
+  "publisher_record_url": "https://zenodo.org/records/15571083",
+  "publisher_record_id": 15571083,
+  "dataset_license_as_declared": {
+    "id": "cc-by-4.0"
+  },
+  "license_conflict_policy": "Publisher recommends no_license_conflict; retain asset-level declarations, conflicts, original notices and permitted uses. Dataset license is not a new formal-evaluation or whole-score correctness grant.",
+  "catalog_binding": {
+    "bytes": 225399738,
+    "publisher_md5": "md5:30392ccf38bb63ce70e7afae70f9c88c",
+    "local_catalog_md5": "30392ccf38bb63ce70e7afae70f9c88c",
+    "catalog_version_matches": true,
+    "coverage": "CSV transport identity only; no new raw-body hashing or quality/independence certification"
+  },
+  "files": [
+    {
+      "key": "subset_paths.tar.gz",
+      "size": 29258714,
+      "checksum": "md5:092eee416ece8060f77d08575b94a43d",
+      "links": {
+        "self": "https://zenodo.org/api/records/15571083/files/subset_paths.tar.gz/content"
+      }
+    },
+    {
+      "key": "mxl.tar.gz",
+      "size": 1894335797,
+      "checksum": "md5:49ffd75ecf5489c0be6d41182eb11ff7",
+      "links": {
+        "self": "https://zenodo.org/api/records/15571083/files/mxl.tar.gz/content"
+      }
+    },
+    {
+      "key": "metadata.tar.gz",
+      "size": 159444765,
+      "checksum": "md5:5bc79445090dd2fe5e96cffa77a3461c",
+      "links": {
+        "self": "https://zenodo.org/api/records/15571083/files/metadata.tar.gz/content"
+      }
+    },
+    {
+      "key": "pdf.tar.gz",
+      "size": 9621915440,
+      "checksum": "md5:2e03ccd072755332bd63a75c57c89b3f",
+      "links": {
+        "self": "https://zenodo.org/api/records/15571083/files/pdf.tar.gz/content"
+      }
+    },
+    {
+      "key": "data.tar.gz",
+      "size": 2237580506,
+      "checksum": "md5:f38dfa7b75f95e5a3d8d70459c1f9b72",
+      "links": {
+        "self": "https://zenodo.org/api/records/15571083/files/data.tar.gz/content"
+      }
+    },
+    {
+      "key": "mid.tar.gz",
+      "size": 214395208,
+      "checksum": "md5:d920a21b2fcd99a56d9c381b39debbb2",
+      "links": {
+        "self": "https://zenodo.org/api/records/15571083/files/mid.tar.gz/content"
+      }
+    },
+    {
+      "key": "PDMX.csv",
+      "size": 225399738,
+      "checksum": "md5:30392ccf38bb63ce70e7afae70f9c88c",
+      "links": {
+        "self": "https://zenodo.org/api/records/15571083/files/PDMX.csv/content"
+      }
+    }
+  ],
+  "availability_headers": [
+    {
+      "key": "mxl.tar.gz",
+      "url": "https://zenodo.org/api/records/15571083/files/mxl.tar.gz/content",
+      "publisher_size": 1894335797,
+      "publisher_checksum": "md5:49ffd75ecf5489c0be6d41182eb11ff7",
+      "status": 200,
+      "content_length": "1894335797",
+      "content_type": "application/octet-stream"
+    },
+    {
+      "key": "pdf.tar.gz",
+      "url": "https://zenodo.org/api/records/15571083/files/pdf.tar.gz/content",
+      "publisher_size": 9621915440,
+      "publisher_checksum": "md5:2e03ccd072755332bd63a75c57c89b3f",
+      "status": 200,
+      "content_length": "9621915440",
+      "content_type": "application/octet-stream"
+    }
+  ],
+  "internal_team_use": "inventory and preparation within already authorized access/rights; no new training/inference/formal_M3/public release",
+  "local_new_raw_payload_zip_created": false,
+  "recipient_download_confirmed": false,
+  "raw_qualification": "raw_unqualified; not new Gold or heldout; finite42803 and unresolvedexternal12 unchanged"
+}
