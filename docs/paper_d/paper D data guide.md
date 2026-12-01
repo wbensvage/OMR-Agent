@@ -21,15 +21,14 @@ python -S scripts/paper_d_team.py --help
 
 已有仓库先保存自己的修改，再更新到交付版本。不要先运行历史 `freeze_splits` 或 `run_models` 来初始化。
 
-开始开发前从最新main建立自己的分支。例如Part 2：
+按2026-11-25用户约定，本仓库只维护main。保存本地修改后获取最新代码：
 
 ```powershell
 git switch main
 git pull --ff-only
-git switch -c codex/paper-d-stage2-part2-data-loader
 ```
 
-Part 1采用 `codex/paper-d-stage2-part1-<topic>`。推送自己的分支并提交PR，由用户统一合并main。
+不新建topic分支。共享工作区由统一作者协调修改；独立审核只读新diff，审核通过后提交并同步main，不强推、不覆盖他人未提交修改。
 
 ## 二、解压到哪里
 
@@ -55,11 +54,13 @@ D:/research_data/
 ```powershell
 python -S scripts/paper_d_team.py verify "D:/research_data/paper_d_data/<package_id>"
 python -S scripts/paper_d_team.py list "D:/research_data/paper_d_data/<package_id>"
+python -S scripts/paper_d_team.py diagnose "D:/research_data/paper_d_data/<package_id>"
 python -S scripts/paper_d_team.py smoke "D:/research_data/paper_d_data/<package_id>" --output "D:/paper_d_runs/first_run"
 ```
 
 - **verify**：核对缺失、额外文件、大小、SHA、路径和依赖，回答“文件是否完整、版本是否正确”。
 - **list**：显示来源、记录/段/页、资产角色与用途，分清声明计数和实际携带数量。
+- **diagnose**：把文件完整性、依赖、用途、曝光、held、外部载荷和身份桥声明合并成逐记录入口诊断；所有记录保留状态和原因码，不读取受控reference正文。
 - **smoke**：实际读取允许的开发输入和标签，生成任务输入队列与逐记录终态；它不运行 OMR、音乐转换或训练。
 
 如果素材不与包目录并排，显式指定共同数据根：
@@ -162,11 +163,140 @@ python -S scripts/paper_d_team.py pack-results "D:/paper_d_runs/first_run" --out
 
 Stage 2统一审核新代码与实际证据，已审相同版本直接继承。
 
+### Stage 2小批开发处理
+
+激活项目环境后，可对清单中允许的已曝光开发ABC标签运行固定processor：
+
+```bash
+python scripts/paper_d_team.py process-development \
+  /path/to/paper_d_data/part2_development_v1 \
+  --data-root /path/to/paper_d_data \
+  --output /path/to/paper_d_runs/development_batch_v1 \
+  --source-group source_piano_solo_2staff
+```
+
+相同输入、代码、profile、flags和分片参数中断后使用`--resume`；任一配置变化都使用新的输出目录。可用`--shard-index`与`--shard-count`分片，`--max-records`只用于开发先导。运行目录保存配置、环境、实现文件SHA、输入账本、逐条C0/C1/C2与终态、全分母汇总和日志。这里处理的是已曝光开发标签，不是从PNG执行图像OMR，也不是独立保留评价或训练资格证明。
+
+完成后用以下命令校验并打包内部开发结果：
+
+```bash
+python scripts/paper_d_team.py pack-development-results \
+  /path/to/paper_d_runs/development_batch_v1 \
+  --output /path/to/paper_d_runs/development_batch_v1.zip
+```
+
+结果包包含已曝光开发标签的C0/C1/C2，供内部核对；不重复复制源PNG，不能作为公开数据发布包。
+
+### M3正式冻结前检查
+
+先生成候选规则集清单。清单绑定规则定义、开关、双reader字段门和实现文件SHA；输出仍是候选状态，不能单独授权正式实验：
+
+```bash
+python scripts/paper_d_team.py m3-ruleset-manifest \
+  --output /path/to/paper_d_runs/m3_ruleset_candidate_v1.json \
+  --profile pdmx-conservative-development-v5-rest-preserving \
+  --source-group source_piano_solo_2staff
+```
+
+生成需要由研究负责人或独立保管人填写的交接模板：
+
+```bash
+python scripts/paper_d_team.py m3-authority-handoff-template \
+  --output /path/to/paper_d_runs/m3_authority_handoff_v1.json
+```
+
+收到独立保留候选包后，必须先与所有M1/M2开发包比较record key、record ID、原始来源行和资产SHA：
+
+```bash
+python scripts/paper_d_team.py m3-holdout-overlap-audit \
+  /path/to/paper_d_data/part2_holdout_candidate_v1 \
+  --against-package /path/to/paper_d_data/part2_development_v1 \
+  --data-root /path/to/paper_d_data \
+  --output /path/to/paper_d_runs/m3_holdout_overlap_audit_v1.json
+```
+
+该审计只能排除精确重叠，不能排除音乐内容近重复；通过也不会自动授予正式保留集或评价资格。
+
+先生成逐记录登记模板。模板只登记身份关系、SHA、reader字段锚点、独立参考的权威与隔离状态，不读取独立参考正文：
+
+```bash
+python scripts/paper_d_team.py m3-registration-template \
+  /path/to/paper_d_data/part2_development_v1 \
+  --data-root /path/to/paper_d_data \
+  --output /path/to/paper_d_runs/m3_registration_v1.json
+```
+
+登记要求：
+
+- `identity_bridge` 必须同时绑定原始图像/PDF SHA、对应ABC SHA，以及逐个reader字段的印刷/符号锚点和登记权威；未知映射保持`missing`，不能用文件名猜配。
+- `independent_reference` 只登记SHA、范围、权威、保管人、事前冻结和operator隔离；`content_opened`必须为`false`。
+- `development_only`、`metadata_only`和`unseen_reserved`逐条隔离；登记文件不能授予训练或正式评价资格。
+- metadata-only或外部载荷缺失记录仍保留在全分母，不进入生产输入队列。
+
+填写后先审计结构与全分母覆盖：
+
+```bash
+python scripts/paper_d_team.py m3-registration-audit \
+  /path/to/paper_d_data/part2_development_v1 \
+  /path/to/paper_d_runs/m3_registration_v1.json \
+  --data-root /path/to/paper_d_data
+```
+
+生成 M3 实验配置模板，把样本、规则集、实现版本、预算和权限集中到一个可审计文件。模板默认关闭生产、正式评价和训练权限，不能直接启动运行：
+
+```bash
+python scripts/paper_d_team.py m3-experiment-config-template \
+  /path/to/paper_d_data/part2_development_v1 \
+  --data-root /path/to/paper_d_data \
+  --output /path/to/paper_d_runs/m3_experiment_config_v1.json \
+  --profile pdmx-conservative-development-v5-rest-preserving \
+  --source-group source_piano_solo_2staff \
+  --frame-kind complex_targeted \
+  --budget-seconds 3600 \
+  --target-yield 16
+
+python scripts/paper_d_team.py m3-experiment-config-audit \
+  /path/to/paper_d_data/part2_development_v1 \
+  /path/to/paper_d_runs/m3_experiment_config_v1.json \
+  --data-root /path/to/paper_d_data
+```
+
+只有正式样本ID冻结、规则集ID/SHA、实现revision和书面权限记录都补齐后，配置审计才允许进入正式冻结。`training_authorized`在此流程中必须始终为`false`，独立参考访问保持`declaration_only`。
+
+已有开发批处理只能补充ABC在两版reader中的C0到C2字段保持证据，不能证明图像/PDF与ABC的音乐身份。使用以下命令把这类证据附到登记草案，身份桥状态仍保持`missing`：
+
+```bash
+python scripts/paper_d_team.py m3-registration-enrich-development \
+  /path/to/paper_d_data/part2_development_v1 \
+  /path/to/paper_d_runs/m3_registration_v1.json \
+  /path/to/paper_d_runs/m2_development_batch_all16_v4 \
+  --data-root /path/to/paper_d_data \
+  --output /path/to/paper_d_runs/m3_registration_development_evidence_v1.json
+```
+
+正式自然、复杂专项或开发后保留验证之前，先生成全分母frame和逐条阻断账本：
+
+```bash
+python scripts/paper_d_team.py m3-freeze-preflight \
+  /path/to/paper_d_data/part2_development_v1 \
+  --data-root /path/to/paper_d_data \
+  --output /path/to/paper_d_runs/m3_complex_preflight_v1 \
+  --source-group source_piano_solo_2staff \
+  --frame-kind complex_targeted \
+  --registration /path/to/paper_d_runs/m3_registration_v1.json \
+  --experiment-config /path/to/paper_d_runs/m3_experiment_config_v1.json \
+  --budget-seconds 3600 \
+  --target-yield 16
+```
+
+自然路线使用`natural_stratified`，开发后独立保留路线使用`post_development_heldout`，分别生成自己的实验配置。配置与预检的frame-kind、profile、source-group、预算和target-yield必须一致。预检不打开独立参考、不开始生产；缺身份桥、独立参考、用途或外部载荷时保留`blocked`和原因，不能把开发样本改名为保留验证。
+
 ## 八、更新和排错
 
 首批用于开工，后续按版本提供增量。旧包不覆盖；索引说明新增、修订、隔离和依赖。raw 只读，derived 按 producer/profile 保存，outputs 按 run_id 保存。
 
 - **缺文件/SHA不符**：核对包 ID、依赖和解压位置，补齐指定版本，不手改 SHA。
 - **有素材却不进 smoke**：用 list 查用途、split、held 和 demo 关联。受限或未选入 demo 会有明确状态。
+- **需要逐条解释为什么没有进入**：运行`diagnose`，查看`record_status_counts`、`reason_counts`和`records`。`development_io_ready`仅表示开发I/O入口就绪；`identity_bridge_status=not_declared`必须保留为缺口，不能据此声称字段映射已经完成。
 - **原谱没有随包**：看 external 和来源获取说明，不照搬作者电脑的 D 盘路径。
 - **音乐事实核验**：优先 ABC，写清 M/L/K、clef/staff 和位置；原话保存为主参考，音名/Fraction 另作派生说明。

@@ -1,10 +1,10 @@
 {
-  "snapshot_date": "2026-11-24",
-  "meaning": "Team handoff snapshot; Stage2 owns later acceptance updates. Not live progress.",
+  "snapshot_date": "2026-12-01",
+  "meaning": "Acceptance snapshot inherited from unified Stage2 fixed v2 records. Part2 M1/M2 engineering milestones do not add scientific units.",
   "baseline_id": "paper_d_stage2_research_delivery_v2_20261123",
   "baseline_sha256": "85495baacf283dab0aea2c53e33b9121784ef5cce52c8f121f875a6200d14230",
-  "completed_percentage": 16,
-  "remaining_percentage": 84,
+  "completed_percentage": 43,
+  "remaining_percentage": 57,
   "units": [
     {
       "id": "S2V2.A1",
@@ -18,14 +18,14 @@
       "weight": 4,
       "name": "真实版本、rights/use与研究曝光合同",
       "acceptance": "实际入口消费版本与用途/曝光；声明有限关联域并处理12外域记录及保留域前置条件，负控拒绝有效，不以无命中清白。",
-      "status": "pending"
+      "status": "accepted"
     },
     {
       "id": "S2V2.A3",
       "weight": 3,
       "name": "独立研究问题、任务profile和适用范围冻结",
       "acceptance": "D自身问题与目标字段/图像层/编制/有源无源/角色合同在实际profile中可查询；规划文本或空壳不够。",
-      "status": "pending"
+      "status": "accepted"
     },
     {
       "id": "S2V2.B1",
@@ -46,14 +46,14 @@
       "weight": 4,
       "name": "Gold R/O/S/T与code/skill单一作用域注册",
       "acceptance": "现存条目逐一取舍；选定核心族落到实际代码/源依赖/编制/拒绝与旧案例证据；编辑约定与确定性规范分开；空矩阵不完成。",
-      "status": "pending"
+      "status": "accepted"
     },
     {
       "id": "S2V2.B4",
       "weight": 8,
       "name": "选定规则族真实确定性工具与回滚",
       "acceptance": "实际caller执行采用子集，具真实触发/变化/正确输入/边界拒绝和损伤保护；checker与editor分开，不以全NOOP/HOLD完成。",
-      "status": "pending"
+      "status": "accepted"
     },
     {
       "id": "S2V2.B5",
@@ -109,7 +109,7 @@
       "weight": 6,
       "name": "复杂与罕见结构专项能力",
       "acceptance": "按预定结构定义覆盖必要核心族、真实正/负/边界例；开发/人工难例与合成分别标记，实际修改/拒绝可判，不称自然比例。",
-      "status": "pending"
+      "status": "accepted"
     },
     {
       "id": "S2V2.D5",
@@ -144,7 +144,7 @@
       "weight": 2,
       "name": "PaperA可用版本与不泄露参考的交接",
       "acceptance": "真实版本/工具/profile接口和用途门的消费证据，runtime/reference隔离、提交后评价；允许异步交付，不要求A策略/学习结果或等D投稿。",
-      "status": "pending"
+      "status": "accepted"
     },
     {
       "id": "S2V2.F1",
@@ -160,5 +160,10 @@
       "acceptance": "完整稿与主张/证据/限制对应，沿用NeurIPS下一届2027 E&D工作主选；最终届次call未在此核验，末阶段核官方窗口和材料；Stage1现在不投稿，公开/投稿权限另签。",
       "status": "pending"
     }
-  ]
+  ],
+  "accepted_units": 12,
+  "acceptance_source": {
+    "path": "data/PDMX/paper_d_stage2_research_plan_v2_20261123/CURRENT_PROGRESS_AFTER_E3_A_DELIVERY_20261126.json",
+    "sha256": "76d1241c11375ac83c9d62cc8c031ee74ea307351ba754d7c3d056aa38c3c7d2"
+  }
 }

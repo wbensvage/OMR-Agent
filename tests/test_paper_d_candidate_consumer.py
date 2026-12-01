@@ -1,6 +1,7 @@
 """Processing authorization must reject misuse before payload loading."""
 import copy
 import hashlib
+import os
 import importlib.util
 from pathlib import Path
 from types import SimpleNamespace
@@ -84,7 +85,11 @@ class AuthorizationTest(unittest.TestCase):
         self.assertEqual(consumer.preservation_status(before,after),'UNKNOWN')
 
     def test_process_creation_identity(self):
-        self.assertGreater(consumer.process_creation_filetime(), 0)
+        identity=consumer.process_creation_identity()
+        expected='windows_filetime' if os.name=='nt' else 'linux_proc_start_ticks'
+        self.assertEqual(identity['kind'],expected)
+        self.assertGreater(identity['value'],0)
+        self.assertEqual(consumer.process_creation_filetime(),identity['value'])
 
 if __name__=='__main__':
     unittest.main()

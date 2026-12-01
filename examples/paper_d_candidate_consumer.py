@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 import os
 import ctypes
+import sys
 from pathlib import Path
 
 from omr_agent.data.pdmx_knowledge import get, assess_context, validate_implementation
@@ -16,7 +17,22 @@ from omr_agent.delivery.dataset import PortableDataset
 from omr_agent.data.pdmx_rollback import prepare_restore
 
 
-def process_creation_filetime():
+def process_creation_identity():
+    """Return a process-start identity using the native operating-system clock."""
+    if sys.platform.startswith('linux'):
+        stat = Path('/proc/self/stat').read_text(encoding='ascii')
+        close = stat.rfind(')')
+        if close < 0:
+            raise OSError('Cannot parse Linux worker identity')
+        fields = stat[close + 2:].split()
+        if len(fields) <= 19:
+            raise OSError('Linux worker identity is incomplete')
+        value = int(fields[19])
+        if value <= 0:
+            raise OSError('Linux worker creation time is invalid')
+        return {'kind': 'linux_proc_start_ticks', 'value': value}
+    if os.name != 'nt':
+        raise OSError('Unsupported worker identity platform')
     from ctypes import wintypes
     created, exited, kernel, user = (wintypes.FILETIME() for _ in range(4))
     api = ctypes.windll.kernel32
@@ -26,7 +42,13 @@ def process_creation_filetime():
     if not api.GetProcessTimes(api.GetCurrentProcess(), ctypes.byref(created),
                                ctypes.byref(exited), ctypes.byref(kernel), ctypes.byref(user)):
         raise OSError('Cannot determine worker creation time')
-    return (created.dwHighDateTime << 32) | created.dwLowDateTime
+    return {'kind': 'windows_filetime',
+            'value': (created.dwHighDateTime << 32) | created.dwLowDateTime}
+
+
+def process_creation_filetime():
+    """Compatibility accessor for callers that only store the numeric value."""
+    return process_creation_identity()['value']
 
 
 def preservation_status(readers_a, readers_b):
@@ -100,13 +122,15 @@ def run(bundle, contract, output, root):
         temp.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf8')
         os.replace(temp, output/name)
     calls = 0
-    creation_time = process_creation_filetime()
+    creation_identity = process_creation_identity()
     phase = 'loading'
     def checkpoint(state, **extra):
         write('terminal.json', dict(state=state, planned_cases=1,
             completed_cases=1 if state=='COMPLETE' else 0,
             reader_calls_started=calls,phase=phase,pid=os.getpid(),
-            creation_time_windows_filetime=creation_time,**extra))
+            process_creation_identity=creation_identity,
+            creation_time_windows_filetime=(creation_identity['value']
+                if creation_identity['kind']=='windows_filetime' else None),**extra))
     checkpoint('RUNNING')
     original_reader = processor.abc2xml
     def bounded_reader(*args, **kwargs):
