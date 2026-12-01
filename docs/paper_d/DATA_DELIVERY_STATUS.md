@@ -15,6 +15,8 @@
 
 四包合计22,045,804字节。2026-12-01重新核对ZIP SHA与包内manifest，均匹配[原批准包索引](PACKAGE_INDEX.md)。完整逐包摘要在交付目录 `DELIVERY_VERIFIED_20261201.json`；同目录 `HANDOFF_README_20261201.md` 是收件说明。这两个新文件是说明/校验记录，不是新数据载荷包。
 
+这两份说明的同字节副本已纳入Git：[交接README](team_delivery/HANDOFF_README_20261201.md)、[逐包校验JSON](team_delivery/DELIVERY_VERIFIED_20261201.json)。伙伴pull main就会得到，无需单独发送这两份文档；真实ZIP仍通过团队下载位置交接，不随Git拉取。JSON中的绝对路径是作者机器上的现存位置，接收者使用自己的解压数据根。
+
 实际已解压根也存在：上述目录下 `paper_d_data/{common_blobs_v1,common_catalog_v1,part2_development_v1,papera_development_v1}/manifest.json`。可复制整个paper_d_data父目录，或把四ZIP发给伙伴解压到同级目录。
 
 现有PACKAGE_INDEX的四个网盘URL仍全部未填写，没有已记录的外部送达回执。**本地包已就绪，不等于伙伴已下载到。现在明确待完成的是把现有四ZIP放到约定私有共享位置并提供下载链接。** 真实载荷不在Git中；拉取main只得到代码、合同和说明。

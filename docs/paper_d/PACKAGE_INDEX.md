@@ -5,6 +5,8 @@
 
 2026-12-01重新核验后仍是原v1四个ZIP，SHA/manifest未换版；已有同SHA包无需重下载。更新的是main代码、README和[实际交付状态](DATA_DELIVERY_STATUS.md)。新的大规模raw实体包尚未生成，本地说明/校验JSON不算新载荷包。
 
+[交接README](team_delivery/HANDOFF_README_20261201.md)和[逐包校验清单](team_delivery/DELIVERY_VERIFIED_20261201.json)现有Git内同字节副本，pull main即可取得；这不表示ZIP本身已上传或会随Git下载。
+
 |包ID / ZIP|压缩大小|清单记录（含未携带）|资产条目|可加载demo|依赖包|
 |---|---:|---:|---:|---:|---|
 |common_blobs_v1.zip|2,111,402 bytes (2.01 MiB)|16|35|16|无|

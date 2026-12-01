@@ -1,0 +1,50 @@
+{
+  "verified_at": "2026-12-01T07:40:37.388061+00:00",
+  "scope": "Previously authorized internal development packages; compressed transport SHA and manifest only; no new content processing",
+  "total_zip_bytes": 22045804,
+  "packages": [
+    {
+      "package_id": "common_catalog_v1",
+      "path": "D:\\my_doc\\miscellaneous\\Music\\workspace\\omr_agent\\output\\team_delivery\\paper_d_v1\\common_catalog_v1.zip",
+      "bytes": 16544442,
+      "sha256": "5505315f1bba0912cb61dcfcf00f829ca668a5846d4a02e38b5055286835cf27",
+      "manifest_sha256": "ef25e39291d8e0b64591278a0da8ce0cf9f0425bba6389487ba55e4d51341c84",
+      "state": "READY_LOCAL_VERIFIED"
+    },
+    {
+      "package_id": "common_blobs_v1",
+      "path": "D:\\my_doc\\miscellaneous\\Music\\workspace\\omr_agent\\output\\team_delivery\\paper_d_v1\\common_blobs_v1.zip",
+      "bytes": 2111402,
+      "sha256": "a23ee4f412df5351a70163e8f16c215ac6e359963e8c641039dd8203db2682c5",
+      "manifest_sha256": "4f753006293e32fc4278b6989ec65291f46a1682da8a8d3b6c4d77cd7d944709",
+      "state": "READY_LOCAL_VERIFIED"
+    },
+    {
+      "package_id": "part2_development_v1",
+      "path": "D:\\my_doc\\miscellaneous\\Music\\workspace\\omr_agent\\output\\team_delivery\\paper_d_v1\\part2_development_v1.zip",
+      "bytes": 29857,
+      "sha256": "e2abe67c797f04ea50106c45dacf58f93b6a02c05171c68c9f0f9a83a5507d99",
+      "manifest_sha256": "d16b87a2afc9fdae56d078a5bcc798e052524a3fed442aacec7055bafe801336",
+      "state": "READY_LOCAL_VERIFIED"
+    },
+    {
+      "package_id": "papera_development_v1",
+      "path": "D:\\my_doc\\miscellaneous\\Music\\workspace\\omr_agent\\output\\team_delivery\\paper_d_v1\\papera_development_v1.zip",
+      "bytes": 3360103,
+      "sha256": "681648dc6ad8f24891d98fcc2f81966ae99f5dea9b5d4fde0d5f4a68ef15f3d3",
+      "manifest_sha256": "1301680d2dc7619d640468661f45875fbe38026f1ad08c633955e98917b55e04",
+      "state": "READY_LOCAL_VERIFIED"
+    }
+  ],
+  "part2_required": [
+    "common_blobs_v1.zip",
+    "common_catalog_v1.zip",
+    "part2_development_v1.zip"
+  ],
+  "papera_required": [
+    "common_blobs_v1.zip",
+    "common_catalog_v1.zip",
+    "papera_development_v1.zip"
+  ],
+  "remaining_transfer_action": "Copy these existing files to the agreed private team download location and give the recipients the link; remote upload/access not available in this task."
+}
