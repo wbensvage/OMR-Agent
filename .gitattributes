@@ -11,3 +11,7 @@
 
 # Preserve the byte-exact upstream baseline and its original whitespace.
 third_party/**/*.py -text whitespace=-blank-at-eol
+
+# Preserve checksum-bearing handoff copies byte for byte with their local originals.
+docs/paper_d/team_delivery/HANDOFF_README_20261201.md -text
+docs/paper_d/team_delivery/DELIVERY_VERIFIED_20261201.json -text
