@@ -17,11 +17,19 @@ from .summary import aggregate_preflights
 from .registration import audit_registration, enrich_development_evidence, write_registration_template
 from .m3_handoff import (audit_holdout_overlap, write_authority_handoff_template,
                          write_ruleset_manifest)
+from .raw_inventory import RawAssetInventory
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    raw_inventory = commands.add_parser("raw-inventory")
+    raw_inventory.add_argument("ledger", type=Path)
+    raw_inventory.add_argument("--ledger-sha256", required=True)
+    raw_inventory.add_argument("--raw-root", type=Path, required=True)
+    raw_inventory.add_argument("--expected-rows", type=int, required=True)
+    raw_inventory.add_argument("--budget-seconds", type=int, default=900)
+    raw_inventory.add_argument("--output", type=Path, required=True)
     for name in ("verify", "list", "diagnose", "smoke"):
         command = commands.add_parser(name)
         command.add_argument("package", type=Path, help="Directory containing manifest.json")
@@ -118,7 +126,11 @@ def main(argv=None):
     summary.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
-        if args.command == "pack-results":
+        if args.command == "raw-inventory":
+            report = RawAssetInventory(args.ledger, expected_sha256=args.ledger_sha256,
+                raw_root=args.raw_root, expected_rows=args.expected_rows,
+                budget_seconds=args.budget_seconds).run(args.output)
+        elif args.command == "pack-results":
             report = ResultArchive(args.run).pack(args.output)
         elif args.command == "pack-development-results":
             report = DevelopmentResultArchive(args.run).pack(args.output)

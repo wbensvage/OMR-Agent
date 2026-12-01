@@ -1,0 +1,83 @@
+{
+  "schema": "paper-d-raw-inventory-result-v1",
+  "state": "COMPLETE",
+  "ledger_pin_verified": true,
+  "actual_ledger_sha256": "3c051e2451c43b35c24360865c96c2b88460232ad3ff7be3d13d5d32cecbf6b0",
+  "rows_observed": 254077,
+  "expected_rows": 254077,
+  "not_started_rows": 0,
+  "pointer_status_counts": {
+    "mxl:present_stat_only": 254035,
+    "pdf:present_stat_only": 254035,
+    "mid:present_stat_only": 254035,
+    "mxl:no_declared_path": 42,
+    "pdf:no_declared_path": 42,
+    "mid:no_declared_path": 42
+  },
+  "unique_declared_path_counts": {
+    "mxl": 254035,
+    "pdf": 254035,
+    "mid": 254035
+  },
+  "present_unique_path_counts": {
+    "mxl": 254035,
+    "pdf": 254035,
+    "mid": 254035
+  },
+  "present_unique_path_bytes": {
+    "mxl": 1982103220,
+    "pdf": 11123131191,
+    "mid": 1362629957
+  },
+  "total_present_bytes": 14467864368,
+  "upstream_declaration_counts": [
+    {
+      "license": "publicdomain",
+      "conflict": "True",
+      "no_conflict": "False",
+      "rows": 20650
+    },
+    {
+      "license": "publicdomain",
+      "conflict": "False",
+      "no_conflict": "True",
+      "rows": 189714
+    },
+    {
+      "license": "cc-zero",
+      "conflict": "False",
+      "no_conflict": "True",
+      "rows": 33142
+    },
+    {
+      "license": "cc-zero",
+      "conflict": "True",
+      "no_conflict": "False",
+      "rows": 10571
+    }
+  ],
+  "historical_source_group_counts": {
+    "instrument_unconfirmed": 20395,
+    "not_in_old_verified_subset": 211274,
+    "source_piano_solo_2staff": 15684,
+    "source_nonpiano": 1256,
+    "piano_named_with_lyrics_review": 4579,
+    "other_keyboard": 248,
+    "piano_multipart_review": 641
+  },
+  "elapsed_seconds": 50.21900000004098,
+  "source_music_payload_reads": 0,
+  "reference_payload_reads": 0,
+  "content_hashes_computed": false,
+  "independent_works": null,
+  "qualified_pairs": 0,
+  "training_eligible": false,
+  "formal_evaluation_eligible": false,
+  "public_release_authorized": false,
+  "qualification": "raw_pointer_stat_only_not_content_integrity_pairing_or_new_rights_grant",
+  "stat_observation": "Metadata observed during this directory scan; immutable raw-root assumption, not an atomic filesystem snapshot",
+  "raw_root": "D:\\my_doc\\miscellaneous\\Music\\workspace\\Audio2PianoScore\\fapvar\\data\\PDMX\\raw",
+  "source_receipt_sha256": "a486d5997a06eb5bf34e82dccac5a65fbc93e26ce59de286d2ce9c8eebf4332b",
+  "counter_units": "Input metadata rows, source-relative file paths and stat bytes; not independent works or qualified pairs",
+  "predecessor": "V1 controlled engineering stop148000rows/529.969s preserved separately, not a successful corpus result"
+}
