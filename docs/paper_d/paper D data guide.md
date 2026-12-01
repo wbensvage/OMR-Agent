@@ -2,6 +2,8 @@
 
 先读[任务总入口](<paper D tasks.md>)。本文所有命令在 Git 仓库根目录运行。
 
+2026-12-01更新的是main代码和交接说明；原v1四个开发ZIP没有换版，已有同SHA包直接复用。包的实际位置、依赖与尚未交付的大规模raw状态见[数据交付状态](DATA_DELIVERY_STATUS.md)。Part2当前具体准备工作见[M3推进说明](paper_d_stage2_part2_user_actions.md)；正式M3不是此次pull后的自动下一步。
+
 ## 一、准备代码和数据
 
 1. 获取本次交付的 Git 版本。
