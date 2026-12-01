@@ -3,9 +3,7 @@
 本页由实际ZIP和manifest生成。数据ZIP不进Git，由协调者上传到网盘后填写链接。
 首次用途为内部团队开发；不把首批包当作新纠正资源或正式保留测试集。
 
-2026-12-01重新核验后仍是原v1四个ZIP，SHA/manifest未换版；已有同SHA包无需重下载。更新的是main代码、README和[实际交付状态](DATA_DELIVERY_STATUS.md)。新的大规模raw实体包尚未生成，本地说明/校验JSON不算新载荷包。
-
-[交接README](team_delivery/HANDOFF_README_20261201.md)和[逐包校验清单](team_delivery/DELIVERY_VERIFIED_20261201.json)现有Git内同字节副本，pull main即可取得；这不表示ZIP本身已上传或会随Git下载。
+当前正式交接以 [team_delivery/README.md](team_delivery/README.md) 为唯一入口，那里维护版本、依赖、校验、使用和下载状态。本页保留首批v1的原始版本索引；output只保存生成载荷和历史副本。原四包同SHA复用，不因main代码更新而重下载。
 
 |包ID / ZIP|压缩大小|清单记录（含未携带）|资产条目|可加载demo|依赖包|
 |---|---:|---:|---:|---:|---|

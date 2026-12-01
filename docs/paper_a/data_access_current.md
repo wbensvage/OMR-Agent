@@ -6,7 +6,7 @@
 
 保存本地修改后拉取main。现有四个v1 ZIP在2026-12-01只是重新核验，字节数、压缩SHA和包内manifest仍与原批准版相同；不是新包，也不替换旧包。已有相同SHA的本地包无需重下或重跑旧音乐批。
 
-Paper A需要 common_blobs_v1.zip、common_catalog_v1.zip、papera_development_v1.zip。依赖共同解压到同一个paper_d_data父目录；共享common包不重复存多份。真实位置、每包大小、下载链接尚未登记的状态及解压根见[D数据实际交付状态](../paper_d/DATA_DELIVERY_STATUS.md)、[包索引](../paper_d/PACKAGE_INDEX.md)和[使用说明](<../paper_d/paper D data guide.md>)。
+Paper A需要 common_blobs_v1.zip、common_catalog_v1.zip、papera_development_v1.zip。依赖共同解压到同一个paper_d_data父目录；共享common包不重复存多份。真实位置、每包大小、下载链接尚未登记的状态及解压根统一见[D正式交接入口](../paper_d/team_delivery/README.md)；那里链接版本说明、逐包校验、依赖、实际下载状态与使用命令。
 
 papera_development_v1含16个共享开发片段引用、400个Gold段候选索引；实际Gold载荷为13个连续段/44合成页及ABC。它们不是400段全载荷、未见保留集或新增独立Gold。common_catalog_v1中的254077是目录行，不是已交付254077份实体配对。
 
